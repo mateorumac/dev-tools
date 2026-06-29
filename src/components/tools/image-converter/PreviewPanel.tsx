@@ -165,10 +165,8 @@ export function PreviewPanel({
         /* ── Side-by-side ─────────────────────────────────────────── */
         <div className="ic-preview__split">
 
-          {/* ── Column headers ──────────────────────────────────────── */}
-          <div className="ic-preview__cols-hd">
-
-            {/* Original */}
+          {/* ── Original pane ───────────────────────────────────────── */}
+          <div className="ic-preview__pane">
             <div className="ic-preview__pane-hd">
               <span className="ic-preview__pane-label">Original</span>
               <div className="ic-preview__pane-meta">
@@ -179,9 +177,30 @@ export function PreviewPanel({
                 <span>{file.format}</span>
               </div>
             </div>
+            <button
+              type="button"
+              className="ic-pane-image"
+              onClick={() => openLightbox(file.previewUrl, `Original: ${file.name}`)}
+              aria-label={`Enlarge original: ${file.name}`}
+            >
+              <img
+                src={file.previewUrl}
+                alt={`Original: ${file.name}`}
+                className="ic-pane-img"
+                draggable={false}
+              />
+              <span className="ic-pane-zoom-hint" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2"/>
+                  <path d="M16.5 16.5L21 21M11 8v6M8 11h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+                Enlarge
+              </span>
+            </button>
+          </div>
 
-
-            {/* Output */}
+          {/* ── Output pane ─────────────────────────────────────────── */}
+          <div className="ic-preview__pane ic-preview__pane--right">
             <div className="ic-preview__pane-hd">
               <span className="ic-preview__pane-label">
                 Output ({conv ? conv.format : settings.format.toUpperCase()})
@@ -222,34 +241,6 @@ export function PreviewPanel({
                 ) : null}
               </div>
             </div>
-          </div>
-
-          {/* ── Image row with divider ───────────────────────────────── */}
-          <div className="ic-preview__cols-body">
-
-            {/* Original image — always clickable */}
-            <button
-              type="button"
-              className="ic-pane-image"
-              onClick={() => openLightbox(file.previewUrl, `Original: ${file.name}`)}
-              aria-label={`Enlarge original: ${file.name}`}
-            >
-              <img
-                src={file.previewUrl}
-                alt={`Original: ${file.name}`}
-                className="ic-pane-img"
-                draggable={false}
-              />
-              <span className="ic-pane-zoom-hint" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-                  <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2"/>
-                  <path d="M16.5 16.5L21 21M11 8v6M8 11h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                </svg>
-                Enlarge
-              </span>
-            </button>
-
-            {/* Output image */}
             {conv ? (
               <button
                 type="button"
@@ -299,8 +290,8 @@ export function PreviewPanel({
                 )}
               </div>
             )}
-
           </div>
+
         </div>
       )}
 
