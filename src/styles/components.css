@@ -431,14 +431,38 @@
 }
 
 @media (max-width: 768px) {
+  .site-header { height: 4.25rem; }
   .site-header__inner { grid-template-columns: auto 1fr auto; gap: var(--space-3); }
-  .site-header__search { max-width: none; }
+  .site-header__search { max-width: 18rem; }
   .site-header__search-kbd { display: none; }
-  .site-header__cta-label { display: none; } /* hide text, keep icon */
+  .site-header__cta-label { display: none; }
+
+  /* Keep only the logo mark, drop the wordmark + byline */
+  .site-header__logo-text { display: none; }
+  .site-header__logo-mark { width: 2rem; height: 2rem; }
+
+  /* Ghost circle — mirror of the logo mark, inverted colours */
+  .site-header__cta {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    background-color: var(--white);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-full);
+    box-shadow: none;
+  }
+  .site-header__cta:hover {
+    background-color: var(--teal-50);
+    border-color: var(--color-primary);
+    box-shadow: none;
+  }
 }
 
-@media (max-width: 480px) {
-  .site-header__cta { display: none; } /* hide entirely on very small screens */
+@media (max-width: 400px) {
+  .site-header__inner { gap: var(--space-2); }
 }
 
 /* ================================================================== */
@@ -650,7 +674,7 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--gray-400);
+  color: var(--gray-800);
   margin-bottom: var(--space-1);
 }
 
@@ -676,8 +700,34 @@
 }
 
 .site-footer__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   margin-top: var(--space-4);
-  align-self: flex-start;
+  padding: 0.5625rem var(--space-5);
+  background-color: var(--color-primary);
+  color: var(--white);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  line-height: 1;
+  transition: background-color var(--transition-fast);
+}
+
+.site-footer__cta:hover {
+  background-color: var(--color-primary-hover);
+  text-decoration: none;
+}
+
+.site-footer__cta:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.site-footer__mobile-copy {
+  display: none;
 }
 
 @media (max-width: 768px) {
@@ -685,7 +735,29 @@
     grid-template-columns: 1fr;
     gap: var(--space-8);
   }
+
+  /* Hide copyright inside brand col; show the bottom one instead */
+  .site-footer__brand .site-footer__copy { display: none; }
+
+  .site-footer__mobile-copy {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--gray-400);
+    text-align: center;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--gray-200);
+    margin-top: var(--space-2);
+  }
+
+  /* Single-column tool list on mobile — easier to scan */
+  .site-footer__tools-grid {
+    grid-template-columns: 1fr;
+  }
 }
+
+/* The footer logo reuses .site-header__logo-text, which the header's
+   mobile rule hides. Always show it in the footer. */
+.site-footer .site-header__logo-text  { display: flex; }
 
 /* ================================================================== */
 /* TOOL HEADER (inside a tool page)                                    */
@@ -786,6 +858,7 @@
 /* ---- Accent word in title ---- */
 .hero__accent {
   color: var(--color-primary);
+  font-style: italic;
 }
 
 /* ---- Title ---- */
@@ -836,10 +909,18 @@
   .hero__title { font-size: var(--text-5xl); }
 }
 
-@media (max-width: 480px) {
-  .hero { padding-block: var(--space-12) var(--space-10); }
+@media (max-width: 600px) {
+  .hero { padding-block: var(--space-12) var(--space-8); }
   .hero__title { font-size: var(--text-4xl); }
-  .hero::after { display: none; } /* skip orb on very small screens */
+  .hero__subtitle { font-size: var(--text-base); }
+  .hero__privacy { font-size: var(--text-sm); }
+  .hero::after { display: none; }
+}
+
+@media (max-width: 400px) {
+  .hero { padding-block: var(--space-10) var(--space-6); }
+  .hero__title { font-size: var(--text-3xl); letter-spacing: -0.02em; }
+  .hero__subtitle { font-size: var(--text-sm); }
 }
 
 /* ================================================================== */
@@ -849,6 +930,10 @@
 .tools-section {
   border-top: 1px solid var(--gray-200);
   padding-top: var(--space-10);
+}
+
+@media (max-width: 600px) {
+  .tools-section { padding-top: var(--space-6); }
 }
 
 /* ================================================================== */
@@ -932,6 +1017,20 @@
   color: var(--gray-600);
 }
 
+@media (max-width: 600px) {
+  .category-filter {
+    flex: 1;        /* fill row so overflow-x is contained, not page-level */
+    min-width: 0;   /* allow flex item to shrink below content size */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: var(--space-1);
+  }
+
+  .category-filter::-webkit-scrollbar { display: none; }
+}
+
 /* ================================================================== */
 /* BENTO HEADER (category filter bar + count)                         */
 /* ================================================================== */
@@ -966,6 +1065,7 @@
 @media (max-width: 580px) {
   .bento-header { flex-direction: column; align-items: flex-start; }
   .bento-header__count { display: none; }
+  .category-filter { width: 100%; } /* fill column so overflow-x scrolls, not the page */
 }
 
 /* ================================================================== */
@@ -1018,10 +1118,16 @@
   }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 768px) {
   .bento-grid {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
+  }
+  /* React renders gridColumn/gridRow as inline styles; !important is required
+     to override them so no implicit 2nd column is created at mobile widths. */
+  .bento-grid > [role="listitem"] {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
   }
 }
 
@@ -1264,3 +1370,9 @@ a.bento-card {
 }
 
 /* Responsive wrapper span collapse handled in BentoGrid.astro */
+
+@media (max-width: 768px) {
+  .bento-card--featured { padding: var(--space-6); }
+  .bento-card--featured .bento-card__icon { width: 2.75rem; height: 2.75rem; }
+  .bento-card--featured .bento-card__title { font-size: var(--text-xl); }
+}

@@ -21,7 +21,7 @@ const toolLinks = [
       <div class="site-footer__brand">
         <a href="/" class="site-footer__logo" aria-label="dev-tools by Mateo Rumac — home">
           <span class="site-header__logo-mark" aria-hidden="true">
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <svg width="14" height="14" viewBox="0 0 10 10" fill="none">
               <path d="M1 5h8M5 1v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </span>
@@ -45,7 +45,7 @@ const toolLinks = [
           </a>
         </div>
         <p class="site-footer__copy">&copy; {year} Mateo Rumac. All rights reserved.</p>
-      </div>
+      </div><!-- /.site-footer__brand -->
 
       <!-- Col 2: Privacy statement + support CTA -->
       <div class="site-footer__privacy-block">
@@ -60,10 +60,9 @@ const toolLinks = [
           <p class="site-footer__privacy-text">All processing happens locally in your browser.<br />Nothing is uploaded. Ever.</p>
           <a
             href="https://ko-fi.com/mateorumac"
-            class="site-header__cta site-footer__cta"
+            class="site-footer__cta"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Buy me a coffee"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
@@ -72,7 +71,7 @@ const toolLinks = [
                 d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/>
               <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M6 1v3M10 1v3M14 1v3"/>
             </svg>
-            <span class="site-header__cta-label">Buy me a coffee</span>
+            Support development
           </a>
         </div>
       </div>
@@ -87,6 +86,7 @@ const toolLinks = [
         </nav>
       </div>
 
-    </div>
+    </div><!-- /.site-footer__inner -->
+    <p class="site-footer__mobile-copy" aria-hidden="true">&copy; {year} Mateo Rumac. All rights reserved.</p>
   </div>
 </footer>
