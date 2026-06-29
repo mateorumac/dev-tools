@@ -1,0 +1,17 @@
+---
+import ToolLayout from "@/layouts/ToolLayout.astro";
+import { getTool } from "@/data/tools";
+
+const tool = getTool("seo-package-generator");
+---
+
+<ToolLayout tool={tool}>
+  <div class="coming-soon">
+    <span class="coming-soon__label">In development</span>
+    <h2 class="coming-soon__title">Coming soon</h2>
+    <p class="coming-soon__description">
+      Fill in your page details and get a complete SEO package — title, description,
+      canonical, Open Graph, Twitter Cards, and JSON-LD — ready to paste.
+    </p>
+  </div>
+</ToolLayout>

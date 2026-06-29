@@ -1,0 +1,63 @@
+---
+import type { Tool } from "@/types";
+import { canonicalURL, ogImageURL, SITE_NAME } from "@/lib/seo";
+import { softwareApplicationSchema, breadcrumbSchema, webSiteSchema } from "@/lib/schema";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  tool?: Tool;
+  isHome?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  tool,
+  isHome = false,
+} = Astro.props;
+
+const canonicalHref = canonical ?? canonicalURL(Astro.url.pathname);
+const resolvedOgImage = ogImage ?? (tool ? ogImageURL(tool) : `${Astro.site}og/default.png`);
+
+const toolSchema = tool ? JSON.stringify(softwareApplicationSchema(tool)) : null;
+
+const breadcrumbs = tool
+  ? JSON.stringify(
+      breadcrumbSchema([
+        { name: "dev-tools", url: canonicalURL("/") },
+        { name: tool.title, url: canonicalURL(`/${tool.slug}`) },
+      ])
+    )
+  : null;
+
+const siteSchema = isHome ? JSON.stringify(webSiteSchema(SITE_NAME, canonicalURL("/"))) : null;
+---
+
+<!-- Primary -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalHref} />
+
+<!-- Open Graph -->
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalHref} />
+<meta property="og:image" content={resolvedOgImage} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedOgImage} />
+
+<!-- Structured data -->
+{toolSchema && <script is:inline type="application/ld+json" set:html={toolSchema} />}
+{breadcrumbs && <script is:inline type="application/ld+json" set:html={breadcrumbs} />}
+{siteSchema && <script is:inline type="application/ld+json" set:html={siteSchema} />}

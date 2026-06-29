@@ -1,0 +1,107 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import Badge from "@/components/ui/Badge.astro";
+import type { Tool } from "@/types";
+
+interface Props {
+  tool: Tool;
+  hideHeader?: boolean;
+}
+
+const { tool, hideHeader = false } = Astro.props;
+
+const statusLabels: Record<string, string> = {
+  live: "Live",
+  beta: "Beta",
+  "coming-soon": "Coming soon",
+};
+
+const breadcrumbItems = [
+  { label: "All Tools", href: "/" },
+  { label: tool.title },
+];
+
+// CSS vars for the tool accent — applied to the page wrapper so all
+// elements inside (buttons, focus rings, panels, upload zones) inherit
+const accentVars = `--tool-color: ${tool.accent.color}; --tool-color-subtle: ${tool.accent.subtle}; --tool-color-muted: ${tool.accent.muted}; --tool-color-dark: ${tool.accent.dark}; --color-primary: ${tool.accent.color}; --color-primary-hover: ${tool.accent.dark}; --color-primary-subtle: ${tool.accent.subtle}; --color-focus-ring: color-mix(in srgb, ${tool.accent.color} 55%, transparent);`;
+---
+
+<BaseLayout
+  title={tool.seo.title}
+  description={tool.seo.description}
+  tool={tool}
+>
+  <div class="tool-page" style={accentVars}>
+    <div class="container">
+
+      <!-- Breadcrumbs always rendered -->
+      <nav class="tool-header__nav" style="padding-block: var(--space-4) 0;">
+        <Breadcrumbs items={breadcrumbItems} />
+      </nav>
+
+      <!-- Default header — skipped when the tool renders its own hero -->
+      {!hideHeader && (
+        <header class="tool-header" style="border-bottom: none; padding-top: var(--space-4);">
+          <div style="display: flex; align-items: flex-start; gap: var(--space-4); flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 0;">
+              <h1 class="tool-header__title">{tool.title}</h1>
+              <p class="tool-header__description">{tool.description}</p>
+            </div>
+            <Badge variant={tool.status}>{statusLabels[tool.status]}</Badge>
+          </div>
+        </header>
+      )}
+
+      <slot />
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tool-page {
+    /* background handled per-tool via ic-hero::after */
+  }
+
+  /* Tool header inherits the tool background tint */
+  .tool-page :global(.tool-header) {
+    border-bottom-color: color-mix(in srgb, var(--tool-color) 20%, var(--color-border));
+  }
+
+  /* Live/beta badge on the tool page uses tool colour */
+  .tool-page :global(.badge--live),
+  .tool-page :global(.badge--beta) {
+    background-color: var(--tool-color-subtle);
+    color: var(--tool-color);
+    border-color: var(--tool-color-muted);
+  }
+
+  /* Focus ring inherits tool colour */
+  .tool-page :global(:focus-visible) {
+    outline-color: var(--color-focus-ring);
+  }
+
+  /* Primary buttons use tool colour */
+  .tool-page :global(.btn--primary) {
+    background-color: var(--tool-color);
+  }
+  .tool-page :global(.btn--primary:hover) {
+    background-color: var(--tool-color-dark);
+  }
+
+  /* Input focus border */
+  .tool-page :global(input:focus),
+  .tool-page :global(textarea:focus),
+  .tool-page :global(select:focus) {
+    border-color: var(--tool-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-color) 12%, transparent);
+  }
+
+  /* Alert info uses tool colour */
+  .tool-page :global(.alert--info) {
+    background-color: var(--tool-color-subtle);
+    border-color: var(--tool-color-muted);
+    color: color-mix(in srgb, var(--tool-color) 85%, black);
+  }
+</style>

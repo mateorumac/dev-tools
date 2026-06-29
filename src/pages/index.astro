@@ -1,0 +1,46 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BentoGrid from "@/components/shell/BentoGrid.astro";
+import { tools } from "@/data/tools";
+
+const SITE_TITLE = "dev-tools — Browser-based tools for web developers";
+const SITE_DESCRIPTION =
+  "Eight focused browser tools for web developers. Convert images, generate favicons, build legal pages, package SEO metadata. No accounts, no uploads — everything runs locally.";
+---
+
+<BaseLayout
+  title={SITE_TITLE}
+  description={SITE_DESCRIPTION}
+  isHome={true}
+>
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <p class="hero__eyebrow">Developer Toolkit</p>
+      <h1 class="hero__title">
+        Small tools for<br /><span class="hero__accent">real</span> web work.
+      </h1>
+      <p class="hero__subtitle">
+        Convert images, generate favicons, write legal pages, package your
+        SEO metadata and more &mdash; all in your browser.
+      </p>
+      <p class="hero__privacy" aria-label="Privacy note">
+        <span class="hero__privacy-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-0.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+            <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        Your files never leave this tab. Everything stays on your device.
+      </p>
+    </section>
+
+    <!-- Tools grid -->
+    <section class="tools-section" aria-labelledby="tools-heading">
+      <h2 class="visually-hidden" id="tools-heading">Tools</h2>
+      <BentoGrid tools={tools} />
+    </section>
+
+  </div>
+</BaseLayout>

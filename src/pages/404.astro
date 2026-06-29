@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found — dev-tools"
+  description="The page you are looking for does not exist."
+>
+  <div class="container">
+    <div class="empty-state" style="min-height: 60vh;">
+      <p style="font-size: var(--text-4xl); line-height: 1;" aria-hidden="true">404</p>
+      <h1 class="empty-state__title">Page not found</h1>
+      <p class="empty-state__message">
+        The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.
+      </p>
+      <a href="/" class="btn btn--primary" style="margin-top: var(--space-2);">
+        Back to all tools
+      </a>
+    </div>
+  </div>
+</BaseLayout>

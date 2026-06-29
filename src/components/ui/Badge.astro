@@ -1,0 +1,30 @@
+---
+type BadgeVariant =
+  | "default"
+  | "primary"
+  | "success"
+  | "warning"
+  | "danger"
+  | "live"
+  | "beta"
+  | "coming-soon";
+
+interface Props {
+  variant?: BadgeVariant;
+  class?: string;
+}
+
+const { variant = "default", class: className } = Astro.props;
+
+const classes = [
+  "badge",
+  `badge--${variant}`,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<span class={classes}>
+  <slot />
+</span>

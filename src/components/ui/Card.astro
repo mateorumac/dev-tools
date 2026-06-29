@@ -1,0 +1,31 @@
+---
+interface Props {
+  interactive?: boolean;
+  href?: string;
+  class?: string;
+}
+
+const { interactive = false, href, class: className } = Astro.props;
+
+const classes = [
+  "card",
+  interactive ? "card--interactive" : undefined,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{href ? (
+  <a href={href} class={classes}>
+    <slot />
+  </a>
+) : interactive ? (
+  <div class={classes} role="button" tabindex="0">
+    <slot />
+  </div>
+) : (
+  <div class={classes}>
+    <slot />
+  </div>
+)}

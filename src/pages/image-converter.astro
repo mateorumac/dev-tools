@@ -1,0 +1,11 @@
+---
+import ToolLayout from "@/layouts/ToolLayout.astro";
+import { getTool } from "@/data/tools";
+import { ImageConverter as ImageConverterIsland } from "@/components/tools/image-converter/ImageConverter";
+
+const tool = getTool("image-converter");
+---
+
+<ToolLayout tool={tool} hideHeader={true}>
+  <ImageConverterIsland client:load />
+</ToolLayout>

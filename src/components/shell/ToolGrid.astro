@@ -1,0 +1,22 @@
+---
+import type { Tool } from "@/types";
+import ToolCard from "./ToolCard.astro";
+
+interface Props {
+  tools: Tool[];
+  title?: string;
+}
+
+const { tools, title } = Astro.props;
+---
+
+<section>
+  {title && <h2 class="text-xl font-bold" style="margin-bottom: var(--space-6)">{title}</h2>}
+  <ul class="grid grid--tools" role="list">
+    {tools.map((tool) => (
+      <li>
+        <ToolCard tool={tool} />
+      </li>
+    ))}
+  </ul>
+</section>

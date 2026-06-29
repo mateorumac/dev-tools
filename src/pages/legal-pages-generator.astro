@@ -1,0 +1,17 @@
+---
+import ToolLayout from "@/layouts/ToolLayout.astro";
+import { getTool } from "@/data/tools";
+
+const tool = getTool("legal-pages-generator");
+---
+
+<ToolLayout tool={tool}>
+  <div class="coming-soon">
+    <span class="coming-soon__label">In development</span>
+    <h2 class="coming-soon__title">Coming soon</h2>
+    <p class="coming-soon__description">
+      Answer a few questions about your product and get well-structured
+      privacy policy and terms of service pages, exported as HTML or Markdown.
+    </p>
+  </div>
+</ToolLayout>

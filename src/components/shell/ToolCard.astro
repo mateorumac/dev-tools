@@ -1,0 +1,93 @@
+---
+import type { Tool } from "@/types";
+import Badge from "@/components/ui/Badge.astro";
+import ToolIcon from "@/components/ui/ToolIcon.astro";
+import { getCategoryById } from "@/data/categories";
+
+interface Props {
+  tool: Tool;
+  featured?: boolean;
+  wide?: boolean;
+}
+
+const { tool, featured = false, wide = false } = Astro.props;
+
+const isLive = tool.status === "live" || tool.status === "beta";
+
+const statusLabels: Record<string, string> = {
+  live: "Live",
+  beta: "Beta",
+  "coming-soon": "Soon",
+};
+
+const category = getCategoryById(tool.category);
+
+const cardClass = [
+  "bento-card",
+  featured   ? "bento-card--featured" : "bento-card--standard",
+  wide && !featured ? "bento-card--wide" : "",
+].filter(Boolean).join(" ");
+
+// Inline CSS vars so the cascade colours icons, labels, badges, and hover states
+const accentVars = `--tool-color: ${tool.accent.color}; --tool-color-subtle: ${tool.accent.subtle}; --tool-color-muted: ${tool.accent.muted}; --tool-color-dark: ${tool.accent.dark};`;
+---
+
+{isLive ? (
+  <a href={`/${tool.slug}`} class={cardClass} style={accentVars} aria-label={`${tool.title} — open tool`}>
+    {featured ? (
+      <>
+        <div class="bento-card__icon">
+          <ToolIcon icon={tool.icon} size={28} />
+        </div>
+        {category && <p class="bento-card__category">{category.label}</p>}
+        <div class="bento-card__body">
+          <h3 class="bento-card__title">{tool.title}</h3>
+          <p class="bento-card__description">{tool.shortDescription}</p>
+        </div>
+        <div class="bento-card__footer">
+          <Badge variant={tool.status}>{statusLabels[tool.status]}</Badge>
+          <span class="bento-card__cta" aria-hidden="true">
+            Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </div>
+      </>
+    ) : (
+      <>
+        <div class="bento-card__row">
+          <div class="bento-card__icon">
+            <ToolIcon icon={tool.icon} size={20} />
+          </div>
+          <div class="bento-card__meta">
+            {category && <p class="bento-card__category bento-card__category--sm">{category.label}</p>}
+            <h3 class="bento-card__title">{tool.title}</h3>
+            <p class="bento-card__description">{tool.shortDescription}</p>
+          </div>
+        </div>
+        <div class="bento-card__footer">
+          <Badge variant={tool.status}>{statusLabels[tool.status]}</Badge>
+        </div>
+      </>
+    )}
+  </a>
+) : (
+  <div class={cardClass} style={accentVars} aria-label={`${tool.title} — coming soon`}>
+    <div class="bento-card__row">
+      <div class="bento-card__icon">
+        <ToolIcon icon={tool.icon} size={20} />
+      </div>
+      <div class="bento-card__meta">
+        {category && <p class="bento-card__category bento-card__category--sm">{category.label}</p>}
+        <h3 class="bento-card__title">{tool.title}</h3>
+        {tool.shortDescription && (
+          <p class="bento-card__description">{tool.shortDescription}</p>
+        )}
+      </div>
+    </div>
+    <div class="bento-card__footer">
+      <Badge variant="coming-soon">{statusLabels[tool.status]}</Badge>
+    </div>
+  </div>
+)}

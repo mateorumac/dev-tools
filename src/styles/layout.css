@@ -1,0 +1,126 @@
+/* ---- Container ---- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.container--wide {
+  max-width: var(--container-wide);
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}
+
+/* ---- Stack — vertical flow with gap ---- */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack > * + * {
+  margin-top: var(--stack-gap, var(--space-4));
+}
+
+.stack--sm  { --stack-gap: var(--space-2); }
+.stack--md  { --stack-gap: var(--space-4); }
+.stack--lg  { --stack-gap: var(--space-8); }
+.stack--xl  { --stack-gap: var(--space-12); }
+
+/* ---- Cluster — horizontal wrapping row ---- */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-gap, var(--space-3));
+  align-items: center;
+}
+
+.cluster--sm { --cluster-gap: var(--space-2); }
+.cluster--lg { --cluster-gap: var(--space-6); }
+
+/* ---- Grid ---- */
+.grid {
+  display: grid;
+  gap: var(--grid-gap, var(--space-6));
+}
+
+.grid--tools {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 640px) {
+  .grid--2,
+  .grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- Split layout (two columns) ---- */
+.split {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- Page layout ---- */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page__main {
+  flex: 1;
+  padding-block: var(--space-8) var(--space-16);
+}
+
+/* ---- Tool layout ---- */
+.tool-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .tool-layout--sidebar {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+/* ---- Section spacing ---- */
+.section {
+  padding-block: var(--space-12);
+}
+
+.section--lg {
+  padding-block: var(--space-20);
+}

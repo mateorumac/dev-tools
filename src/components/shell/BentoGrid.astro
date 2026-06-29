@@ -1,0 +1,118 @@
+---
+import type { Tool } from "@/types";
+import ToolCard from "./ToolCard.astro";
+import { categories } from "@/data/categories";
+
+interface Props {
+  tools: Tool[];
+}
+
+const { tools } = Astro.props;
+
+// First live/featured tool gets the large cell; the rest fill the grid.
+const featured = tools.find(t => t.featured && t.status === "live")
+  ?? tools.find(t => t.status === "live")
+  ?? tools[0];
+
+const rest = tools.filter(t => t.id !== featured.id);
+
+// Last card is wide when the trailing row would otherwise have 1 empty cell.
+// After placing the 2×2 block, 2 cells absorb col-3 rows 1-2, then rows of 3 fill.
+// The last row is incomplete when (rest.length - 2) % 3 === 2.
+const lastIsWide = rest.length >= 3 && (rest.length - 2) % 3 === 2;
+
+const allCategories = [
+  { id: "all", label: "All" },
+  ...categories.map(c => ({ id: c.id, label: c.label })),
+];
+---
+
+<section aria-label="Tools">
+
+  <!-- Section label -->
+  <p class="bento-section-label">Categories</p>
+
+  <!-- Filter row: pills + count -->
+  <div class="bento-header">
+    <nav class="category-filter" aria-label="Filter by category">
+      {allCategories.map((cat, i) => (
+        <button
+          type="button"
+          class={`category-filter__btn${i === 0 ? " category-filter__btn--active" : ""}`}
+          aria-pressed={i === 0 ? "true" : "false"}
+          disabled={i !== 0}
+          title={i !== 0 ? "Category filtering coming soon" : undefined}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </nav>
+    <span class="bento-header__count" aria-label={`${tools.length} tools`}>{tools.length} tools</span>
+  </div>
+
+  <!-- Bento grid -->
+  <div class="bento-grid" role="list">
+
+    <!-- Featured card: spans 2 cols × 2 rows -->
+    <div role="listitem" style="grid-column: span 2; grid-row: span 2;">
+      <ToolCard tool={featured} featured={true} />
+    </div>
+
+    <!-- Remaining cards -->
+    {rest.map((tool, i) => {
+      const isLast = i === rest.length - 1;
+      const wide = isLast && lastIsWide;
+      return (
+        <div role="listitem" style={wide ? "grid-column: span 2" : undefined}>
+          <ToolCard tool={tool} wide={wide} />
+        </div>
+      );
+    })}
+
+  </div>
+</section>
+
+<style>
+  .bento-section-label {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: var(--space-3);
+  }
+
+  .bento-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-2);
+  }
+
+  /* Remove margin-bottom from the filter nav when inside the header */
+  .bento-header .category-filter {
+    margin-bottom: 0;
+  }
+
+  .bento-header__count {
+    font-size: var(--text-sm);
+    color: var(--gray-400);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* On single-column mobile, collapse all spanning */
+  @media (max-width: 580px) {
+    .bento-grid [role="listitem"] {
+      grid-column: span 1 !important;
+      grid-row: span 1 !important;
+    }
+    .bento-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .bento-header__count { display: none; }
+  }
+</style>
