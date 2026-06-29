@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import BentoGrid from "@/components/shell/BentoGrid.astro";
+import CategoryGrid from "@/components/shell/CategoryGrid";
 import { tools } from "@/data/tools";
+import { categories } from "@/data/categories";
 
 const SITE_TITLE = "dev-tools — Browser-based tools for web developers";
 const SITE_DESCRIPTION =
@@ -39,7 +40,7 @@ const SITE_DESCRIPTION =
     <!-- Tools grid -->
     <section class="tools-section" aria-labelledby="tools-heading">
       <h2 class="visually-hidden" id="tools-heading">Tools</h2>
-      <BentoGrid tools={tools} />
+      <CategoryGrid tools={tools} categories={categories} client:load />
     </section>
 
   </div>
