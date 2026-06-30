@@ -109,7 +109,7 @@ export const tools: Tool[] = [
     description:
       "Fill in your page details and get a complete SEO package: title, description, canonical, OG tags, Twitter Cards, and structured data — ready to paste into your HTML.",
     category: "seo",
-    status: "coming-soon",
+    status: "live",
     tags: ["seo", "meta tags", "open graph", "twitter cards", "json-ld"],
     icon: "search",
     featured: false,

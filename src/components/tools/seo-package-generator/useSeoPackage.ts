@@ -1,0 +1,128 @@
+import { useState, useCallback, useEffect, useMemo } from 'react';
+import type { SeoFields } from './logic';
+import {
+  generateMeta,
+  generateOpenGraph,
+  generateTwitter,
+  generateJsonLd,
+  generateAll,
+  computeScore,
+} from './logic';
+
+export type PreviewTab = 'google' | 'social' | 'twitter';
+export type CodeTab = 'all' | 'meta' | 'og' | 'twitter' | 'jsonld';
+
+const DEFAULT_FIELDS: SeoFields = {
+  title: '',
+  description: '',
+  url: '',
+  siteName: '',
+  ogImage: '',
+  ogType: 'website',
+  twitterCard: 'summary_large_image',
+  twitterHandle: '',
+  noindex: false,
+  nofollow: false,
+  locale: '',
+};
+
+function encodeState(fields: SeoFields): string {
+  try {
+    return btoa(JSON.stringify(fields));
+  } catch {
+    return '';
+  }
+}
+
+function decodeState(hash: string): SeoFields | null {
+  try {
+    const raw = hash.startsWith('#') ? hash.slice(1) : hash;
+    const parsed: unknown = JSON.parse(atob(raw));
+    if (typeof parsed === 'object' && parsed !== null && 'title' in parsed) {
+      return { ...DEFAULT_FIELDS, ...(parsed as Partial<SeoFields>) };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function useSeoPackage() {
+  const [fields, setFields] = useState<SeoFields>(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const decoded = decodeState(window.location.hash);
+      if (decoded) return decoded;
+    }
+    return DEFAULT_FIELDS;
+  });
+
+  const [previewTab, setPreviewTab] = useState<PreviewTab>('google');
+  const [codeTab, setCodeTab] = useState<CodeTab>('all');
+  const [copiedSection, setCopiedSection] = useState<string | null>(null);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+
+  // Sync form state into URL hash so links are shareable
+  useEffect(() => {
+    const encoded = encodeState(fields);
+    window.history.replaceState(null, '', `#${encoded}`);
+  }, [fields]);
+
+  const setField = useCallback(<K extends keyof SeoFields>(key: K, value: SeoFields[K]) => {
+    setFields(prev => ({ ...prev, [key]: value }));
+  }, []);
+
+  const resetFields = useCallback(() => {
+    setFields(DEFAULT_FIELDS);
+    window.history.replaceState(null, '', window.location.pathname);
+  }, []);
+
+  const output = useMemo(() => ({
+    meta: generateMeta(fields),
+    og: generateOpenGraph(fields),
+    twitter: generateTwitter(fields),
+    jsonld: generateJsonLd(fields),
+    all: generateAll(fields),
+  }), [fields]);
+
+  const score = useMemo(() => computeScore(fields), [fields]);
+
+  const hasContent = Boolean(fields.title || fields.description || fields.url);
+
+  const copy = useCallback(async (section: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedSection(section);
+      setTimeout(() => setCopiedSection(null), 1500);
+    } catch {
+      // clipboard access denied — silently ignore
+    }
+  }, []);
+
+  const downloadHtml = useCallback(() => {
+    const blob = new Blob([output.all], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'seo-tags.html';
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [output.all]);
+
+  return {
+    fields,
+    setField,
+    resetFields,
+    previewTab,
+    setPreviewTab,
+    codeTab,
+    setCodeTab,
+    copiedSection,
+    advancedOpen,
+    setAdvancedOpen,
+    output,
+    score,
+    hasContent,
+    copy,
+    downloadHtml,
+  };
+}
