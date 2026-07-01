@@ -140,8 +140,8 @@ export function LegalPagesGenerator() {
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             ),
-            title: '100% private',
-            desc: 'All generation happens in your browser. Your details never leave your device.',
+            title: 'Professional Templates',
+            desc: 'Industry-standard structure and language.',
           },
           {
             icon: (
@@ -150,8 +150,8 @@ export function LegalPagesGenerator() {
                 <polyline points="14 2 14 8 20 8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             ),
-            title: '4 documents',
-            desc: 'Privacy Policy, Terms & Conditions, Cookie Policy, and Disclaimer — all from one form.',
+            title: 'Live Preview',
+            desc: 'Instant updates as you change inputs.',
           },
           {
             icon: (
@@ -160,8 +160,8 @@ export function LegalPagesGenerator() {
                 <path d="m9 12 2 2 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             ),
-            title: 'Smart conditionals',
-            desc: 'Content adapts to your choices: GDPR, CCPA, payment processor, analytics, and more.',
+            title: 'Share & Reuse',
+            desc: 'Save your config in the URL and share it.',
           },
           {
             icon: (
@@ -170,8 +170,8 @@ export function LegalPagesGenerator() {
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
               </svg>
             ),
-            title: 'Shareable config',
-            desc: 'Your settings are saved in the URL so you can bookmark or share your configuration.',
+            title: 'Export Anywhere',
+            desc: 'Download as .md or .html and use anywhere.',
           },
         ].map(({ icon, title, desc }) => (
           <div key={title} className="lp-feature">

@@ -105,8 +105,6 @@ export function buildMarkdown(
     ``,
     `**Last updated:** ${formatDate(effectiveDate)}`,
     ``,
-    `> **Starter template — not legal advice.** This document was generated as a starting point. Review it with a qualified attorney before publishing to ensure it meets your specific legal requirements and jurisdiction.`,
-    ``,
     `---`,
     ``,
   ].join('\n');

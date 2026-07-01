@@ -406,12 +406,6 @@ export function computeCompleteness(f: LegalFields): CompletenessScore {
           },
         ]
       : []),
-    {
-      id: 'legal-disclaimer',
-      label: 'Legal disclaimer included',
-      hint: 'All documents include a "starter template, not legal advice" notice',
-      status: 'pass' as const,
-    },
   ];
 
   const score = checks.filter(c => c.status === 'pass').length;
