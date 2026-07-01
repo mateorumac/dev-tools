@@ -122,11 +122,12 @@ function TwitterPreview({ fields, hasContent }: { fields: SeoFields; hasContent:
               <img src={fields.ogImage} alt="Twitter card preview" className="sp-tw-card__img" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
             ) : (
               <div className="sp-og-card__img-placeholder" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
                   <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="1.5"/>
                   <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
                   <path d="m3 15 5-5 4 4 3-3 6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
+                {isEmpty && <span className="sp-og-card__img-label">Social image appears here</span>}
               </div>
             )}
           </div>

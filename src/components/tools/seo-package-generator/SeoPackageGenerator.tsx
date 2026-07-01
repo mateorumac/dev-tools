@@ -62,6 +62,66 @@ export function SeoPackageGenerator() {
   const ringTrackColor = '#E5E7EB';
   const ringFillColor = scoreClass === 'good' ? '#10B981' : scoreClass === 'warn' ? '#F59E0B' : '#EF4444';
 
+  const seoHealthCard = (
+    <div className="sp-card sp-health">
+      <div className="sp-card__head">
+        <div className="sp-health__title">
+          <span>SEO Health</span>
+        </div>
+      </div>
+
+      <div className="sp-health__body">
+        <div
+          className="sp-health__ring"
+          role="progressbar"
+          aria-valuenow={pct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={`${pct}% healthy — ${seoHealthLabel(pct)}`}
+        >
+          <svg viewBox="0 0 132 132" fill="none">
+            <circle cx="66" cy="66" r={ringRadius} stroke={ringTrackColor} strokeWidth="10" />
+            <circle
+              cx="66"
+              cy="66"
+              r={ringRadius}
+              stroke={ringFillColor}
+              strokeWidth="10"
+              strokeDasharray={ringCircumference}
+              strokeDashoffset={ringOffset}
+              strokeLinecap="round"
+              transform="rotate(-90 66 66)"
+              style={{ transition: 'stroke-dashoffset 0.4s ease' }}
+            />
+          </svg>
+          <div className="sp-health__ring-label" aria-hidden="true">
+            <span className="sp-health__pct">{pct}%</span>
+            <span className={`sp-health__status sp-health__status--${scoreClass}`}>
+              {seoHealthLabel(pct)}
+            </span>
+          </div>
+        </div>
+
+        <ul className="sp-checklist" aria-label="SEO health checks">
+          {score.checks.map(check => (
+            <li key={check.id} className={`sp-checklist__item sp-checklist__item--${check.status}`}>
+              <span className="sp-checklist__icon" aria-hidden="true">
+                <svg width="8" height="8" viewBox="0 0 15 15" fill="none">
+                  <path d="M2.5 7.5l3.5 3.5 6.5-6.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span className="sp-checklist__label">{check.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {hasSeoIssues && (
+        <p className="sp-health__footer">Review the missing items to improve your SEO tags.</p>
+      )}
+    </div>
+  );
+
   return (
     <div className="sp-root">
 
@@ -91,7 +151,7 @@ export function SeoPackageGenerator() {
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </span>
-              Everything runs in your browser. Nothing is sent anywhere.
+              Your files never leave this tab. Everything stays on your device.
             </p>
           </div>
         </div>
@@ -113,80 +173,31 @@ export function SeoPackageGenerator() {
 
         {/* Right: sticky output column */}
         <div className="sp-right">
-          {/* SEO Health card */}
-          <div className="sp-card sp-health">
-            <div className="sp-card__head">
-              <div className="sp-health__title">
-                <span>SEO Health</span>
-              </div>
-            </div>
+          {/* SEO Health card — joins the sticky stack while Advanced is
+              expanded (the left form is taller then, so there's more
+              scroll room to make it worth keeping in view too). */}
+          {!advancedOpen && seoHealthCard}
 
-            <div className="sp-health__body">
-              <div
-                className="sp-health__ring"
-                role="progressbar"
-                aria-valuenow={pct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`${pct}% healthy — ${seoHealthLabel(pct)}`}
-              >
-                <svg viewBox="0 0 132 132" fill="none">
-                  <circle cx="66" cy="66" r={ringRadius} stroke={ringTrackColor} strokeWidth="10" />
-                  <circle
-                    cx="66"
-                    cy="66"
-                    r={ringRadius}
-                    stroke={ringFillColor}
-                    strokeWidth="10"
-                    strokeDasharray={ringCircumference}
-                    strokeDashoffset={ringOffset}
-                    strokeLinecap="round"
-                    transform="rotate(-90 66 66)"
-                    style={{ transition: 'stroke-dashoffset 0.4s ease' }}
-                  />
-                </svg>
-                <div className="sp-health__ring-label" aria-hidden="true">
-                  <span className="sp-health__pct">{pct}%</span>
-                  <span className={`sp-health__status sp-health__status--${scoreClass}`}>
-                    {seoHealthLabel(pct)}
-                  </span>
-                </div>
-              </div>
+          <div className="sp-output-stack">
+            {advancedOpen && seoHealthCard}
 
-              <ul className="sp-checklist" aria-label="SEO health checks">
-                {score.checks.map(check => (
-                  <li key={check.id} className={`sp-checklist__item sp-checklist__item--${check.status}`}>
-                    <span className="sp-checklist__icon" aria-hidden="true">
-                      <svg width="8" height="8" viewBox="0 0 15 15" fill="none">
-                        <path d="M2.5 7.5l3.5 3.5 6.5-6.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                    <span className="sp-checklist__label">{check.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <PreviewCard
+              fields={fields}
+              activeTab={previewTab}
+              onTab={setPreviewTab}
+              hasContent={hasContent}
+            />
 
-            {hasSeoIssues && (
-              <p className="sp-health__footer">Review the missing items to improve your SEO tags.</p>
-            )}
+            <CodeCard
+              output={output}
+              activeTab={codeTab}
+              copiedSection={copiedSection}
+              onTab={setCodeTab}
+              onCopy={copy}
+              onDownload={downloadHtml}
+              compact={advancedOpen && previewTab !== 'google' && codeTab === 'all'}
+            />
           </div>
-
-          <PreviewCard
-            fields={fields}
-            activeTab={previewTab}
-            onTab={setPreviewTab}
-            hasContent={hasContent}
-          />
-
-          <CodeCard
-            output={output}
-            activeTab={codeTab}
-            copiedSection={copiedSection}
-            onTab={setCodeTab}
-            onCopy={copy}
-            onDownload={downloadHtml}
-          />
         </div>
       </div>
 

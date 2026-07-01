@@ -15,6 +15,9 @@ interface Props {
   onTab: (tab: CodeTab) => void;
   onCopy: (section: string, text: string) => void;
   onDownload: () => void;
+  /** Shortens the code preview so it doesn't outgrow the left form when
+   *  Advanced is expanded and a taller Social/Twitter preview is shown above. */
+  compact?: boolean;
 }
 
 const TABS: { id: CodeTab; label: string }[] = [
@@ -59,17 +62,31 @@ function CopyButton({ section, text, copiedSection, onCopy }: {
   );
 }
 
-function CodeBlock({ code, section, copiedSection, onCopy }: {
+function CodeBlock({ code, section, copiedSection, onCopy, onDownload }: {
   code: string;
   section: string;
   copiedSection: string | null;
   onCopy: (section: string, text: string) => void;
+  onDownload: () => void;
 }) {
   const isEmpty = !code.trim();
   return (
     <div className="sp-code-block">
       <div className="sp-code-block__toolbar">
         <CopyButton section={section} text={code} copiedSection={copiedSection} onCopy={onCopy} />
+        <button
+          type="button"
+          className="sp-download-btn"
+          onClick={onDownload}
+          aria-label="Download as .html file"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+            <polyline points="7 10 12 15 17 10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+          </svg>
+          .html
+        </button>
       </div>
       <pre className="sp-code-pre" aria-label={`${section} code output`}>
         <code>{isEmpty ? '<!-- Fill in the form to generate tags -->' : code}</code>
@@ -78,13 +95,11 @@ function CodeBlock({ code, section, copiedSection, onCopy }: {
   );
 }
 
-export function CodeCard({ output, activeTab, copiedSection, onTab, onCopy, onDownload }: Props) {
-  const currentText = output[activeTab];
-
+export function CodeCard({ output, activeTab, copiedSection, onTab, onCopy, onDownload, compact }: Props) {
   return (
-    <div className="sp-card sp-code-card">
+    <div className={`sp-card sp-code-card${compact ? ' sp-code-card--compact' : ''}`}>
       {/* Header */}
-      <div className="sp-card__head sp-card__head--code">
+      <div className="sp-card__head">
         <div className="sp-tabs sp-tabs--sm" role="tablist" aria-label="Code output tabs">
           {TABS.map(tab => (
             <button
@@ -100,22 +115,6 @@ export function CodeCard({ output, activeTab, copiedSection, onTab, onCopy, onDo
               {tab.label}
             </button>
           ))}
-        </div>
-        <div className="sp-code-actions">
-          <CopyButton section={`${activeTab}-header`} text={currentText} copiedSection={copiedSection} onCopy={onCopy} />
-          <button
-            type="button"
-            className="sp-download-btn"
-            onClick={onDownload}
-            aria-label="Download as .html file"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
-              <polyline points="7 10 12 15 17 10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
-              <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
-            </svg>
-            .html
-          </button>
         </div>
       </div>
 
@@ -134,6 +133,7 @@ export function CodeCard({ output, activeTab, copiedSection, onTab, onCopy, onDo
             section={tab.id}
             copiedSection={copiedSection}
             onCopy={onCopy}
+            onDownload={onDownload}
           />
         </div>
       ))}

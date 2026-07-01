@@ -56,7 +56,7 @@ export function InputForm({ fields, advancedOpen, onField, onAdvancedToggle, onR
 
       {/* ── Page Essentials ─────────────────────────────────────────── */}
       <section className="sp-section">
-        <p className="sp-section-label">Page essentials</p>
+        <p className="sp-section-label"><span className="sp-section-num" aria-hidden="true">1</span>Page essentials</p>
 
         <div className="sp-field">
           <div className="sp-field-label-row">
@@ -136,7 +136,7 @@ export function InputForm({ fields, advancedOpen, onField, onAdvancedToggle, onR
 
       {/* ── Social / Open Graph ─────────────────────────────────────── */}
       <section className="sp-section">
-        <p className="sp-section-label">Social / Open Graph</p>
+        <p className="sp-section-label"><span className="sp-section-num" aria-hidden="true">2</span>Social / Open Graph</p>
 
         <div className="sp-field">
           <FieldLabel htmlFor="sp-og-image" label="Social image URL" hint="1200×630 recommended" />
@@ -206,7 +206,7 @@ export function InputForm({ fields, advancedOpen, onField, onAdvancedToggle, onR
         </div>
       </section>
 
-      <div className="sp-divider" />
+      <div className="sp-divider sp-divider--tight sp-divider--tight-below" />
 
       {/* ── Advanced ─────────────────────────────────────────────────── */}
       <section className="sp-section sp-section--advanced">
@@ -216,7 +216,9 @@ export function InputForm({ fields, advancedOpen, onField, onAdvancedToggle, onR
           onClick={onAdvancedToggle}
           aria-expanded={advancedOpen}
         >
-          <span className="sp-section-label" style={{ marginBottom: 0 }}>Advanced</span>
+          <span className="sp-section-label" style={{ marginBottom: 0, display: 'flex', alignItems: 'center' }}>
+            <span className="sp-section-num" aria-hidden="true">3</span>Advanced
+          </span>
           <svg
             className={`sp-chevron${advancedOpen ? ' sp-chevron--open' : ''}`}
             width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"
@@ -265,8 +267,6 @@ export function InputForm({ fields, advancedOpen, onField, onAdvancedToggle, onR
           </div>
         )}
       </section>
-
-      <div className="sp-divider" />
 
       {/* ── Reset ───────────────────────────────────────────────────── */}
       <div className="sp-form-footer">
