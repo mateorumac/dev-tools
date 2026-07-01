@@ -31,6 +31,12 @@ export interface SeoScore {
   checks: SeoCheck[];
 }
 
+export function seoHealthLabel(percentage: number): string {
+  if (percentage >= 85) return 'Excellent';
+  if (percentage >= 50) return 'Good';
+  return 'Needs work';
+}
+
 export type CharStatus = 'empty' | 'good' | 'warn';
 
 export function titleStatus(title: string): CharStatus {

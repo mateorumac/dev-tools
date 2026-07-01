@@ -1,5 +1,6 @@
 import { tools } from '@/data/tools';
 import { useSeoPackage } from './useSeoPackage';
+import { seoHealthLabel } from './logic';
 import { InputForm } from './InputForm';
 import { PreviewCard } from './PreviewCard';
 import { CodeCard } from './CodeCard';
@@ -52,6 +53,14 @@ export function SeoPackageGenerator() {
 
   const pct = Math.round((score.score / score.total) * 100);
   const scoreClass = pct === 100 ? 'good' : pct >= 50 ? 'warn' : 'low';
+  const hasSeoIssues = score.checks.some(check => check.status !== 'pass');
+
+  // SVG circular progress
+  const ringRadius = 53;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - pct / 100);
+  const ringTrackColor = '#E5E7EB';
+  const ringFillColor = scoreClass === 'good' ? '#10B981' : scoreClass === 'warn' ? '#F59E0B' : '#EF4444';
 
   return (
     <div className="sp-root">
@@ -108,47 +117,59 @@ export function SeoPackageGenerator() {
           <div className="sp-card sp-health">
             <div className="sp-card__head">
               <div className="sp-health__title">
-                <span className={`sp-health__dot sp-health__dot--${scoreClass}`} aria-hidden="true" />
                 <span>SEO Health</span>
               </div>
-              <span className={`sp-score-chip sp-score-chip--${scoreClass}`} aria-label={`${score.score} of ${score.total} checks passed`}>
-                {score.score}/{score.total}
-              </span>
             </div>
-            <div className="sp-health__bar" aria-hidden="true">
+
+            <div className="sp-health__body">
               <div
-                className={`sp-health__bar-fill sp-health__bar-fill--${scoreClass}`}
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-            <ul className="sp-checklist" aria-label="SEO health checks">
-              {score.checks.map(check => (
-                <li key={check.id} className={`sp-checklist__item sp-checklist__item--${check.status}`}>
-                  <span className="sp-checklist__icon" aria-hidden="true">
-                    {check.status === 'pass' ? (
-                      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-                        <circle cx="7.5" cy="7.5" r="7.5" fill="currentColor"/>
-                        <path d="M4 7.5l2.5 2.5 4.5-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    ) : check.status === 'warn' ? (
-                      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-                        <circle cx="7.5" cy="7.5" r="7.5" fill="currentColor"/>
-                        <path d="M7.5 4.5v3.25" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-                        <circle cx="7.5" cy="10.5" r="0.875" fill="white"/>
-                      </svg>
-                    ) : (
-                      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-                        <circle cx="7.5" cy="7.5" r="6.75" stroke="currentColor" strokeWidth="1.5"/>
-                      </svg>
-                    )}
+                className="sp-health__ring"
+                role="progressbar"
+                aria-valuenow={pct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={`${pct}% healthy — ${seoHealthLabel(pct)}`}
+              >
+                <svg viewBox="0 0 132 132" fill="none">
+                  <circle cx="66" cy="66" r={ringRadius} stroke={ringTrackColor} strokeWidth="10" />
+                  <circle
+                    cx="66"
+                    cy="66"
+                    r={ringRadius}
+                    stroke={ringFillColor}
+                    strokeWidth="10"
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringOffset}
+                    strokeLinecap="round"
+                    transform="rotate(-90 66 66)"
+                    style={{ transition: 'stroke-dashoffset 0.4s ease' }}
+                  />
+                </svg>
+                <div className="sp-health__ring-label" aria-hidden="true">
+                  <span className="sp-health__pct">{pct}%</span>
+                  <span className={`sp-health__status sp-health__status--${scoreClass}`}>
+                    {seoHealthLabel(pct)}
                   </span>
-                  <span className="sp-checklist__label">{check.label}</span>
-                  {check.hint && (
-                    <span className="sp-checklist__hint">{check.hint}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
+                </div>
+              </div>
+
+              <ul className="sp-checklist" aria-label="SEO health checks">
+                {score.checks.map(check => (
+                  <li key={check.id} className={`sp-checklist__item sp-checklist__item--${check.status}`}>
+                    <span className="sp-checklist__icon" aria-hidden="true">
+                      <svg width="8" height="8" viewBox="0 0 15 15" fill="none">
+                        <path d="M2.5 7.5l3.5 3.5 6.5-6.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <span className="sp-checklist__label">{check.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {hasSeoIssues && (
+              <p className="sp-health__footer">Review the missing items to improve your SEO tags.</p>
+            )}
           </div>
 
           <PreviewCard

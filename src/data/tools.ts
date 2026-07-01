@@ -87,7 +87,7 @@ export const tools: Tool[] = [
     description:
       "Answer a few questions about your product and get well-structured legal pages. Export as HTML or Markdown. Not legal advice — consult a lawyer for compliance.",
     category: "legal",
-    status: "coming-soon",
+    status: "live",
     tags: ["privacy policy", "terms of service", "legal", "gdpr"],
     icon: "document",
     featured: false,

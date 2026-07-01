@@ -1,0 +1,231 @@
+import { tools } from '@/data/tools';
+import { useLegalPages } from './useLegalPages';
+import { InputForm } from './InputForm';
+import { CompletenessCard } from './CompletenessCard';
+import { DocumentCard } from './DocumentCard';
+import { StickyBar } from './StickyBar';
+
+const RELATED_SLUGS = ['cookie-consent-builder', 'seo-package-generator', 'website-audit-helper'];
+
+const RELATED_ICONS: Record<string, React.ReactNode> = {
+  'cookie-consent-builder': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  'seo-package-generator': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.75" />
+      <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  ),
+  'website-audit-helper': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3 3h18v18H3z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M3 9h18M9 21V9" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  ),
+};
+
+export function LegalPagesGenerator() {
+  const {
+    fields,
+    setField,
+    applyPreset,
+    resetFields,
+    activeDoc,
+    setActiveDoc,
+    viewMode,
+    setViewMode,
+    copiedSection,
+    completeness,
+    activeDocData,
+    copy,
+    downloadMd,
+    downloadHtml,
+    mdToHtml,
+    mdToPlainText,
+    DOCUMENT_GENERATORS,
+  } = useLegalPages();
+
+  const relatedTools = RELATED_SLUGS
+    .map(slug => tools.find(t => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => t !== undefined);
+
+  return (
+    <div className="lp-root">
+
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <div className="lp-hero">
+        <span className="lp-hero__live" aria-label="Status: Live">Live</span>
+        <div className="lp-hero__inner">
+          <div className="lp-hero__icon-wrap" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              <polyline points="14 2 14 8 20 8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+              <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+              <polyline points="10 9 9 9 8 9" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+            </svg>
+          </div>
+          <div className="lp-hero__content">
+            <div className="lp-hero__top-row">
+              <span className="lp-hero__category">Legal</span>
+            </div>
+            <h1 className="lp-hero__title">Legal Pages Generator</h1>
+            <p className="lp-hero__desc">
+              Generate privacy policy, terms &amp; conditions, cookie policy and disclaimer for your website or app. Customize, preview and export instantly.
+            </p>
+            <p className="lp-hero__privacy">
+              <span className="lp-hero__privacy-icon" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                  <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              Starter templates, not legal advice. Review with a qualified attorney.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Two-column workspace ───────────────────────────────────────── */}
+      <div className="lp-layout">
+
+        {/* Left: form */}
+        <div className="lp-left">
+          <InputForm
+            fields={fields}
+            onField={setField}
+            onPreset={applyPreset}
+            onReset={resetFields}
+          />
+        </div>
+
+        {/* Right: sticky output column */}
+        <div className="lp-right">
+          <CompletenessCard score={completeness} />
+          <DocumentCard
+            generators={DOCUMENT_GENERATORS}
+            activeDoc={activeDoc}
+            activeDocData={activeDocData}
+            viewMode={viewMode}
+            copiedSection={copiedSection}
+            onDocTab={setActiveDoc}
+            onViewMode={setViewMode}
+            onCopy={copy}
+            onDownloadMd={downloadMd}
+            onDownloadHtml={downloadHtml}
+            mdToHtml={mdToHtml}
+            mdToPlainText={mdToPlainText}
+          />
+        </div>
+      </div>
+
+      {/* ── Mobile sticky bar ─────────────────────────────────────────── */}
+      <StickyBar
+        score={completeness}
+        activeDocData={activeDocData}
+        copiedSection={copiedSection}
+        onCopy={copy}
+        onDownloadMd={downloadMd}
+      />
+
+      {/* ── Feature cards ─────────────────────────────────────────────── */}
+      <div className="lp-features" aria-label="Tool features">
+        {[
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ),
+            title: '100% private',
+            desc: 'All generation happens in your browser. Your details never leave your device.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                <polyline points="14 2 14 8 20 8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ),
+            title: '4 documents',
+            desc: 'Privacy Policy, Terms & Conditions, Cookie Policy, and Disclaimer — all from one form.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.75" />
+                <path d="m9 12 2 2 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ),
+            title: 'Smart conditionals',
+            desc: 'Content adapts to your choices: GDPR, CCPA, payment processor, analytics, and more.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+              </svg>
+            ),
+            title: 'Shareable config',
+            desc: 'Your settings are saved in the URL so you can bookmark or share your configuration.',
+          },
+        ].map(({ icon, title, desc }) => (
+          <div key={title} className="lp-feature">
+            <div className="lp-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="lp-feature__body">
+              <p className="lp-feature__title">{title}</p>
+              <p className="lp-feature__desc">{desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── About + Related ───────────────────────────────────────────── */}
+      <div className="lp-about-related">
+        <div className="lp-about">
+          <h2 className="lp-section-title">About this tool</h2>
+          <p className="lp-about__body">
+            Legal Pages Generator helps you create essential legal documents for your website or app in minutes. Choose your options, review the live preview, and export clean, ready-to-use Markdown or HTML files.
+          </p>
+          <div className="lp-about__perfect-for">
+            <p className="lp-about__perfect-label">Perfect for</p>
+            <div className="lp-about__tags">
+              {['SaaS products', 'Blogs', 'Agencies', 'Ecommerce', 'Developer tools', 'Portfolios'].map(tag => (
+                <span key={tag} className="lp-about__tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="lp-related">
+          <h2 className="lp-section-title">Related tools</h2>
+          <div className="lp-related-list">
+            {relatedTools.map(tool => (
+              <a key={tool.slug} href={`/${tool.slug}`} className="lp-related-item">
+                <span
+                  className="lp-related-icon"
+                  style={{ backgroundColor: tool.accent.subtle, color: tool.accent.color }}
+                  aria-hidden="true"
+                >
+                  {RELATED_ICONS[tool.slug] ?? null}
+                </span>
+                <div className="lp-related-content">
+                  <span className="lp-related-name">{tool.title}</span>
+                  <span className="lp-related-desc">{tool.shortDescription}</span>
+                </div>
+                <svg className="lp-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+}
