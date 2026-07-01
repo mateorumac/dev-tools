@@ -161,6 +161,17 @@
   min-width: 0;
 }
 
+/* Sticky output stack: document preview + Export & Download.
+   Desktop/tablet only — keeps the output visible while the (often taller)
+   form on the left scrolls. Disabled on mobile where layout is single-column. */
+.lp-output-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: sticky;
+  top: 72px;
+}
+
 /* ── Card ─────────────────────────────────────────────────────────── */
 
 .lp-card {
@@ -1290,6 +1301,11 @@
 
   .lp-layout {
     grid-template-columns: 1fr;
+  }
+
+  .lp-output-stack {
+    position: static;
+    top: auto;
   }
 
   .lp-sticky-bar {

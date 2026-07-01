@@ -102,23 +102,25 @@ export function LegalPagesGenerator() {
           />
         </div>
 
-        {/* Right: sticky output column */}
+        {/* Right: output column */}
         <div className="lp-right">
           <CompletenessCard score={completeness} />
-          <DocumentCard
-            generators={DOCUMENT_GENERATORS}
-            activeDoc={activeDoc}
-            activeDocData={activeDocData}
-            viewMode={viewMode}
-            copiedSection={copiedSection}
-            onDocTab={setActiveDoc}
-            onViewMode={setViewMode}
-            onCopy={copy}
-            onDownloadMd={downloadMd}
-            onDownloadHtml={downloadHtml}
-            mdToHtml={mdToHtml}
-            mdToPlainText={mdToPlainText}
-          />
+          <div className="lp-output-stack">
+            <DocumentCard
+              generators={DOCUMENT_GENERATORS}
+              activeDoc={activeDoc}
+              activeDocData={activeDocData}
+              viewMode={viewMode}
+              copiedSection={copiedSection}
+              onDocTab={setActiveDoc}
+              onViewMode={setViewMode}
+              onCopy={copy}
+              onDownloadMd={downloadMd}
+              onDownloadHtml={downloadHtml}
+              mdToHtml={mdToHtml}
+              mdToPlainText={mdToPlainText}
+            />
+          </div>
         </div>
       </div>
 

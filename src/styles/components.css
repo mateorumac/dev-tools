@@ -1376,3 +1376,61 @@ a.bento-card {
   .bento-card--featured .bento-card__icon { width: 2.75rem; height: 2.75rem; }
   .bento-card--featured .bento-card__title { font-size: var(--text-xl); }
 }
+
+/* ================================================================== */
+/* PER-TOOL CHROME ACCENT — recolors header logo, header/footer        */
+/* support CTAs, and the footer privacy icon to match the active       */
+/* tool's own accent, on tool pages where that's been requested.       */
+/* Homepage and tools not listed here keep the default teal.           */
+/* ================================================================== */
+
+body[data-tool="legal-pages-generator"] .site-header__logo-mark,
+body[data-tool="legal-pages-generator"] .site-header__cta,
+body[data-tool="legal-pages-generator"] .site-footer__cta {
+  background-color: #1D4ED8;
+}
+
+body[data-tool="legal-pages-generator"] .site-header__cta:hover,
+body[data-tool="legal-pages-generator"] .site-footer__cta:hover {
+  background-color: #1E40AF;
+}
+
+body[data-tool="legal-pages-generator"] .site-footer__privacy-icon {
+  color: #1D4ED8;
+}
+
+body[data-tool="seo-package-generator"] .site-header__logo-mark,
+body[data-tool="seo-package-generator"] .site-header__cta,
+body[data-tool="seo-package-generator"] .site-footer__cta {
+  background-color: var(--green-600);
+}
+
+body[data-tool="seo-package-generator"] .site-header__cta:hover,
+body[data-tool="seo-package-generator"] .site-footer__cta:hover {
+  background-color: var(--green-700);
+}
+
+body[data-tool="seo-package-generator"] .site-footer__privacy-icon {
+  color: var(--green-600);
+}
+
+@media (max-width: 768px) {
+  /* Mobile header CTA becomes a ghost circle — recolor its border/text too */
+  body[data-tool="legal-pages-generator"] .site-header__cta {
+    color: #1D4ED8;
+    border-color: #1D4ED8;
+  }
+  body[data-tool="legal-pages-generator"] .site-header__cta:hover {
+    background-color: #EFF6FF;
+    border-color: #1D4ED8;
+  }
+
+  body[data-tool="seo-package-generator"] .site-header__cta {
+    color: var(--green-600);
+    border-color: var(--green-600);
+  }
+  body[data-tool="seo-package-generator"] .site-header__cta:hover {
+    background-color: var(--green-50);
+    border-color: var(--green-600);
+  }
+}

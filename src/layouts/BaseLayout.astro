@@ -33,7 +33,7 @@ const { title, description, canonical, ogImage, tool, isHome } = Astro.props;
       isHome={isHome}
     />
   </head>
-  <body class="page">
+  <body class="page" data-tool={tool?.slug}>
     <Header />
     <main class="page__main" id="main-content">
       <slot />
