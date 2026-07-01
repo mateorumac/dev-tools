@@ -348,39 +348,38 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
       {/* ── 3. Compliance ────────────────────────────────────────────── */}
       <CollapsibleSection label="Compliance" num={3}>
 
-        <div className="lp-field">
-          <p className="lp-label">Privacy regulations</p>
-          <div className="lp-checks">
-            <CheckToggle
-              id="lp-gdpr"
-              label="GDPR (EU / UK users)"
-              checked={fields.gdprEnabled}
-              onChange={v => onField('gdprEnabled', v)}
+        <div className="lp-field-row">
+          <div className="lp-field">
+            <div className="lp-checks">
+              <CheckToggle
+                id="lp-gdpr"
+                label="GDPR (EU / UK users)"
+                checked={fields.gdprEnabled}
+                onChange={v => onField('gdprEnabled', v)}
+              />
+              <CheckToggle
+                id="lp-ccpa"
+                label="CCPA / CPRA (California)"
+                checked={fields.ccpaEnabled}
+                onChange={v => onField('ccpaEnabled', v)}
+              />
+            </div>
+          </div>
+
+          <div className="lp-field lp-field--end">
+            <FieldLabel
+              htmlFor="lp-retention"
+              label="Data retention period"
             />
-            <CheckToggle
-              id="lp-ccpa"
-              label="CCPA / CPRA (California)"
-              checked={fields.ccpaEnabled}
-              onChange={v => onField('ccpaEnabled', v)}
+            <input
+              id="lp-retention"
+              type="text"
+              className="lp-input lp-input--compact"
+              placeholder="24 months"
+              value={fields.dataRetentionPeriod}
+              onChange={e => onField('dataRetentionPeriod', e.target.value)}
             />
           </div>
-          <HintLine type="info">Suggested automatically from your jurisdiction selection</HintLine>
-        </div>
-
-        <div className="lp-field">
-          <FieldLabel
-            htmlFor="lp-retention"
-            label="Data retention period"
-            hint="e.g. 24 months"
-          />
-          <input
-            id="lp-retention"
-            type="text"
-            className="lp-input"
-            placeholder="24 months"
-            value={fields.dataRetentionPeriod}
-            onChange={e => onField('dataRetentionPeriod', e.target.value)}
-          />
         </div>
 
       </CollapsibleSection>
@@ -390,46 +389,48 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
       {/* ── 4. Terms & Conditions ────────────────────────────────────── */}
       <CollapsibleSection label="Terms &amp; Conditions Options" num={4}>
 
-        <div className="lp-field">
-          <div className="lp-checks">
-            <CheckToggle
-              id="lp-paid"
-              label="Paid products / subscriptions"
-              checked={fields.paidProduct}
-              onChange={v => onField('paidProduct', v)}
-            />
-            <CheckToggle
-              id="lp-termination"
-              label="Account termination clause"
-              checked={fields.accountTermination}
-              onChange={v => onField('accountTermination', v)}
-            />
-            <CheckToggle
-              id="lp-aup"
-              label="Acceptable use / prohibited conduct"
-              checked={fields.acceptableUseClause}
-              onChange={v => onField('acceptableUseClause', v)}
-            />
-          </div>
-        </div>
-
-        {fields.paidProduct && (
+        <div className="lp-field-row">
           <div className="lp-field">
+            <div className="lp-checks">
+              <CheckToggle
+                id="lp-paid"
+                label="Paid products / subscriptions"
+                checked={fields.paidProduct}
+                onChange={v => onField('paidProduct', v)}
+              />
+            </div>
+
             <FieldLabel
               htmlFor="lp-refund"
-              label="Refund window"
-              hint="e.g. 14 days"
+              label="Refund window (days)"
             />
             <input
               id="lp-refund"
               type="text"
-              className="lp-input"
+              className="lp-input lp-input--compact"
               placeholder="14 days from purchase date"
               value={fields.refundWindow}
               onChange={e => onField('refundWindow', e.target.value)}
             />
           </div>
-        )}
+
+          <div className="lp-field">
+            <div className="lp-checks">
+              <CheckToggle
+                id="lp-termination"
+                label="Account termination clause"
+                checked={fields.accountTermination}
+                onChange={v => onField('accountTermination', v)}
+              />
+              <CheckToggle
+                id="lp-aup"
+                label="Acceptable use / prohibited conduct"
+                checked={fields.acceptableUseClause}
+                onChange={v => onField('acceptableUseClause', v)}
+              />
+            </div>
+          </div>
+        </div>
 
       </CollapsibleSection>
 
@@ -438,24 +439,12 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
       {/* ── 5. Disclaimer Type ───────────────────────────────────────── */}
       <CollapsibleSection label="Disclaimer Type" num={5}>
         <div className="lp-field">
-          <div className="lp-checks">
+          <div className="lp-checks lp-checks--cols">
             <CheckToggle
               id="lp-d-general"
               label="General information disclaimer"
               checked={fields.disclaimerGeneral}
               onChange={v => onField('disclaimerGeneral', v)}
-            />
-            <CheckToggle
-              id="lp-d-professional"
-              label="Professional advice disclaimer"
-              checked={fields.disclaimerProfessional}
-              onChange={v => onField('disclaimerProfessional', v)}
-            />
-            <CheckToggle
-              id="lp-d-affiliate"
-              label="Affiliate links"
-              checked={fields.disclaimerAffiliate}
-              onChange={v => onField('disclaimerAffiliate', v)}
             />
             <CheckToggle
               id="lp-d-external"
@@ -464,10 +453,22 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
               onChange={v => onField('disclaimerExternalLinks', v)}
             />
             <CheckToggle
+              id="lp-d-professional"
+              label="Professional advice disclaimer"
+              checked={fields.disclaimerProfessional}
+              onChange={v => onField('disclaimerProfessional', v)}
+            />
+            <CheckToggle
               id="lp-d-testimonials"
               label="Testimonials / results"
               checked={fields.disclaimerTestimonials}
               onChange={v => onField('disclaimerTestimonials', v)}
+            />
+            <CheckToggle
+              id="lp-d-affiliate"
+              label="Affiliate links"
+              checked={fields.disclaimerAffiliate}
+              onChange={v => onField('disclaimerAffiliate', v)}
             />
           </div>
         </div>
@@ -478,6 +479,9 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
           onField('disclaimerExternalLinks', false);
           onField('disclaimerTestimonials', false);
         }} style={{ alignSelf: 'flex-start', padding: '2px 0' }}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+          </svg>
           Reset all
         </button>
       </CollapsibleSection>
