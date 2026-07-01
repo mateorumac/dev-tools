@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { LegalFields, PaymentProcessor, AnalyticsProvider, EntityType } from './logic';
 import { JURISDICTIONS, isValidEmail, isAbsoluteUrl } from './logic';
+import { CustomSelect } from '@/components/ui/react/CustomSelect';
+import { CustomDatePicker } from '@/components/ui/react/CustomDatePicker';
 
 const PRESET_OPTIONS = [
   { value: 'saas',      label: 'SaaS' },
@@ -248,25 +250,21 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
         <div className="lp-field-row">
           <div className="lp-field">
             <FieldLabel htmlFor="lp-jurisdiction" label="Governing Jurisdiction" required />
-            <select
+            <CustomSelect
               id="lp-jurisdiction"
-              className="lp-select"
               value={fields.jurisdiction}
-              onChange={e => onField('jurisdiction', e.target.value)}
-            >
-              {JURISDICTIONS.map(j => (
-                <option key={j.value} value={j.value}>{j.label}</option>
-              ))}
-            </select>
+              options={JURISDICTIONS.filter(j => j.value).map(j => ({ value: j.value, label: j.label }))}
+              onChange={v => onField('jurisdiction', v)}
+              placeholder="Select your jurisdiction…"
+            />
           </div>
           <div className="lp-field">
             <FieldLabel htmlFor="lp-effective-date" label="Effective Date" />
-            <input
+            <CustomDatePicker
               id="lp-effective-date"
-              type="date"
-              className="lp-input"
               value={fields.effectiveDate}
-              onChange={e => onField('effectiveDate', e.target.value)}
+              onChange={v => onField('effectiveDate', v)}
+              required
             />
           </div>
         </div>
