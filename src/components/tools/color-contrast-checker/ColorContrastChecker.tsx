@@ -82,12 +82,47 @@ export function ColorContrastChecker() {
       {/* ── Feature cards ─────────────────────────────────────────────── */}
       <div className="ccc-features" aria-label="Tool features">
         {[
-          { title: '100% private', desc: 'All calculation happens in your browser. Nothing leaves your device.' },
-          { title: 'WCAG 2 checks', desc: 'AA and AAA for normal text, large text, and UI components.' },
-          { title: 'Live preview', desc: 'See your colors on sample text and a UI element as you type.' },
-          { title: 'Shareable link', desc: 'Your colors are saved in the URL so you can bookmark or share them.' },
-        ].map(({ title, desc }) => (
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            ),
+            title: '100% private',
+            desc: 'All calculation happens in your browser. Nothing leaves your device.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.75"/>
+                <path d="m9 12 2 2 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            ),
+            title: 'WCAG 2 checks',
+            desc: 'AA and AAA for normal text, large text, and UI components.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            ),
+            title: 'Live preview',
+            desc: 'See your colors on sample text and a UI element as you type.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+              </svg>
+            ),
+            title: 'Shareable link',
+            desc: 'Your colors are saved in the URL so you can bookmark or share them.',
+          },
+        ].map(({ icon, title, desc }) => (
           <div key={title} className="ccc-feature">
+            <div className="ccc-feature__icon" aria-hidden="true">{icon}</div>
             <div className="ccc-feature__body">
               <p className="ccc-feature__title">{title}</p>
               <p className="ccc-feature__desc">{desc}</p>
