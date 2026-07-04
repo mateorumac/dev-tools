@@ -81,7 +81,7 @@ export function ComponentPromptGenerator() {
             <p className="cpg-hero__desc">
               Fill in the type, framework, styling, and accessibility needs for the
               component you want, and get a clear prompt ready to paste into
-              Claude, ChatGPT, Cursor, or any other AI coding tool.
+              your AI coding tool of choice.
             </p>
             <p className="cpg-hero__privacy">
               <span className="cpg-hero__privacy-icon" aria-hidden="true">
@@ -166,7 +166,7 @@ export function ComponentPromptGenerator() {
               </svg>
             ),
             title: 'Prompt quality',
-            desc: 'Flags missing details, like accessibility needs or interaction states, as you go.',
+            desc: 'Flags missing details as you fill in the form.',
           },
           {
             icon: (

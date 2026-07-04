@@ -306,7 +306,7 @@ export function SeoPackageGenerator() {
               </svg>
             ),
             title: 'SEO score',
-            desc: 'Checks title length, social image, Twitter handle and a few other things, live.',
+            desc: 'Checks title length, social image, and Twitter handle, live.',
           },
           {
             icon: (
@@ -316,7 +316,7 @@ export function SeoPackageGenerator() {
               </svg>
             ),
             title: 'Shareable link',
-            desc: 'Your settings are saved in the URL so you can bookmark or share your config.',
+            desc: 'Your settings are saved in the URL so you can bookmark or share them.',
           },
         ].map(({ icon, title, desc }) => (
           <div key={title} className="sp-feature">
