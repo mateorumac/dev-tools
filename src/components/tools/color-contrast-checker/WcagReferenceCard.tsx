@@ -27,8 +27,12 @@ export function WcagReferenceCard() {
                 {row.label}
                 <span className="ccc-wcag-ref__hint">{row.hint}</span>
               </th>
-              <td>{row.aa}</td>
-              <td>{row.aaa}</td>
+              <td>
+                <span className="ccc-wcag-ref__value ccc-wcag-ref__value--aa">{row.aa}</span>
+              </td>
+              <td>
+                <span className="ccc-wcag-ref__value ccc-wcag-ref__value--aaa">{row.aaa}</span>
+              </td>
             </tr>
           ))}
         </tbody>
