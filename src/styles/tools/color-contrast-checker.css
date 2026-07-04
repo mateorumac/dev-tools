@@ -658,13 +658,9 @@
 
 /* ---- Preview card --------------------------------------------------- */
 
-.ccc-preview__wrap {
-  padding: 0 var(--space-5);
-}
-
 .ccc-preview__stage {
-  padding: var(--space-4) var(--space-6);
-  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   min-height: 20rem;
   display: flex;
   flex-direction: column;
@@ -763,7 +759,7 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   background-color: var(--color-bg-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 }
 
 /* ---- Features grid ---------------------------------------------- */
