@@ -39,7 +39,7 @@ export function useColorContrast() {
 
   const swap = useCallback(() => {
     setFields(prev => {
-      const next = { foreground: prev.background, background: prev.foreground };
+      const next = { ...prev, foreground: prev.background, background: prev.foreground };
       syncHash(next);
       return next;
     });
@@ -66,5 +66,5 @@ export function useColorContrast() {
     copy('result', buildSummary(fields, result));
   }, [copy, fields, result]);
 
-  return { fields, setField, swap, resetFields, copiedSection, result, copyResult };
+  return { fields, setField, swap, resetFields, copiedSection, result, copy, copyResult };
 }

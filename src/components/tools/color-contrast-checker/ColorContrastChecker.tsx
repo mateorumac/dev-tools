@@ -2,6 +2,7 @@ import { tools } from '@/data/tools';
 import { useColorContrast } from './useColorContrast';
 import { InputForm } from './InputForm';
 import { ResultCard } from './ResultCard';
+import { WcagReferenceCard } from './WcagReferenceCard';
 import { PreviewCard } from './PreviewCard';
 
 const RELATED_SLUGS = ['component-prompt-generator', 'legal-pages-generator', 'seo-package-generator'];
@@ -27,7 +28,7 @@ const RELATED_ICONS: Record<string, React.ReactNode> = {
 };
 
 export function ColorContrastChecker() {
-  const { fields, setField, swap, resetFields, copiedSection, result, copyResult } = useColorContrast();
+  const { fields, setField, swap, resetFields, copiedSection, result, copy, copyResult } = useColorContrast();
 
   const relatedTools = RELATED_SLUGS
     .map(slug => tools.find(t => t.slug === slug))
@@ -71,10 +72,18 @@ export function ColorContrastChecker() {
       {/* ── Two-column workspace ───────────────────────────────────────── */}
       <div className="ccc-layout">
         <div className="ccc-left">
-          <InputForm fields={fields} onField={setField} onSwap={swap} onReset={resetFields} />
+          <InputForm
+            fields={fields}
+            copiedSection={copiedSection}
+            onField={setField}
+            onSwap={swap}
+            onReset={resetFields}
+            onCopy={copy}
+          />
         </div>
         <div className="ccc-right">
           <ResultCard result={result} copiedSection={copiedSection} onCopy={copyResult} />
+          <WcagReferenceCard />
           <PreviewCard fields={fields} />
         </div>
       </div>

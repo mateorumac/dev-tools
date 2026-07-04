@@ -45,11 +45,13 @@ export function formatRatio(ratio: number): string {
 export interface ContrastFields {
   foreground: string;
   background: string;
+  sampleText: string;
 }
 
 export const DEFAULT_FIELDS: ContrastFields = {
   foreground: '#1A1A1A',
   background: '#FFFFFF',
+  sampleText: 'The quick brown fox jumps over the lazy dog',
 };
 
 export type CheckStatus = 'pass' | 'fail';
