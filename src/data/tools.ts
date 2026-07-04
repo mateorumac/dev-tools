@@ -133,7 +133,7 @@ export const tools: Tool[] = [
     description:
       "Enter a foreground and background color and get the WCAG contrast ratio, with pass/fail results for AA and AAA at normal and large text sizes.",
     category: "audit",
-    status: "coming-soon",
+    status: "live",
     tags: ["accessibility", "wcag", "contrast", "color", "a11y"],
     icon: "contrast",
     featured: false,
@@ -144,7 +144,7 @@ export const tools: Tool[] = [
         "Check any two colors against WCAG AA and AAA contrast ratio requirements. Free and browser-based, no upload needed.",
       keywords: ["color contrast checker", "wcag contrast ratio", "accessibility contrast checker", "aa aaa contrast"],
     },
-    related: ["component-prompt-generator", "legal-pages-generator"],
+    related: ["component-prompt-generator", "legal-pages-generator", "seo-package-generator"],
     addedAt: "2025-01-01",
   },
   {
