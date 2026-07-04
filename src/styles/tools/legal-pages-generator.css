@@ -1108,11 +1108,11 @@
 }
 
 .lp-feature__icon {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   background-color: var(--lp-accent-subtle);
   border-radius: var(--radius-md);
@@ -1122,7 +1122,7 @@
 .lp-feature__body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -1135,8 +1135,7 @@
 .lp-feature__desc {
   font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
   color: var(--gray-600);
-  line-height: var(--leading-normal);
-  max-width: 27ch;
+  line-height: var(--leading-relaxed);
 }
 
 /* ── About + Related ──────────────────────────────────────────────── */
@@ -1310,10 +1309,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .lp-about-related {
-    grid-template-columns: 1fr;
-  }
-
   .lp-health__body {
     flex-direction: column;
     gap: var(--space-3);
@@ -1343,7 +1338,6 @@
 
   .lp-about-related {
     grid-template-columns: 1fr;
-    gap: var(--space-4);
   }
 
   .lp-features {

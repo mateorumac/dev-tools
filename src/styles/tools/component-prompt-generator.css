@@ -714,21 +714,22 @@
 }
 
 .cpg-feature {
-  background-color: var(--white);
+  background: var(--white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: var(--space-3);
 }
 
 .cpg-feature__icon {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-md);
   background-color: var(--tool-color-subtle);
   color: var(--tool-color);
@@ -738,7 +739,7 @@
 .cpg-feature__body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .cpg-feature__title {
@@ -748,9 +749,9 @@
 }
 
 .cpg-feature__desc {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  line-height: var(--leading-normal);
+  font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
+  color: var(--gray-600);
+  line-height: var(--leading-relaxed);
 }
 
 /* ---- About + Related -------------------------------------------- */
@@ -763,12 +764,16 @@
 
 .cpg-about,
 .cpg-related {
-  background-color: var(--white);
+  background: var(--white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  padding: var(--space-6);
   box-shadow: var(--shadow-sm);
+  padding: var(--space-5) var(--space-6);
   min-width: 0;
+}
+
+.cpg-related {
+  padding-bottom: var(--space-3);
 }
 
 .cpg-about {
@@ -787,6 +792,7 @@
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
+  flex: 1;
 }
 
 .cpg-about__perfect-for {
@@ -911,6 +917,7 @@
 
 @media (max-width: 1024px) {
   .cpg-layout { grid-template-columns: 1fr 360px; }
+  .cpg-features { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 900px) {
@@ -927,9 +934,6 @@
 
   .cpg-hero { padding-block: var(--space-5) var(--space-7); }
   .cpg-hero__title { font-size: var(--text-3xl); }
-
-  .cpg-features { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
-  .cpg-feature { padding: var(--space-3) var(--space-4); }
 
   .cpg-about-related { grid-template-columns: 1fr; }
 
@@ -970,6 +974,7 @@
   .cpg-field-row { grid-template-columns: 1fr; }
 
   .cpg-features { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .cpg-feature { padding: var(--space-3) var(--space-4); }
 }
 
 @media (max-width: 400px) {

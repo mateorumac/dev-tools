@@ -1197,21 +1197,22 @@
 }
 
 .sp-feature {
-  background-color: var(--white);
+  background: var(--white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: var(--space-3);
 }
 
 .sp-feature__icon {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-md);
   background-color: var(--green-50);
   color: var(--green-700);
@@ -1221,7 +1222,7 @@
 .sp-feature__body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .sp-feature__title {
@@ -1231,9 +1232,9 @@
 }
 
 .sp-feature__desc {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  line-height: var(--leading-normal);
+  font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
+  color: var(--gray-600);
+  line-height: var(--leading-relaxed);
 }
 
 /* ---- About + Related -------------------------------------------- */
@@ -1246,12 +1247,16 @@
 
 .sp-about,
 .sp-related {
-  background-color: var(--white);
+  background: var(--white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  padding: var(--space-6);
   box-shadow: var(--shadow-sm);
+  padding: var(--space-5) var(--space-6);
   min-width: 0; /* prevent grid items from overflowing their track */
+}
+
+.sp-related {
+  padding-bottom: var(--space-3);
 }
 
 .sp-about {
@@ -1270,6 +1275,7 @@
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
+  flex: 1;
 }
 
 .sp-about__body code {
@@ -1404,6 +1410,7 @@
 /* ── Small laptop / tablet landscape (1024px) ───────────────────── */
 @media (max-width: 1024px) {
   .sp-layout { grid-template-columns: 1fr 360px; }
+  .sp-features { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ── Tablet portrait (900px) ─────────────────────────────────────── */
@@ -1429,11 +1436,6 @@
   .sp-serp    { max-width: 100%; }
   .sp-og-card { max-width: 100%; }
   .sp-tw-card { max-width: 100%; }
-
-  /* Features: 2-column at this width */
-  .sp-features { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
-
-  .sp-feature { padding: var(--space-3) var(--space-4); }
 
   /* About + Related: single column */
   .sp-about-related { grid-template-columns: 1fr; }
@@ -1486,7 +1488,6 @@
     padding-inline: var(--space-4);
   }
   .sp-card__body { padding: var(--space-4); }
-  .sp-about, .sp-related { padding: var(--space-4) var(--space-5); }
 
   /* Paired fields and repeater inputs stack on narrow screens */
   .sp-field-row,
@@ -1497,6 +1498,8 @@
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
   }
+
+  .sp-feature { padding: var(--space-3) var(--space-4); }
 
   /* Tabs bar (.sp-card__head) already scrolls horizontally at base */
   .sp-tab { flex: 0 0 auto; }
