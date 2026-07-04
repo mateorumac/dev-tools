@@ -1,0 +1,57 @@
+---
+const items = [
+  {
+    q: "Are the tools free to use?",
+    a: "Yes. Every tool on this site is free, with no usage limits, sign-up walls, or paid tiers.",
+  },
+  {
+    q: "Do my files ever leave my browser?",
+    a: "No. All processing runs locally using Canvas, File, and Blob APIs. Nothing is uploaded to a server.",
+  },
+  {
+    q: "Do I need to create an account?",
+    a: "No account, no login, no email required. Open a tool and start using it.",
+  },
+  {
+    q: "Which browsers are supported?",
+    a: "Current versions of Chrome, Firefox, Safari, and Edge. Some tools rely on modern browser APIs, so older browsers may not support every feature.",
+  },
+  {
+    q: "Can I use the generated legal pages commercially?",
+    a: "Yes, generated pages can be used in commercial projects. They're a practical starting point, not legal advice — have a lawyer review anything customer-facing before shipping it.",
+  },
+  {
+    q: "Will more developer tools be added?",
+    a: "Yes, new tools are added regularly based on real workflow needs.",
+  },
+  {
+    q: "Can I suggest a new tool?",
+    a: "Yes — email suggestions to mateo.rumac@gmail.com.",
+  },
+  {
+    q: "Why build another developer tools site?",
+    a: "Most tool sites bury a simple conversion behind ads, uploads, and tracking. This one keeps things local, fast, and free of the noise.",
+  },
+];
+---
+
+<section class="faq" aria-labelledby="faq-heading">
+  <p class="faq__eyebrow">FAQ</p>
+  <h2 class="faq__title" id="faq-heading">Common questions</h2>
+
+  <div class="faq__list">
+    {items.map((item) => (
+      <details class="faq__item" name="faq-group">
+        <summary class="faq__question">
+          <span>{item.q}</span>
+          <svg class="faq__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </summary>
+        <div class="faq__answer-wrap">
+          <p class="faq__answer">{item.a}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>

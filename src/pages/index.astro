@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CategoryGrid from "@/components/shell/CategoryGrid";
+import FAQ from "@/components/shell/FAQ.astro";
 import { tools } from "@/data/tools";
 import { categories } from "@/data/categories";
 
@@ -41,6 +42,8 @@ const SITE_DESCRIPTION =
       <h2 class="visually-hidden" id="tools-heading">Tools</h2>
       <CategoryGrid tools={tools} categories={categories} client:load />
     </section>
+
+    <FAQ />
 
   </div>
 </BaseLayout>
