@@ -28,7 +28,7 @@ const RELATED_ICONS: Record<string, React.ReactNode> = {
 };
 
 export function ColorContrastChecker() {
-  const { fields, setField, swap, resetFields, copiedSection, result, copy, copyResult } = useColorContrast();
+  const { fields, setField, swap, copiedSection, result, copy, copyResult } = useColorContrast();
 
   const relatedTools = RELATED_SLUGS
     .map(slug => tools.find(t => t.slug === slug))
@@ -77,7 +77,6 @@ export function ColorContrastChecker() {
             copiedSection={copiedSection}
             onField={setField}
             onSwap={swap}
-            onReset={resetFields}
             onCopy={copy}
           />
           <WcagReferenceCard />

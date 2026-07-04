@@ -5,7 +5,6 @@ interface Props {
   copiedSection: string | null;
   onField: <K extends keyof ContrastFields>(key: K, value: ContrastFields[K]) => void;
   onSwap: () => void;
-  onReset: () => void;
   onCopy: (section: string, text: string) => void;
 }
 
@@ -88,7 +87,7 @@ function ColorField({
   );
 }
 
-export function InputForm({ fields, copiedSection, onField, onSwap, onReset, onCopy }: Props) {
+export function InputForm({ fields, copiedSection, onField, onSwap, onCopy }: Props) {
   return (
     <div className="ccc-card ccc-form">
       <div className="ccc-form__body">
@@ -133,10 +132,6 @@ export function InputForm({ fields, copiedSection, onField, onSwap, onReset, onC
           />
           <p className="ccc-hint">This text is used in the live preview.</p>
         </div>
-      </div>
-
-      <div className="ccc-form-footer">
-        <button type="button" className="ccc-reset-btn" onClick={onReset}>Clear all fields</button>
       </div>
     </div>
   );

@@ -381,33 +381,6 @@
   background-color: color-mix(in srgb, var(--tool-color-subtle) 60%, var(--white));
 }
 
-.ccc-form-footer {
-  padding: 6px var(--space-4);
-  display: flex;
-  justify-content: flex-end;
-  border-top: 1px solid var(--color-border);
-}
-
-.ccc-reset-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  color: var(--color-text-muted);
-  background: none;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  padding: 3px 8px;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.ccc-reset-btn:hover {
-  background-color: var(--color-danger-bg);
-  color: var(--color-danger);
-}
-
 /* ---- Result card --------------------------------------------------- */
 
 .ccc-result__empty {

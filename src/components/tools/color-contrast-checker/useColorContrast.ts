@@ -45,11 +45,6 @@ export function useColorContrast() {
     });
   }, []);
 
-  const resetFields = useCallback(() => {
-    setFields(DEFAULT_FIELDS);
-    if (typeof window !== 'undefined') window.history.replaceState(null, '', window.location.pathname);
-  }, []);
-
   const result = useMemo(() => evaluate(fields), [fields]);
 
   const copy = useCallback(async (section: string, text: string) => {
@@ -66,5 +61,5 @@ export function useColorContrast() {
     copy('result', buildSummary(fields, result));
   }, [copy, fields, result]);
 
-  return { fields, setField, swap, resetFields, copiedSection, result, copy, copyResult };
+  return { fields, setField, swap, copiedSection, result, copy, copyResult };
 }
