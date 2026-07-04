@@ -2,7 +2,7 @@
 import ToolLayout from "@/layouts/ToolLayout.astro";
 import { getTool } from "@/data/tools";
 
-const tool = getTool("asset-optimizer");
+const tool = getTool("og-image-generator");
 ---
 
 <ToolLayout tool={tool}>
@@ -10,8 +10,9 @@ const tool = getTool("asset-optimizer");
     <span class="coming-soon__label">In development</span>
     <h2 class="coming-soon__title">Coming soon</h2>
     <p class="coming-soon__description">
-      Drop multiple files and get optimized versions back. Supports PNG, JPEG,
-      SVG, and more. Download all results as a ZIP.
+      Compose a title, background, and logo into a 1200×630 Open Graph
+      image, right in the browser. Preview how it looks on Twitter/X and
+      Facebook, then download the PNG.
     </p>
   </div>
 </ToolLayout>

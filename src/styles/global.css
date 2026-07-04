@@ -10,4 +10,5 @@
 @import "./tools/image-converter.css"          layer(components);
 @import "./tools/seo-package-generator.css"      layer(components);
 @import "./tools/legal-pages-generator.css"   layer(components);
+@import "./tools/component-prompt-generator.css" layer(components);
 @import "./utilities.css"              layer(utilities);

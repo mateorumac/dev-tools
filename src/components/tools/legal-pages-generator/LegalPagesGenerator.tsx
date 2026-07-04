@@ -5,7 +5,7 @@ import { CompletenessCard } from './CompletenessCard';
 import { DocumentCard } from './DocumentCard';
 import { StickyBar } from './StickyBar';
 
-const RELATED_SLUGS = ['cookie-consent-builder', 'seo-package-generator', 'website-audit-helper'];
+const RELATED_SLUGS = ['cookie-consent-builder', 'seo-package-generator', 'color-contrast-checker'];
 
 const RELATED_ICONS: Record<string, React.ReactNode> = {
   'cookie-consent-builder': (
@@ -19,10 +19,10 @@ const RELATED_ICONS: Record<string, React.ReactNode> = {
       <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   ),
-  'website-audit-helper': (
+  'color-contrast-checker': (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M3 3h18v18H3z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
-      <path d="M3 9h18M9 21V9" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none" />
     </svg>
   ),
 };

@@ -33,11 +33,6 @@ export const categories: Category[] = [
     description: "Analyze and improve website quality",
   },
   {
-    id: "assets",
-    label: "Assets",
-    description: "Optimize and bundle web assets",
-  },
-  {
     id: "ai",
     label: "AI",
     description: "AI-powered tools for developers and designers",

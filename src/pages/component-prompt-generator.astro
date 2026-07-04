@@ -1,17 +1,11 @@
 ---
 import ToolLayout from "@/layouts/ToolLayout.astro";
 import { getTool } from "@/data/tools";
+import { ComponentPromptGenerator as ComponentPromptGeneratorIsland } from "@/components/tools/component-prompt-generator/ComponentPromptGenerator";
 
 const tool = getTool("component-prompt-generator");
 ---
 
-<ToolLayout tool={tool}>
-  <div class="coming-soon">
-    <span class="coming-soon__label">In development</span>
-    <h2 class="coming-soon__title">Coming soon</h2>
-    <p class="coming-soon__description">
-      Describe a UI component and get a structured, detailed AI prompt ready
-      for Claude, GPT-4, or any AI model.
-    </p>
-  </div>
+<ToolLayout tool={tool} hideHeader={true}>
+  <ComponentPromptGeneratorIsland client:load />
 </ToolLayout>

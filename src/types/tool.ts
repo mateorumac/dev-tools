@@ -6,8 +6,7 @@ export type ToolCategory =
   | "legal"
   | "seo"
   | "audit"
-  | "ai"
-  | "assets";
+  | "ai";
 
 export interface ToolSEO {
   title: string;

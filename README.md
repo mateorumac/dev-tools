@@ -103,9 +103,10 @@ The project is standalone — no base path configured. Routes are clean root-lev
 | `/cookie-consent-builder` | Cookie Consent Builder |
 | `/legal-pages-generator` | Legal Pages Generator |
 | `/seo-package-generator` | SEO Package Generator |
-| `/website-audit-helper` | Website Audit Helper |
-| `/asset-optimizer` | Asset Optimizer |
+| `/color-contrast-checker` | Color Contrast Checker |
+| `/og-image-generator` | Open Graph Image Generator |
 | `/component-prompt-generator` | AI Component Prompt Generator |
+| `/website-launch-checklist` | Website Launch Checklist |
 
 When deploying under `mateorumac.com/tools`, set `base: '/tools'` in `astro.config.mjs`.
 

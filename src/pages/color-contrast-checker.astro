@@ -1,0 +1,18 @@
+---
+import ToolLayout from "@/layouts/ToolLayout.astro";
+import { getTool } from "@/data/tools";
+
+const tool = getTool("color-contrast-checker");
+---
+
+<ToolLayout tool={tool}>
+  <div class="coming-soon">
+    <span class="coming-soon__label">In development</span>
+    <h2 class="coming-soon__title">Coming soon</h2>
+    <p class="coming-soon__description">
+      Enter a foreground and background color and get the WCAG contrast
+      ratio, with pass/fail results for AA and AAA at normal and large
+      text sizes.
+    </p>
+  </div>
+</ToolLayout>
