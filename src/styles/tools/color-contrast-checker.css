@@ -663,7 +663,7 @@
 }
 
 .ccc-preview__stage {
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-4) var(--space-6);
   border-radius: var(--radius-lg);
   min-height: 20rem;
   display: flex;
