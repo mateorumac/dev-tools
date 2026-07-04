@@ -637,9 +637,12 @@
 
 /* ---- Preview card --------------------------------------------------- */
 
+.ccc-preview__wrap {
+  padding: var(--space-5);
+}
+
 .ccc-preview__stage {
-  margin: var(--space-5);
-  padding: var(--space-4) var(--space-6);
+  padding: var(--space-3) var(--space-6);
   border-radius: var(--radius-lg);
   min-height: 20rem;
   display: flex;
@@ -730,7 +733,6 @@
 }
 
 .ccc-preview__empty {
-  margin: var(--space-5);
   padding: var(--space-6);
   min-height: 12rem;
   display: flex;
