@@ -49,6 +49,12 @@ export function PreviewCard({ fields }: Props) {
               Secondary button
             </button>
           </div>
+
+          <p className="ccc-preview__meta">
+            <span>Small text example</span>
+            <span className="ccc-preview__meta-dot" aria-hidden="true">&bull;</span>
+            <span className="ccc-preview__meta-item--muted">Secondary text</span>
+          </p>
         </div>
       ) : (
         <div className="ccc-preview__empty">
