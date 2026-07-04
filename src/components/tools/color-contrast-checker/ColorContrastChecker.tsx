@@ -80,10 +80,10 @@ export function ColorContrastChecker() {
             onReset={resetFields}
             onCopy={copy}
           />
+          <WcagReferenceCard />
         </div>
         <div className="ccc-right">
           <ResultCard result={result} copiedSection={copiedSection} onCopy={copyResult} />
-          <WcagReferenceCard />
           <PreviewCard fields={fields} />
         </div>
       </div>

@@ -137,10 +137,13 @@
   display: grid;
   grid-template-columns: 1fr 420px;
   gap: var(--space-6);
-  align-items: stretch;
+  align-items: start;
 }
 
 .ccc-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -182,7 +185,6 @@
 .ccc-form {
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
 .ccc-form__body {
@@ -190,7 +192,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  flex: 1;
 }
 
 .ccc-field {
@@ -242,6 +243,21 @@
   border: none;
   cursor: pointer;
   background: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ccc-swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.ccc-swatch::-webkit-color-swatch {
+  border: none;
+  border-radius: 0;
+}
+
+.ccc-swatch::-moz-color-swatch {
+  border: none;
 }
 
 .ccc-color-control__divider {
