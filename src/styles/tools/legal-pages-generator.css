@@ -646,6 +646,28 @@
   gap: var(--space-2);
 }
 
+/* Actionable check: click to jump to and focus the offending field */
+.lp-checklist__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+.lp-checklist__btn:hover .lp-checklist__label {
+  text-decoration: underline;
+}
+
+.lp-checklist__btn:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
 .lp-checklist__icon {
   flex-shrink: 0;
   display: flex;

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { LegalFields, PaymentProcessor, AnalyticsProvider, EntityType } from './logic';
 import { JURISDICTIONS, isValidEmail, isAbsoluteUrl } from './logic';
 import { CustomSelect } from '@/components/ui/react/CustomSelect';
@@ -38,6 +37,8 @@ const ANALYTICS_PROVIDERS: { value: AnalyticsProvider; label: string }[] = [
 
 interface Props {
   fields: LegalFields;
+  openSections: Record<number, boolean>;
+  onToggleSection: (num: number) => void;
   onField: <K extends keyof LegalFields>(key: K, value: LegalFields[K]) => void;
   onPreset: (preset: string) => void;
   onReset: () => void;
@@ -110,21 +111,22 @@ function CheckToggle({
 function CollapsibleSection({
   label,
   num,
-  defaultOpen = false,
+  open,
+  onToggle,
   children,
 }: {
   label: string;
   num?: number;
-  defaultOpen?: boolean;
+  open: boolean;
+  onToggle: () => void;
   children: React.ReactNode;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
   return (
     <section className="lp-section lp-section--collapsible">
       <button
         type="button"
         className="lp-advanced-toggle"
-        onClick={() => setOpen(o => !o)}
+        onClick={onToggle}
         aria-expanded={open}
       >
         <span className="lp-section-label" style={{ marginBottom: 0, display: 'flex', alignItems: 'center' }}>
@@ -147,7 +149,7 @@ function CollapsibleSection({
   );
 }
 
-export function InputForm({ fields, onField, onPreset, onReset }: Props) {
+export function InputForm({ fields, openSections, onToggleSection, onField, onPreset, onReset }: Props) {
   const urlValid = !fields.websiteUrl || isAbsoluteUrl(fields.websiteUrl);
   const emailValid = !fields.contactEmail || isValidEmail(fields.contactEmail);
 
@@ -178,7 +180,7 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
       <div className="lp-divider" />
 
       {/* ── 1. Business & Website ────────────────────────────────────── */}
-      <CollapsibleSection label="Business &amp; Website" num={1} defaultOpen={true}>
+      <CollapsibleSection label="Business &amp; Website" num={1} open={openSections[1]} onToggle={() => onToggleSection(1)}>
 
         {/* Name + Entity type side by side */}
         <div className="lp-field-row">
@@ -274,9 +276,9 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
       <div className="lp-divider" />
 
       {/* ── 2. Data & Features ───────────────────────────────────────── */}
-      <CollapsibleSection label="Data &amp; Features" num={2} defaultOpen={true}>
+      <CollapsibleSection label="Data &amp; Features" num={2} open={openSections[2]} onToggle={() => onToggleSection(2)}>
 
-        <div className="lp-field">
+        <div className="lp-field" id="lp-analytics-field" tabIndex={-1}>
           <p className="lp-label">Analytics</p>
           <SegControl
             value={fields.analytics}
@@ -288,7 +290,7 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
           )}
         </div>
 
-        <div className="lp-field">
+        <div className="lp-field" id="lp-payment-field" tabIndex={-1}>
           <p className="lp-label">Payment processing</p>
           <SegControl
             value={fields.paymentProcessor}
@@ -344,7 +346,7 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
       <div className="lp-divider" />
 
       {/* ── 3. Compliance ────────────────────────────────────────────── */}
-      <CollapsibleSection label="Compliance" num={3}>
+      <CollapsibleSection label="Compliance" num={3} open={openSections[3]} onToggle={() => onToggleSection(3)}>
 
         <div className="lp-field-row">
           <div className="lp-field">
@@ -385,7 +387,7 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
       <div className="lp-divider" />
 
       {/* ── 4. Terms & Conditions ────────────────────────────────────── */}
-      <CollapsibleSection label="Terms &amp; Conditions Options" num={4}>
+      <CollapsibleSection label="Terms &amp; Conditions Options" num={4} open={openSections[4]} onToggle={() => onToggleSection(4)}>
 
         <div className="lp-field-row">
           <div className="lp-field">
@@ -435,7 +437,7 @@ export function InputForm({ fields, onField, onPreset, onReset }: Props) {
       <div className="lp-divider" />
 
       {/* ── 5. Disclaimer Type ───────────────────────────────────────── */}
-      <CollapsibleSection label="Disclaimer Type" num={5}>
+      <CollapsibleSection label="Disclaimer Type" num={5} open={openSections[5]} onToggle={() => onToggleSection(5)}>
         <div className="lp-field">
           <div className="lp-checks lp-checks--cols">
             <CheckToggle

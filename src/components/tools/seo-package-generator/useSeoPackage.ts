@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
-import type { SeoFields } from './logic';
+import type { FaqItem, BreadcrumbItem, SeoFields } from './logic';
 import {
   generateMeta,
   generateOpenGraph,
@@ -18,12 +18,40 @@ const DEFAULT_FIELDS: SeoFields = {
   url: '',
   siteName: '',
   ogImage: '',
+  ogImageAlt: '',
+  ogImageWidth: '',
+  ogImageHeight: '',
   ogType: 'website',
   twitterCard: 'summary_large_image',
   twitterHandle: '',
   noindex: false,
   nofollow: false,
   locale: '',
+  faviconUrl: '',
+  appleTouchIcon: '',
+  webManifest: '',
+  themeColor: '',
+  colorScheme: '',
+  schemaType: 'WebPage',
+  articleAuthor: '',
+  articlePublishedTime: '',
+  articleModifiedTime: '',
+  articleSection: '',
+  productPrice: '',
+  productCurrency: '',
+  productAvailability: '',
+  productBrand: '',
+  orgLogo: '',
+  orgPhone: '',
+  orgStreetAddress: '',
+  orgAddressLocality: '',
+  orgAddressRegion: '',
+  orgPostalCode: '',
+  orgAddressCountry: '',
+  appCategory: '',
+  appOperatingSystem: '',
+  faqItems: [],
+  breadcrumbItems: [],
 };
 
 function encodeState(fields: SeoFields): string {
@@ -60,6 +88,7 @@ export function useSeoPackage() {
   const [codeTab, setCodeTab] = useState<CodeTab>('all');
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [schemaOpen, setSchemaOpen] = useState(false);
 
   // Sync form state into URL hash so links are shareable
   useEffect(() => {
@@ -74,6 +103,30 @@ export function useSeoPackage() {
   const resetFields = useCallback(() => {
     setFields(DEFAULT_FIELDS);
     window.history.replaceState(null, '', window.location.pathname);
+  }, []);
+
+  const addFaqItem = useCallback(() => {
+    setFields(prev => ({ ...prev, faqItems: [...prev.faqItems, { q: '', a: '' }] }));
+  }, []);
+
+  const updateFaqItem = useCallback((index: number, item: FaqItem) => {
+    setFields(prev => ({ ...prev, faqItems: prev.faqItems.map((it, i) => (i === index ? item : it)) }));
+  }, []);
+
+  const removeFaqItem = useCallback((index: number) => {
+    setFields(prev => ({ ...prev, faqItems: prev.faqItems.filter((_, i) => i !== index) }));
+  }, []);
+
+  const addBreadcrumbItem = useCallback(() => {
+    setFields(prev => ({ ...prev, breadcrumbItems: [...prev.breadcrumbItems, { name: '', url: '' }] }));
+  }, []);
+
+  const updateBreadcrumbItem = useCallback((index: number, item: BreadcrumbItem) => {
+    setFields(prev => ({ ...prev, breadcrumbItems: prev.breadcrumbItems.map((it, i) => (i === index ? item : it)) }));
+  }, []);
+
+  const removeBreadcrumbItem = useCallback((index: number) => {
+    setFields(prev => ({ ...prev, breadcrumbItems: prev.breadcrumbItems.filter((_, i) => i !== index) }));
   }, []);
 
   const output = useMemo(() => ({
@@ -119,6 +172,14 @@ export function useSeoPackage() {
     copiedSection,
     advancedOpen,
     setAdvancedOpen,
+    schemaOpen,
+    setSchemaOpen,
+    addFaqItem,
+    updateFaqItem,
+    removeFaqItem,
+    addBreadcrumbItem,
+    updateBreadcrumbItem,
+    removeBreadcrumbItem,
     output,
     score,
     hasContent,

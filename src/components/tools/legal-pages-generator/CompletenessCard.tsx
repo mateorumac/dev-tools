@@ -2,6 +2,7 @@ import { completenessLabel, type CompletenessScore } from './logic';
 
 interface Props {
   score: CompletenessScore;
+  onCheckClick: (fieldId: string, sectionNum?: number) => void;
 }
 
 function CheckIcon() {
@@ -12,7 +13,7 @@ function CheckIcon() {
   );
 }
 
-export function CompletenessCard({ score }: Props) {
+export function CompletenessCard({ score, onCheckClick }: Props) {
   const { percentage } = score;
   const scoreClass = percentage === 100 ? 'good' : percentage >= 60 ? 'warn' : 'low';
   const hasIssues = score.checks.some(check => check.status !== 'pass');
@@ -71,18 +72,33 @@ export function CompletenessCard({ score }: Props) {
 
         {/* Checklist */}
         <ul className="lp-checklist" aria-label="Completeness checks">
-          {score.checks.map(check => (
-            <li
-              key={check.id}
-              className={`lp-checklist__item lp-checklist__item--${check.status}`}
-              title={check.hint && check.status !== 'pass' ? check.hint : undefined}
-            >
-              <span className="lp-checklist__icon" aria-hidden="true">
-                <CheckIcon />
-              </span>
-              <span className="lp-checklist__label">{check.label}</span>
-            </li>
-          ))}
+          {score.checks.map(check => {
+            const actionableFieldId = check.status !== 'pass' ? check.fieldId : undefined;
+            return (
+              <li key={check.id} className={`lp-checklist__item lp-checklist__item--${check.status}`}>
+                {actionableFieldId ? (
+                  <button
+                    type="button"
+                    className="lp-checklist__btn"
+                    onClick={() => onCheckClick(actionableFieldId, check.sectionNum)}
+                    title={check.hint || `Fix: ${check.label}`}
+                  >
+                    <span className="lp-checklist__icon" aria-hidden="true">
+                      <CheckIcon />
+                    </span>
+                    <span className="lp-checklist__label">{check.label}</span>
+                  </button>
+                ) : (
+                  <>
+                    <span className="lp-checklist__icon" aria-hidden="true">
+                      <CheckIcon />
+                    </span>
+                    <span className="lp-checklist__label">{check.label}</span>
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
       </div>

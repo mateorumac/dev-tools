@@ -58,6 +58,20 @@ export function useLegalPages() {
   const [viewMode, setViewMode] = useState<ViewMode>('preview');
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
 
+  // Which InputForm CollapsibleSections are open, keyed by section number.
+  // Sections 1–2 start open to match the form's original defaultOpen values.
+  const [openSections, setOpenSections] = useState<Record<number, boolean>>({
+    1: true, 2: true, 3: false, 4: false, 5: false,
+  });
+
+  const toggleSection = useCallback((num: number) => {
+    setOpenSections(prev => ({ ...prev, [num]: !prev[num] }));
+  }, []);
+
+  const openSection = useCallback((num: number) => {
+    setOpenSections(prev => (prev[num] ? prev : { ...prev, [num]: true }));
+  }, []);
+
   const setField = useCallback(<K extends keyof LegalFields>(key: K, value: LegalFields[K]) => {
     setFields(prev => {
       const next = { ...prev, [key]: value };
@@ -136,6 +150,9 @@ export function useLegalPages() {
     viewMode,
     setViewMode,
     copiedSection,
+    openSections,
+    toggleSection,
+    openSection,
     docs,
     completeness,
     activeDocData,

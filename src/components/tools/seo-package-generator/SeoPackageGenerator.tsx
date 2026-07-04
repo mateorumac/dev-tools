@@ -8,6 +8,24 @@ import { StickyBar } from './StickyBar';
 
 const RELATED_SLUGS = ['image-converter', 'favicon-generator', 'cookie-consent-builder'];
 
+// Fields that live inside the collapsible "Advanced" section
+const ADVANCED_FIELD_IDS = new Set([
+  'sp-locale', 'sp-favicon-url', 'sp-apple-touch-icon', 'sp-web-manifest', 'sp-theme-color',
+]);
+
+// Fields that live inside the collapsible "Structured data" section
+function isSchemaFieldId(id: string): boolean {
+  return (
+    id.startsWith('sp-article') ||
+    id.startsWith('sp-product') ||
+    id.startsWith('sp-org') ||
+    id.startsWith('sp-app') ||
+    id === 'sp-faq-items' ||
+    id === 'sp-breadcrumb-items' ||
+    id === 'sp-schema-type'
+  );
+}
+
 const RELATED_ICONS: Record<string, React.ReactNode> = {
   'image-converter': (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -40,6 +58,14 @@ export function SeoPackageGenerator() {
     copiedSection,
     advancedOpen,
     setAdvancedOpen,
+    schemaOpen,
+    setSchemaOpen,
+    addFaqItem,
+    updateFaqItem,
+    removeFaqItem,
+    addBreadcrumbItem,
+    updateBreadcrumbItem,
+    removeBreadcrumbItem,
     output,
     score,
     hasContent,
@@ -50,6 +76,20 @@ export function SeoPackageGenerator() {
   const relatedTools = RELATED_SLUGS
     .map(slug => tools.find(t => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => t !== undefined);
+
+  // Clicking a failing/warning SEO Health check opens the section that
+  // owns the field (if collapsed) and scrolls/focuses it once rendered.
+  const focusField = (fieldId: string) => {
+    if (ADVANCED_FIELD_IDS.has(fieldId)) setAdvancedOpen(true);
+    if (isSchemaFieldId(fieldId)) setSchemaOpen(true);
+    requestAnimationFrame(() => {
+      const el = document.getElementById(fieldId);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el?.focus({ preventScroll: true });
+    });
+  };
+
+  const formExpanded = advancedOpen || schemaOpen;
 
   const pct = Math.round((score.score / score.total) * 100);
   const scoreClass = pct === 100 ? 'good' : pct >= 50 ? 'warn' : 'low';
@@ -103,16 +143,36 @@ export function SeoPackageGenerator() {
         </div>
 
         <ul className="sp-checklist" aria-label="SEO health checks">
-          {score.checks.map(check => (
-            <li key={check.id} className={`sp-checklist__item sp-checklist__item--${check.status}`}>
+          {score.checks.map(check => {
+            const icon = (
               <span className="sp-checklist__icon" aria-hidden="true">
                 <svg width="8" height="8" viewBox="0 0 15 15" fill="none">
                   <path d="M2.5 7.5l3.5 3.5 6.5-6.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              <span className="sp-checklist__label">{check.label}</span>
-            </li>
-          ))}
+            );
+            const actionableFieldId = check.status !== 'pass' ? check.fieldId : undefined;
+            return (
+              <li key={check.id} className={`sp-checklist__item sp-checklist__item--${check.status}`}>
+                {actionableFieldId ? (
+                  <button
+                    type="button"
+                    className="sp-checklist__btn"
+                    onClick={() => focusField(actionableFieldId)}
+                    title={check.hint || `Fix: ${check.label}`}
+                  >
+                    {icon}
+                    <span className="sp-checklist__label">{check.label}</span>
+                  </button>
+                ) : (
+                  <>
+                    {icon}
+                    <span className="sp-checklist__label">{check.label}</span>
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
 
@@ -165,21 +225,29 @@ export function SeoPackageGenerator() {
           <InputForm
             fields={fields}
             advancedOpen={advancedOpen}
+            schemaOpen={schemaOpen}
             onField={setField}
             onAdvancedToggle={() => setAdvancedOpen(o => !o)}
+            onSchemaToggle={() => setSchemaOpen(o => !o)}
             onReset={resetFields}
+            onAddFaqItem={addFaqItem}
+            onUpdateFaqItem={updateFaqItem}
+            onRemoveFaqItem={removeFaqItem}
+            onAddBreadcrumbItem={addBreadcrumbItem}
+            onUpdateBreadcrumbItem={updateBreadcrumbItem}
+            onRemoveBreadcrumbItem={removeBreadcrumbItem}
           />
         </div>
 
         {/* Right: sticky output column */}
         <div className="sp-right">
-          {/* SEO Health card — joins the sticky stack while Advanced is
-              expanded (the left form is taller then, so there's more
-              scroll room to make it worth keeping in view too). */}
-          {!advancedOpen && seoHealthCard}
+          {/* SEO Health card — joins the sticky stack while Advanced or
+              Structured data is expanded (the left form is taller then, so
+              there's more scroll room to make it worth keeping in view too). */}
+          {!formExpanded && seoHealthCard}
 
           <div className="sp-output-stack">
-            {advancedOpen && seoHealthCard}
+            {formExpanded && seoHealthCard}
 
             <PreviewCard
               fields={fields}
@@ -195,7 +263,7 @@ export function SeoPackageGenerator() {
               onTab={setCodeTab}
               onCopy={copy}
               onDownload={downloadHtml}
-              compact={advancedOpen && previewTab !== 'google' && codeTab === 'all'}
+              compact={formExpanded && previewTab !== 'google' && codeTab === 'all'}
             />
           </div>
         </div>

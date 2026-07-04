@@ -303,6 +303,10 @@ export interface CompletenessCheck {
   label: string;
   hint: string;
   status: 'pass' | 'warn' | 'fail';
+  /** Form field id to focus when the user clicks this check, if actionable */
+  fieldId?: string;
+  /** Number of the collapsible InputForm section that owns fieldId */
+  sectionNum?: number;
 }
 
 export interface CompletenessScore {
@@ -333,6 +337,8 @@ export function computeCompleteness(f: LegalFields): CompletenessScore {
       label: 'Business / site name added',
       hint: 'Required to identify you in all generated documents',
       status: f.businessName.trim() ? 'pass' : 'fail',
+      fieldId: 'lp-business-name',
+      sectionNum: 1,
     },
     {
       id: 'website-url',
@@ -341,6 +347,8 @@ export function computeCompleteness(f: LegalFields): CompletenessScore {
         ? 'Use a full https:// URL'
         : 'Required for document references',
       status: isAbsoluteUrl(f.websiteUrl) ? 'pass' : f.websiteUrl ? 'warn' : 'fail',
+      fieldId: 'lp-website-url',
+      sectionNum: 1,
     },
     {
       id: 'contact-email',
@@ -349,36 +357,48 @@ export function computeCompleteness(f: LegalFields): CompletenessScore {
         ? 'Enter a valid email address'
         : 'Required for the "Contact us" sections',
       status: isValidEmail(f.contactEmail) ? 'pass' : f.contactEmail ? 'warn' : 'fail',
+      fieldId: 'lp-contact-email',
+      sectionNum: 1,
     },
     {
       id: 'jurisdiction',
       label: 'Jurisdiction selected',
       hint: 'Sets the governing law clause and enables compliance recommendations',
       status: f.jurisdiction ? 'pass' : 'fail',
+      fieldId: 'lp-jurisdiction',
+      sectionNum: 1,
     },
     {
       id: 'effective-date',
       label: 'Effective date set',
       hint: 'When these policies take effect — defaults to today',
       status: f.effectiveDate ? 'pass' : 'warn',
+      fieldId: 'lp-effective-date',
+      sectionNum: 1,
     },
     {
       id: 'data-reviewed',
       label: 'Data collection reviewed',
-      hint: 'Open the "Data & Privacy" section and confirm your data practices',
+      hint: 'Open the "Data & Features" section and confirm your data practices',
       status: dataReviewed ? 'pass' : 'warn',
+      fieldId: 'lp-collects-data',
+      sectionNum: 2,
     },
     {
       id: 'analytics-reviewed',
       label: 'Cookies & analytics reviewed',
-      hint: 'Set your analytics provider in the "Data & Privacy" section',
+      hint: 'Set your analytics provider in the "Data & Features" section',
       status: f.analytics !== 'none' ? 'pass' : 'warn',
+      fieldId: 'lp-analytics-field',
+      sectionNum: 2,
     },
     {
       id: 'third-party-reviewed',
       label: 'Third-party services reviewed',
       hint: 'Check payment processor and third-party embeds settings',
       status: f.paymentProcessor !== 'none' || f.thirdPartyEmbeds ? 'pass' : 'warn',
+      fieldId: 'lp-payment-field',
+      sectionNum: 2,
     },
     ...(gdprJurisdiction
       ? [
@@ -387,12 +407,16 @@ export function computeCompleteness(f: LegalFields): CompletenessScore {
             label: 'Business address added (GDPR)',
             hint: 'GDPR requires a controller address in the Privacy Policy',
             status: (f.businessAddress.trim() ? 'pass' : 'warn') as 'pass' | 'warn' | 'fail',
+            fieldId: 'lp-address',
+            sectionNum: 1,
           },
           {
             id: 'gdpr-retention',
             label: 'Data retention period set (GDPR)',
             hint: 'GDPR requires specifying how long you keep personal data',
             status: (f.dataRetentionPeriod.trim() ? 'pass' : 'warn') as 'pass' | 'warn' | 'fail',
+            fieldId: 'lp-retention',
+            sectionNum: 3,
           },
         ]
       : []),
@@ -403,6 +427,8 @@ export function computeCompleteness(f: LegalFields): CompletenessScore {
             label: 'CCPA/CPRA section enabled',
             hint: 'California detected — enable CCPA in the Compliance section',
             status: 'warn' as const,
+            fieldId: 'lp-ccpa',
+            sectionNum: 3,
           },
         ]
       : []),

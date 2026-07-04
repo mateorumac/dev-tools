@@ -213,6 +213,7 @@
 }
 
 .sp-tab {
+  position: relative;
   flex: 1;
   padding: 10px var(--space-3);
   font-size: var(--text-sm);
@@ -220,13 +221,11 @@
   color: var(--color-text-muted);
   background: transparent;
   border: none;
-  border-bottom: 3px solid transparent;
   cursor: pointer;
-  transition: color 0.1s, border-color 0.1s;
+  transition: color 0.1s;
   white-space: nowrap;
   text-align: center;
   line-height: 1;
-  margin-bottom: -1px;
 }
 
 .sp-tab:hover {
@@ -236,7 +235,17 @@
 .sp-tab--active {
   color: var(--green-700);
   font-weight: var(--weight-semibold);
-  border-bottom-color: var(--green-700);
+}
+
+.sp-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--green-700);
+  will-change: transform;
 }
 
 .sp-tab--sm { font-size: var(--text-xs); padding: 10px var(--space-2); }
@@ -313,6 +322,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+}
+
+/* Two fields side-by-side (e.g. width/height, price/currency) */
+.sp-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
 }
 
 .sp-field-label-row {
@@ -484,6 +500,66 @@
   flex-shrink: 0;
 }
 
+/* Repeater rows (FAQ items, breadcrumb items) */
+.sp-repeater {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sp-repeater__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sp-repeater__inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.sp-repeater__remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  background: var(--white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sp-repeater__remove:hover {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.sp-repeater__add {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+  padding: 5px var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--green-700);
+  background: var(--green-50);
+  border: 1px solid var(--green-400);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.sp-repeater__add:hover {
+  background-color: color-mix(in srgb, var(--green-50) 60%, var(--white));
+}
+
 /* Advanced accordion */
 /* Bleeds to the full card width (like .sp-divider) so its hover highlight
    spans edge-to-edge, while padding-inline keeps the label text aligned
@@ -652,6 +728,28 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* Actionable check: click to jump to and focus the offending field */
+.sp-checklist__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+.sp-checklist__btn:hover .sp-checklist__label {
+  text-decoration: underline;
+}
+
+.sp-checklist__btn:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 /* Icon: checkmark square */
@@ -1389,6 +1487,10 @@
   }
   .sp-card__body { padding: var(--space-4); }
   .sp-about, .sp-related { padding: var(--space-4) var(--space-5); }
+
+  /* Paired fields and repeater inputs stack on narrow screens */
+  .sp-field-row,
+  .sp-repeater__inputs { grid-template-columns: 1fr; }
 
   /* Features */
   .sp-features {

@@ -38,6 +38,9 @@ export function LegalPagesGenerator() {
     viewMode,
     setViewMode,
     copiedSection,
+    openSections,
+    toggleSection,
+    openSection,
     completeness,
     activeDocData,
     copy,
@@ -51,6 +54,17 @@ export function LegalPagesGenerator() {
   const relatedTools = RELATED_SLUGS
     .map(slug => tools.find(t => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => t !== undefined);
+
+  // Clicking a failing/warning completeness check opens the InputForm
+  // section that owns the field (if collapsed) and scrolls/focuses it.
+  const focusField = (fieldId: string, sectionNum?: number) => {
+    if (sectionNum !== undefined) openSection(sectionNum);
+    requestAnimationFrame(() => {
+      const el = document.getElementById(fieldId);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el?.focus({ preventScroll: true });
+    });
+  };
 
   return (
     <div className="lp-root">
@@ -96,6 +110,8 @@ export function LegalPagesGenerator() {
         <div className="lp-left">
           <InputForm
             fields={fields}
+            openSections={openSections}
+            onToggleSection={toggleSection}
             onField={setField}
             onPreset={applyPreset}
             onReset={resetFields}
@@ -104,7 +120,7 @@ export function LegalPagesGenerator() {
 
         {/* Right: output column */}
         <div className="lp-right">
-          <CompletenessCard score={completeness} />
+          <CompletenessCard score={completeness} onCheckClick={focusField} />
           <div className="lp-output-stack">
             <DocumentCard
               generators={DOCUMENT_GENERATORS}
