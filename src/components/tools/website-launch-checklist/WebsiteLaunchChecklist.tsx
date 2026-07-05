@@ -190,12 +190,17 @@ export function WebsiteLaunchChecklist() {
       ) : (
         <div className="checklist-cta">
           <div className="checklist-cta__intro">
-            <span className="checklist-cta__icon" aria-hidden="true">
-              <img src={confettiIcon.src} width={36} height={36} alt="" />
-            </span>
+            <span
+              className="checklist-cta__icon"
+              aria-hidden="true"
+              style={{
+                WebkitMaskImage: `url(${confettiIcon.src})`,
+                maskImage: `url(${confettiIcon.src})`,
+              }}
+            />
             <div>
               <p className="checklist-cta__title">Almost there!</p>
-              <p className="checklist-cta__desc">You&rsquo;re doing great. Complete all items to launch with confidence.</p>
+              <p className="checklist-cta__desc">Complete all items to launch with confidence.</p>
             </div>
           </div>
 
@@ -226,6 +231,61 @@ export function WebsiteLaunchChecklist() {
           ))}
         </div>
       )}
+
+      {/* ── Feature cards ─────────────────────────────────────────────── */}
+      <div className="wlc-features" aria-label="Tool features">
+        {[
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ),
+            title: "100% private",
+            desc: "Your checklist is saved locally in your browser. Nothing is uploaded.",
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.75" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.75" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.75" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.75" />
+              </svg>
+            ),
+            title: "12 categories",
+            desc: "108 checks covering SEO, performance, accessibility, and security.",
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 9v4M12 17h.01" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                <path d="m10.29 3.86-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.71-3.14l-8-14a2 2 0 0 0-3.42 0Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+              </svg>
+            ),
+            title: "Critical flags",
+            desc: "Launch-blocking items are marked so nothing important slips through.",
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ),
+            title: "Export anywhere",
+            desc: "Download your results as Markdown, plain text, or JSON.",
+          },
+        ].map(({ icon, title, desc }) => (
+          <div key={title} className="wlc-feature">
+            <div className="wlc-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="wlc-feature__body">
+              <p className="wlc-feature__title">{title}</p>
+              <p className="wlc-feature__desc">{desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
 
       <div className="wlc-about-related">
         <div className="wlc-about">

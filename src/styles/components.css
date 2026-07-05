@@ -1444,6 +1444,21 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   color: #A21CAF;
 }
 
+body[data-tool="website-launch-checklist"] .site-header__logo-mark,
+body[data-tool="website-launch-checklist"] .site-header__cta,
+body[data-tool="website-launch-checklist"] .site-footer__cta {
+  background-color: #0E7490;
+}
+
+body[data-tool="website-launch-checklist"] .site-header__cta:hover,
+body[data-tool="website-launch-checklist"] .site-footer__cta:hover {
+  background-color: #155E75;
+}
+
+body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
+  color: #0E7490;
+}
+
 @media (max-width: 768px) {
   /* Mobile header CTA becomes a ghost circle — recolor its border/text too */
   body[data-tool="legal-pages-generator"] .site-header__cta {
@@ -1480,6 +1495,15 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   body[data-tool="color-contrast-checker"] .site-header__cta:hover {
     background-color: #FDF4FF;
     border-color: #A21CAF;
+  }
+
+  body[data-tool="website-launch-checklist"] .site-header__cta {
+    color: #0E7490;
+    border-color: #0E7490;
+  }
+  body[data-tool="website-launch-checklist"] .site-header__cta:hover {
+    background-color: #ECFEFF;
+    border-color: #0E7490;
   }
 }
 
@@ -2602,19 +2626,22 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  flex: 0 1 380px;
+  flex: 0 1 66%;
   min-width: 220px;
 }
 
 .checklist-cta__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.checklist-cta__icon img {
   display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background-color: var(--tool-color, var(--color-primary));
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 .checklist-cta__title {
@@ -2626,6 +2653,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
 .checklist-cta__desc {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
 .checklist-cta__divider {
@@ -2664,7 +2692,12 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
 
   .checklist-cta__intro {
     flex-direction: column;
+    flex-basis: auto;
     text-align: center;
+  }
+
+  .checklist-cta__desc {
+    white-space: normal;
   }
 
   .checklist-cta__divider {
