@@ -2625,7 +2625,7 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 .checklist-cta__intro {
   display: flex;
   align-items: center;
-  gap: calc(var(--space-4) + 5rem);
+  gap: calc(var(--space-4) + 3rem);
   flex: 0 1 66%;
   min-width: 220px;
 }
