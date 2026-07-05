@@ -27,7 +27,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     items: [
       { id: "general:domain-connected", label: "Domain connected" },
       { id: "general:ssl-certificate", label: "SSL certificate active", critical: true },
-      { id: "general:www-redirect", label: "WWW/non-WWW redirect configured", critical: true },
+      { id: "general:www-redirect", label: "WWW/non-WWW redirect", critical: true },
       { id: "general:https-redirect", label: "HTTP → HTTPS redirect", critical: true },
       { id: "general:correct-timezone", label: "Correct timezone" },
       { id: "general:correct-language", label: "Correct language" },

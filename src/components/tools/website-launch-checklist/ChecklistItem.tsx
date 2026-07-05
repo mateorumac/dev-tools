@@ -1,3 +1,4 @@
+import pinIcon from "@/assets/icons/pin.png";
 import type { ChecklistItemDef } from "./types";
 
 interface ChecklistItemProps {
@@ -10,7 +11,7 @@ interface ChecklistItemProps {
 
 export function ChecklistItem({ item, checked, pinned, onToggle, onTogglePin }: ChecklistItemProps) {
   return (
-    <div className={`checklist-item${checked ? " checklist-item--checked" : ""}`}>
+    <div id={`checklist-item-${item.id}`} className={`checklist-item${checked ? " checklist-item--checked" : ""}`}>
       <label className="checklist-item__label">
         <input
           type="checkbox"
@@ -34,9 +35,14 @@ export function ChecklistItem({ item, checked, pinned, onToggle, onTogglePin }: 
         aria-label={pinned ? `Unpin ${item.label}` : `Pin ${item.label}`}
         title={pinned ? "Unpin" : "Pin"}
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill={pinned ? "currentColor" : "none"} aria-hidden="true">
-          <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M12 2v8.5L17 15l-5 1v6l-5-6-5-1 5-4.5V2Z" />
-        </svg>
+        <span
+          className="checklist-item__pin-icon"
+          aria-hidden="true"
+          style={{
+            WebkitMaskImage: `url(${pinIcon.src})`,
+            maskImage: `url(${pinIcon.src})`,
+          }}
+        />
       </button>
     </div>
   );

@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import { tools } from "@/data/tools";
+import { ConfirmDialog } from "@/components/ui/react/ConfirmDialog";
+import { smoothScrollToElement } from "@/lib/scroll";
+import { showToast } from "@/lib/toast";
 import confettiIcon from "@/assets/icons/confetti.png";
 import { useLaunchChecklist } from "./useLaunchChecklist";
 import { ProgressRing } from "./ProgressRing";
 import { CategoryCard } from "./CategoryCard";
 import { Toolbar } from "./Toolbar";
 import { ToolIconInline } from "./ToolIconInline";
+import { createConfettiPieces, type ConfettiPiece } from "./confetti";
+import { findFirstIncompleteItem } from "./logic";
 
 const RELATED_SLUGS = ["color-contrast-checker", "seo-package-generator", "legal-pages-generator"];
 
@@ -43,6 +48,7 @@ export function WebsiteLaunchChecklist() {
     categoryFilter,
     showIncompleteOnly,
     justCompleted,
+    resetConfirmOpen,
     toggleItem,
     togglePin,
     toggleCategoryCollapsed,
@@ -50,24 +56,47 @@ export function WebsiteLaunchChecklist() {
     setCategoryFilter,
     setShowIncompleteOnly,
     markAllComplete,
-    reset,
+    requestReset,
+    confirmReset,
+    cancelReset,
     exportAs,
     categories,
   } = useLaunchChecklist();
 
-  const [showConfetti, setShowConfetti] = useState(false);
+  const [confettiPieces, setConfettiPieces] = useState<ConfettiPiece[]>([]);
 
   useEffect(() => {
     if (!justCompleted) return;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
-    setShowConfetti(true);
-    const timeout = setTimeout(() => setShowConfetti(false), 1400);
+    setConfettiPieces(createConfettiPieces(90));
+    const timeout = setTimeout(() => setConfettiPieces([]), 4200);
     return () => clearTimeout(timeout);
   }, [justCompleted]);
 
   const isComplete = overallStats.percent === 100 && overallStats.total > 0;
   const remaining = overallStats.total - overallStats.completed;
+
+  function handleShowIncomplete() {
+    const target = findFirstIncompleteItem(categories, checked);
+    setShowIncompleteOnly(true);
+    showToast("Now showing incomplete items only.", { variant: "info" });
+    if (!target) return;
+
+    const wasCollapsed = Boolean(collapsed[target.category.id]);
+    if (wasCollapsed) {
+      toggleCategoryCollapsed(target.category.id);
+    }
+
+    // Give the category's expand transition (var(--transition-slow)) time to finish
+    // before measuring its position, otherwise we'd scroll to where the item *will*
+    // be rather than where it ends up.
+    const delay = wasCollapsed ? 320 : 60;
+    window.setTimeout(() => {
+      const el = document.getElementById(`checklist-item-${target.item.id}`);
+      if (el) smoothScrollToElement(el);
+    }, delay);
+  }
 
   const relatedTools = RELATED_SLUGS
     .map(slug => tools.find(t => t.slug === slug))
@@ -104,21 +133,23 @@ export function WebsiteLaunchChecklist() {
       </div>
 
       <div className="checklist-controls-row">
-        <Toolbar
-          categories={categories}
-          search={search}
-          onSearchChange={setSearch}
-          categoryFilter={categoryFilter}
-          onCategoryFilterChange={setCategoryFilter}
-          showIncompleteOnly={showIncompleteOnly}
-          onShowIncompleteOnlyChange={setShowIncompleteOnly}
-          onExport={exportAs}
-          onReset={reset}
-          onMarkAllComplete={markAllComplete}
-        />
+        <div className="card checklist-toolbar-card">
+          <Toolbar
+            categories={categories}
+            search={search}
+            onSearchChange={setSearch}
+            categoryFilter={categoryFilter}
+            onCategoryFilterChange={setCategoryFilter}
+            showIncompleteOnly={showIncompleteOnly}
+            onShowIncompleteOnlyChange={setShowIncompleteOnly}
+            onExport={exportAs}
+            onReset={requestReset}
+            onMarkAllComplete={markAllComplete}
+          />
+        </div>
 
         <div className="card checklist-progress-card">
-          <ProgressRing percent={overallStats.percent} size={92} strokeWidth={8} caption="Overall progress" />
+          <ProgressRing percent={overallStats.percent} size={132} strokeWidth={10} caption="Overall progress" />
           <div className="checklist-progress-card__stats">
             <p className="checklist-progress-card__stat">
               <span className="checklist-progress-card__dot" />
@@ -140,17 +171,23 @@ export function WebsiteLaunchChecklist() {
         <div className="card checklist-pinned">
           <p className="checklist-pinned__label">Pinned</p>
           <div className="checklist-pinned__list">
-            {pinnedItems.map(({ item, categoryTitle }) => (
+            {pinnedItems.map(({ item, categoryTitle, categoryColor, categoryBg }) => (
               <label key={item.id} className="checklist-pinned__item">
                 <input
                   type="checkbox"
+                  className="checklist-item__checkbox"
                   checked={Boolean(checked[item.id])}
                   onChange={() => toggleItem(item.id)}
                 />
                 <span className={checked[item.id] ? "checklist-pinned__item-text checklist-pinned__item-text--checked" : "checklist-pinned__item-text"}>
                   {item.label}
                 </span>
-                <span className="checklist-pinned__item-category">{categoryTitle}</span>
+                <span
+                  className="badge checklist-pinned__item-category"
+                  style={{ backgroundColor: categoryBg, color: categoryColor }}
+                >
+                  {categoryTitle}
+                </span>
               </label>
             ))}
           </div>
@@ -181,10 +218,20 @@ export function WebsiteLaunchChecklist() {
       </div>
 
       {isComplete ? (
-        <div className="card alert alert--success checklist-complete">
-          <div>
-            <p className="checklist-complete__title">Your website is ready for launch.</p>
-            <p className="checklist-complete__message">All {overallStats.total} items checked off. Nice work.</p>
+        <div className="checklist-cta checklist-cta--success">
+          <div className="checklist-cta__intro">
+            <span
+              className="checklist-cta__icon"
+              aria-hidden="true"
+              style={{
+                WebkitMaskImage: `url(${confettiIcon.src})`,
+                maskImage: `url(${confettiIcon.src})`,
+              }}
+            />
+            <div>
+              <p className="checklist-cta__title">Your website is ready for launch.</p>
+              <p className="checklist-cta__desc">All {overallStats.total} items checked off. Nice work.</p>
+            </div>
           </div>
         </div>
       ) : (
@@ -214,7 +261,7 @@ export function WebsiteLaunchChecklist() {
           <button
             type="button"
             className="btn btn--primary checklist-cta__action"
-            onClick={() => setShowIncompleteOnly(true)}
+            onClick={handleShowIncomplete}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
@@ -224,10 +271,23 @@ export function WebsiteLaunchChecklist() {
         </div>
       )}
 
-      {showConfetti && (
+      {confettiPieces.length > 0 && (
         <div className="checklist-confetti" aria-hidden="true">
-          {Array.from({ length: 24 }).map((_, i) => (
-            <span key={i} className="checklist-confetti__piece" style={{ "--i": i } as React.CSSProperties} />
+          {confettiPieces.map(piece => (
+            <span
+              key={piece.id}
+              className={`checklist-confetti__piece checklist-confetti__piece--${piece.shape}`}
+              style={{
+                left: `${piece.left}%`,
+                width: piece.size,
+                height: piece.shape === "circle" ? piece.size : piece.size * 1.6,
+                backgroundColor: piece.color,
+                animationDuration: `${piece.duration}ms`,
+                animationDelay: `${piece.delay}ms`,
+                "--drift": `${piece.drift}px`,
+                "--rotate": `${piece.rotate}deg`,
+              } as React.CSSProperties}
+            />
           ))}
         </div>
       )}
@@ -330,6 +390,17 @@ export function WebsiteLaunchChecklist() {
           </div>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={resetConfirmOpen}
+        title="Reset the entire checklist?"
+        description="This clears all checked and pinned items. This can't be undone."
+        confirmLabel="Reset"
+        cancelLabel="Cancel"
+        danger
+        onConfirm={confirmReset}
+        onCancel={cancelReset}
+      />
     </div>
   );
 }

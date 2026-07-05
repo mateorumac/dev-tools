@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import SEO from "@/components/shell/SEO.astro";
 import Header from "@/components/shell/Header.astro";
 import Footer from "@/components/shell/Footer.astro";
+import { ToastContainer } from "@/components/ui/react/ToastContainer";
 import type { Tool } from "@/types";
 
 interface Props {
@@ -15,6 +16,14 @@ interface Props {
 }
 
 const { title, description, canonical, ogImage, tool, isHome } = Astro.props;
+
+// Set on <body> (not just inside ToolLayout's wrapper) so the active tool's
+// accent is available to everything under body — including chrome mounted
+// here in BaseLayout, like ToastContainer, which sits outside ToolLayout's
+// own wrapper div.
+const accentVars = tool
+  ? `--tool-color: ${tool.accent.color}; --tool-color-subtle: ${tool.accent.subtle}; --tool-color-muted: ${tool.accent.muted}; --tool-color-dark: ${tool.accent.dark};`
+  : undefined;
 ---
 
 <!doctype html>
@@ -33,11 +42,12 @@ const { title, description, canonical, ogImage, tool, isHome } = Astro.props;
       isHome={isHome}
     />
   </head>
-  <body class="page" data-tool={tool?.slug}>
+  <body class="page" data-tool={tool?.slug} style={accentVars}>
     <Header />
     <main class="page__main" id="main-content">
       <slot />
     </main>
     <Footer />
+    <ToastContainer client:idle />
   </body>
 </html>

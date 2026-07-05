@@ -32,6 +32,23 @@ export function computeOverallStats(
   return { completed, total, percent: percentOf(completed, total) };
 }
 
+export interface FirstIncompleteResult {
+  category: ChecklistCategoryDef;
+  item: ChecklistItemDef;
+}
+
+export function findFirstIncompleteItem(
+  categories: ChecklistCategoryDef[],
+  checked: Record<string, boolean>,
+): FirstIncompleteResult | null {
+  for (const category of categories) {
+    for (const item of category.items) {
+      if (!checked[item.id]) return { category, item };
+    }
+  }
+  return null;
+}
+
 export function itemMatchesSearch(item: ChecklistItemDef, query: string): boolean {
   if (!query.trim()) return true;
   const needle = query.trim().toLowerCase();
@@ -70,6 +87,8 @@ export function filterCategories(
 export interface PinnedEntry {
   item: ChecklistItemDef;
   categoryTitle: string;
+  categoryColor: string;
+  categoryBg: string;
 }
 
 export function getPinnedItems(
@@ -80,7 +99,12 @@ export function getPinnedItems(
   for (const category of categories) {
     for (const item of category.items) {
       if (pinned[item.id]) {
-        entries.push({ item, categoryTitle: category.title });
+        entries.push({
+          item,
+          categoryTitle: category.title,
+          categoryColor: category.iconColor,
+          categoryBg: category.iconBg,
+        });
       }
     }
   }

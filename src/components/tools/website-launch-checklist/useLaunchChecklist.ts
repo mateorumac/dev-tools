@@ -46,6 +46,7 @@ export function useLaunchChecklist() {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [showIncompleteOnly, setShowIncompleteOnly] = useState(false);
   const [justCompleted, setJustCompleted] = useState(false);
+  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
   const wasCompleteRef = useRef(false);
 
   useEffect(() => {
@@ -122,14 +123,17 @@ export function useLaunchChecklist() {
     });
   }
 
-  function reset() {
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm("Reset the entire checklist? This clears all checked and pinned items.")
-    ) {
-      return;
-    }
+  function requestReset() {
+    setResetConfirmOpen(true);
+  }
+
+  function confirmReset() {
     setState(EMPTY_STATE);
+    setResetConfirmOpen(false);
+  }
+
+  function cancelReset() {
+    setResetConfirmOpen(false);
   }
 
   function exportAs(format: ExportFormat) {
@@ -168,6 +172,7 @@ export function useLaunchChecklist() {
     categoryFilter,
     showIncompleteOnly,
     justCompleted,
+    resetConfirmOpen,
     toggleItem,
     togglePin,
     toggleCategoryCollapsed,
@@ -175,7 +180,9 @@ export function useLaunchChecklist() {
     setCategoryFilter,
     setShowIncompleteOnly,
     markAllComplete,
-    reset,
+    requestReset,
+    confirmReset,
+    cancelReset,
     exportAs,
   };
 }

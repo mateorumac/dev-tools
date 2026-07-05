@@ -1551,6 +1551,14 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
   cursor: not-allowed;
 }
 
+/* Larger variant for contexts with taller sibling controls (e.g. the
+   launch checklist toolbar) — opt-in via className, default size unaffected. */
+.custom-select--lg .custom-select__trigger {
+  height: var(--toolbar-control-h, 2.75rem);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+}
+
 .custom-select__value {
   flex: 1;
   min-width: 0;
@@ -1998,7 +2006,7 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 }
 
 .progress-ring__percent {
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
   color: var(--color-text);
   letter-spacing: var(--tracking-tight);
@@ -2042,29 +2050,12 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 }
 
 .checklist-item__checkbox {
-  appearance: none;
-  width: 19px;
-  height: 19px;
-  margin-top: 1px;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
   flex-shrink: 0;
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 12px 12px;
+  accent-color: var(--color-success);
   cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.checklist-item__checkbox:hover {
-  border-color: var(--color-success);
-}
-
-.checklist-item__checkbox:checked {
-  background-color: var(--color-success);
-  border-color: var(--color-success);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5l3 3 5.5-6.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .checklist-item__checkbox:focus-visible {
@@ -2139,6 +2130,19 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 .checklist-item__pin:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
+}
+
+.checklist-item__pin-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 /* ================================================================== */
@@ -2295,63 +2299,69 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 }
 
 /* ================================================================== */
-/* CHECKLIST TOGGLE SWITCH                                             */
+/* SEGMENTED CONTROL — pill-style "All / Incomplete only" filter        */
 /* ================================================================== */
 
-.toggle {
+.segmented {
+  position: relative;
+  display: inline-flex;
+  height: var(--toolbar-control-h, 2.75rem);
+  padding: 3px;
+  background-color: var(--gray-100);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.segmented__indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  background-color: var(--gray-900);
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-base) ease, width var(--transition-base) ease;
+}
+
+.segmented__option {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  cursor: pointer;
+  justify-content: center;
+  padding-inline: var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
   white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-base) ease;
 }
 
-.toggle__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+.segmented__option:hover {
+  color: var(--color-text);
 }
 
-.toggle__track {
-  position: relative;
-  width: 34px;
-  height: 20px;
-  flex-shrink: 0;
-  background-color: var(--gray-300);
-  border-radius: var(--radius-full);
-  transition: background-color var(--transition-fast);
+.segmented__option--active {
+  color: var(--white);
 }
 
-.toggle__thumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
-  background-color: var(--white);
-  border-radius: var(--radius-full);
-  box-shadow: var(--shadow-xs);
-  transition: transform var(--transition-fast);
+.segmented__option--active:hover {
+  color: var(--white);
 }
 
-.toggle__input:checked + .toggle__track {
-  background-color: var(--tool-color, var(--color-primary));
-}
-
-.toggle__input:checked + .toggle__track .toggle__thumb {
-  transform: translateX(14px);
-}
-
-.toggle__input:focus-visible + .toggle__track {
+.segmented__option:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
-.toggle__label {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
+@media (prefers-reduced-motion: reduce) {
+  .segmented__indicator {
+    transition: none;
+  }
 }
 
 /* ================================================================== */
@@ -2359,32 +2369,24 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 /* ================================================================== */
 
 .checklist-toolbar {
+  --toolbar-control-h: 2.75rem;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: var(--space-3);
+  justify-content: center;
+  gap: var(--space-5);
 }
 
-.checklist-toolbar__row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-}
-
-.checklist-toolbar__select {
-  width: 168px;
-  flex-shrink: 0;
-}
+/* ---- Row 1: search — the dominant control ------------------------ */
 
 .checklist-toolbar__search {
   position: relative;
-  flex: 1;
-  min-width: 180px;
+  width: 100%;
 }
 
 .checklist-toolbar__search-icon {
   position: absolute;
-  left: var(--space-3);
+  left: var(--space-4);
   top: 50%;
   transform: translateY(-50%);
   color: var(--color-text-subtle);
@@ -2395,12 +2397,12 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 
 .checklist-toolbar__search-input {
   width: 100%;
-  height: 2.25rem;
-  padding: 0 var(--space-3) 0 2.25rem;
+  height: var(--toolbar-control-h);
+  padding: 0 var(--space-4) 0 2.75rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--color-text);
 }
 
@@ -2410,9 +2412,56 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-color, var(--color-primary)) 12%, transparent);
 }
 
-.checklist-toolbar__primary-actions {
+/* ---- Row 2: three grouped sections -------------------------------- */
+
+.checklist-toolbar__groups {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
   flex-wrap: wrap;
-  margin-left: auto;
+}
+
+.checklist-toolbar__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.checklist-toolbar__group-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.checklist-toolbar__group-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.checklist-toolbar__divider {
+  align-self: stretch;
+  width: 1px;
+  margin-bottom: 2px;
+  background-color: var(--color-border);
+}
+
+.checklist-toolbar__select {
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.checklist-toolbar__control-btn {
+  height: var(--toolbar-control-h);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.checklist-toolbar__mark-complete {
+  white-space: nowrap;
 }
 
 .checklist-toolbar__export {
@@ -2422,7 +2471,7 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 .checklist-toolbar__export-menu {
   position: absolute;
   top: calc(100% + 4px);
-  right: 0;
+  left: 0;
   z-index: var(--z-dropdown);
   display: flex;
   flex-direction: column;
@@ -2449,25 +2498,26 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
   background-color: var(--color-bg-subtle);
 }
 
-@media (max-width: 1100px) {
-  .checklist-toolbar__row {
+@media (max-width: 768px) {
+  .checklist-toolbar__groups {
+    flex-direction: column;
     align-items: stretch;
+    gap: var(--space-5);
   }
 
-  .checklist-toolbar__search {
-    flex-basis: 100%;
-    order: 4;
+  .checklist-toolbar__divider {
+    display: none;
   }
 
-  .checklist-toolbar__primary-actions {
-    flex-basis: 100%;
-    margin-left: 0;
-    order: 5;
-  }
-}
-
-@media (max-width: 640px) {
   .checklist-toolbar__select {
+    width: 100%;
+  }
+
+  .checklist-toolbar__group-controls {
+    flex-wrap: wrap;
+  }
+
+  .checklist-toolbar__mark-complete {
     width: 100%;
   }
 }
@@ -2478,7 +2528,7 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 
 .checklist-controls-row {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: var(--space-5);
   flex-wrap: wrap;
 }
@@ -2486,15 +2536,21 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 .checklist-progress-card {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-6);
+  width: 360px;
+  padding: var(--space-5);
   flex-shrink: 0;
   order: 2;
 }
 
-.checklist-controls-row .checklist-toolbar {
+.checklist-toolbar-card {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 280px;
   order: 1;
+  padding-block: var(--space-8);
+  padding-inline: var(--space-5);
 }
 
 .checklist-progress-card__stats {
@@ -2542,8 +2598,12 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 }
 
 @media (max-width: 768px) {
-  .checklist-controls-row .checklist-toolbar {
+  .checklist-toolbar-card {
     min-width: 100%;
+  }
+
+  .checklist-progress-card {
+    width: 100%;
   }
 }
 
@@ -2561,17 +2621,34 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 }
 
 .checklist-pinned__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  columns: 3;
+  column-gap: var(--space-6);
 }
 
 .checklist-pinned__item {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  padding-block: var(--space-2);
   font-size: var(--text-sm);
   cursor: pointer;
+  break-inside: avoid;
+}
+
+.checklist-pinned__item .checklist-item__checkbox {
+  margin-top: 0;
+}
+
+@media (max-width: 1024px) {
+  .checklist-pinned__list {
+    columns: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .checklist-pinned__list {
+    columns: 1;
+  }
 }
 
 .checklist-pinned__item-text {
@@ -2585,30 +2662,13 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 }
 
 .checklist-pinned__item-category {
-  font-size: var(--text-xs);
-  color: var(--color-text-subtle);
+  flex-shrink: 0;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 /* ================================================================== */
-/* CHECKLIST COMPLETION STATE                                          */
-/* ================================================================== */
-
-.checklist-complete {
-  display: flex;
-  align-items: center;
-}
-
-.checklist-complete__title {
-  font-weight: var(--weight-semibold);
-  margin-bottom: 2px;
-}
-
-.checklist-complete__message {
-  font-size: var(--text-sm);
-}
-
-/* ================================================================== */
-/* CHECKLIST CTA — "keep going" card shown until 100% complete         */
+/* CHECKLIST CTA — "keep going" / 100%-complete card                   */
 /* ================================================================== */
 
 .checklist-cta {
@@ -2684,6 +2744,20 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
   padding: 0.75rem var(--space-6);
 }
 
+.checklist-cta--success {
+  justify-content: center;
+  background: linear-gradient(135deg, var(--green-50) 0%, var(--white) 70%);
+  border-color: var(--green-400);
+}
+
+.checklist-cta--success .checklist-cta__intro {
+  flex: 0 1 auto;
+}
+
+.checklist-cta--success .checklist-cta__icon {
+  background-color: var(--color-success);
+}
+
 @media (max-width: 640px) {
   .checklist-cta {
     flex-direction: column;
@@ -2727,21 +2801,252 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
 
 .checklist-confetti__piece {
   position: absolute;
-  top: -10px;
-  left: calc(var(--i, 0) * 4.2%);
-  width: 7px;
-  height: 12px;
-  background-color: var(--tool-color, var(--color-primary));
-  opacity: 0.85;
-  border-radius: 2px;
-  animation: checklist-confetti-fall 1200ms ease-in forwards;
-  animation-delay: calc(var(--i, 0) * 18ms);
+  top: -12px;
+  opacity: 0.95;
+  will-change: transform, opacity;
+  animation-name: checklist-confetti-fall;
+  animation-timing-function: cubic-bezier(0.32, 0.1, 0.4, 1);
+  animation-fill-mode: forwards;
 }
 
-.checklist-confetti__piece:nth-child(3n) { background-color: var(--green-400); }
-.checklist-confetti__piece:nth-child(3n + 1) { background-color: var(--amber-400); }
+.checklist-confetti__piece--rect {
+  border-radius: 2px;
+}
+
+.checklist-confetti__piece--circle {
+  border-radius: 50%;
+}
 
 @keyframes checklist-confetti-fall {
-  from { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-  to   { transform: translateY(90vh) rotate(220deg); opacity: 0; }
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 100vh, 0) rotate(var(--rotate, 360deg));
+    opacity: 0;
+  }
+}
+
+/* ================================================================== */
+/* CONFIRM DIALOG — shared native <dialog>-based confirm/alert modal   */
+/* ================================================================== */
+
+.confirm-dialog {
+  width: min(26rem, calc(100vw - var(--space-8)));
+  /* The site-wide `* { margin: 0 }` reset strips the UA stylesheet's
+     `margin: auto` centering for dialog:modal — restore it explicitly,
+     otherwise the dialog pins to the top-left of the viewport. This also
+     establishes the containing block for .confirm-dialog__close. */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 24px 48px -12px rgba(14, 14, 11, 0.22), 0 4px 16px rgba(14, 14, 11, 0.08);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.confirm-dialog::backdrop {
+  background-color: rgba(14, 14, 11, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.confirm-dialog__close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.confirm-dialog__close:hover {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.confirm-dialog__close:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.confirm-dialog[open] {
+  animation: confirm-dialog-in var(--transition-slow) ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-dialog[open] {
+    animation: none;
+  }
+}
+
+@keyframes confirm-dialog-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.confirm-dialog__body {
+  padding: var(--space-10) var(--space-8) var(--space-3);
+  text-align: center;
+}
+
+.confirm-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-full);
+  background-color: var(--tool-color-subtle, var(--teal-50));
+  color: var(--tool-color, var(--color-primary));
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--tool-color, var(--color-primary)) 8%, transparent);
+}
+
+.confirm-dialog__icon--danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-danger) 8%, transparent);
+}
+
+.confirm-dialog__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+.confirm-dialog__desc {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  line-height: var(--leading-relaxed);
+  max-width: 32ch;
+  margin-inline: auto;
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-8) var(--space-8);
+}
+
+.confirm-dialog__btn {
+  flex: 1;
+  padding: 0.75rem var(--space-5);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+
+/* ================================================================== */
+/* TOAST — shared notification stack, mounted once in BaseLayout       */
+/* ================================================================== */
+
+.toast-stack {
+  position: fixed;
+  top: var(--space-5);
+  right: var(--space-5);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(18rem, calc(100vw - var(--space-8)));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: toast-in var(--transition-slow) ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+.toast__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.toast__message {
+  flex: 1;
+  font-size: var(--text-sm);
+  color: inherit;
+  line-height: var(--leading-snug);
+}
+
+.toast__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), background-color var(--transition-fast);
+}
+
+.toast__dismiss:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  opacity: 1;
+}
+
+.toast__dismiss:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+.toast--info {
+  background-color: var(--tool-color, var(--color-primary));
+  color: var(--white);
+}
+
+.toast--success { background-color: var(--green-700);  color: var(--white); }
+.toast--warning { background-color: var(--amber-600);  color: var(--white); }
+.toast--danger  { background-color: var(--color-danger); color: var(--white); }
+
+@media (max-width: 480px) {
+  .toast-stack {
+    top: var(--space-3);
+    right: var(--space-3);
+    left: var(--space-3);
+    width: auto;
+  }
 }
