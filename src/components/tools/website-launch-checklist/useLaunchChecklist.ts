@@ -26,9 +26,11 @@ const EMPTY_STATE: PersistedChecklistState = {
 function loadInitialState(): PersistedChecklistState {
   const stored = storageGet<PersistedChecklistState>(STORAGE_KEY);
   if (!stored) {
-    // First visit: every category starts collapsed.
+    // First visit: only the first category (General) starts expanded.
     const collapsed: Record<string, boolean> = {};
-    for (const category of CHECKLIST_CATEGORIES) collapsed[category.id] = true;
+    CHECKLIST_CATEGORIES.forEach((category, index) => {
+      collapsed[category.id] = index !== 0;
+    });
     return { checked: {}, pinned: {}, collapsed };
   }
   return {

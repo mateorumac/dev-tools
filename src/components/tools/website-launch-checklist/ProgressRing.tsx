@@ -3,9 +3,10 @@ interface ProgressRingProps {
   size?: number;
   strokeWidth?: number;
   label?: string;
+  caption?: string;
 }
 
-export function ProgressRing({ percent, size = 108, strokeWidth = 9, label }: ProgressRingProps) {
+export function ProgressRing({ percent, size = 108, strokeWidth = 9, label, caption }: ProgressRingProps) {
   const clamped = Math.max(0, Math.min(100, percent));
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -36,6 +37,7 @@ export function ProgressRing({ percent, size = 108, strokeWidth = 9, label }: Pr
       </svg>
       <div className="progress-ring__value">
         <span className="progress-ring__percent">{clamped}%</span>
+        {caption && <span className="progress-ring__caption">{caption}</span>}
       </div>
     </div>
   );

@@ -41,17 +41,18 @@ export function Toolbar({
   return (
     <div className="checklist-toolbar">
       <div className="checklist-toolbar__row">
-        <div className="field checklist-toolbar__search">
-          <label className="visually-hidden" htmlFor="checklist-search">Search checklist</label>
+        <label className="toggle">
           <input
-            id="checklist-search"
-            type="search"
-            className="checklist-toolbar__search-input"
-            placeholder="Search checklist…"
-            value={search}
-            onChange={e => onSearchChange(e.target.value)}
+            type="checkbox"
+            className="toggle__input"
+            checked={showIncompleteOnly}
+            onChange={e => onShowIncompleteOnlyChange(e.target.checked)}
           />
-        </div>
+          <span className="toggle__track" aria-hidden="true">
+            <span className="toggle__thumb" />
+          </span>
+          <span className="toggle__label">Show incomplete</span>
+        </label>
 
         <div className="checklist-toolbar__select">
           <CustomSelect
@@ -62,27 +63,34 @@ export function Toolbar({
           />
         </div>
 
-        <label className="checklist-toolbar__toggle">
+        <div className="field checklist-toolbar__search">
+          <label className="visually-hidden" htmlFor="checklist-search">Search checklist</label>
+          <span className="checklist-toolbar__search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.75" />
+              <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+            </svg>
+          </span>
           <input
-            type="checkbox"
-            checked={showIncompleteOnly}
-            onChange={e => onShowIncompleteOnlyChange(e.target.checked)}
+            id="checklist-search"
+            type="search"
+            className="checklist-toolbar__search-input"
+            placeholder="Search checklist…"
+            value={search}
+            onChange={e => onSearchChange(e.target.value)}
           />
-          Show incomplete only
-        </label>
-      </div>
+        </div>
 
-      <div className="checklist-toolbar__row checklist-toolbar__row--actions">
-        <div className="cluster cluster--sm">
+        <div className="checklist-toolbar__spacer" />
+
+        <div className="cluster cluster--sm checklist-toolbar__primary-actions">
           <button type="button" className="btn btn--ghost btn--sm" onClick={onExpandAll}>
             Expand all
           </button>
           <button type="button" className="btn btn--ghost btn--sm" onClick={onCollapseAll}>
             Collapse all
           </button>
-        </div>
 
-        <div className="cluster cluster--sm checklist-toolbar__primary-actions">
           <div className="checklist-toolbar__export">
             <button
               type="button"
@@ -91,6 +99,10 @@ export function Toolbar({
               aria-expanded={exportOpen}
               aria-haspopup="menu"
             >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
               Export
             </button>
             {exportOpen && (
@@ -114,10 +126,17 @@ export function Toolbar({
           </div>
 
           <button type="button" className="btn btn--secondary btn--sm" onClick={onReset}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 1 2.64 6.36" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M3 20v-5h5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             Reset
           </button>
 
           <button type="button" className="btn btn--primary btn--sm" onClick={onMarkAllComplete}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12.5 9 17l11-11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             Mark all complete
           </button>
         </div>

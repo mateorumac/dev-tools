@@ -75,36 +75,41 @@ export function WebsiteLaunchChecklist() {
         </div>
       </div>
 
-      <div className="card checklist-progress-card">
-        <ProgressRing percent={overallStats.percent} />
-        <div className="checklist-progress-card__stats">
-          <p className="checklist-progress-card__stat">
-            <span className="checklist-progress-card__stat-value">{overallStats.total}</span> Total items
-          </p>
-          <p className="checklist-progress-card__stat checklist-progress-card__stat--success">
-            <span className="checklist-progress-card__stat-value">{overallStats.completed}</span> Completed
-          </p>
-          <p className="checklist-progress-card__stat checklist-progress-card__stat--warning">
-            <span className="checklist-progress-card__stat-value">{overallStats.total - overallStats.completed}</span> Remaining
-          </p>
+      <div className="checklist-controls-row">
+        <div className="card checklist-progress-card">
+          <ProgressRing percent={overallStats.percent} size={92} strokeWidth={8} caption="Overall progress" />
+          <div className="checklist-progress-card__stats">
+            <p className="checklist-progress-card__stat">
+              <span className="checklist-progress-card__dot" />
+              <span className="checklist-progress-card__stat-value">{overallStats.total}</span> Total items
+            </p>
+            <p className="checklist-progress-card__stat checklist-progress-card__stat--success">
+              <span className="checklist-progress-card__dot" />
+              <span className="checklist-progress-card__stat-value">{overallStats.completed}</span> Completed
+            </p>
+            <p className="checklist-progress-card__stat checklist-progress-card__stat--warning">
+              <span className="checklist-progress-card__dot" />
+              <span className="checklist-progress-card__stat-value">{overallStats.total - overallStats.completed}</span> Remaining
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div className="card">
-        <Toolbar
-          categories={categories}
-          search={search}
-          onSearchChange={setSearch}
-          categoryFilter={categoryFilter}
-          onCategoryFilterChange={setCategoryFilter}
-          showIncompleteOnly={showIncompleteOnly}
-          onShowIncompleteOnlyChange={setShowIncompleteOnly}
-          onExport={exportAs}
-          onReset={reset}
-          onMarkAllComplete={markAllComplete}
-          onExpandAll={expandAll}
-          onCollapseAll={collapseAll}
-        />
+        <div className="card">
+          <Toolbar
+            categories={categories}
+            search={search}
+            onSearchChange={setSearch}
+            categoryFilter={categoryFilter}
+            onCategoryFilterChange={setCategoryFilter}
+            showIncompleteOnly={showIncompleteOnly}
+            onShowIncompleteOnlyChange={setShowIncompleteOnly}
+            onExport={exportAs}
+            onReset={reset}
+            onMarkAllComplete={markAllComplete}
+            onExpandAll={expandAll}
+            onCollapseAll={collapseAll}
+          />
+        </div>
       </div>
 
       {pinnedItems.length > 0 && (
