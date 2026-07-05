@@ -2086,3 +2086,131 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
+
+/* ================================================================== */
+/* CHECKLIST CATEGORY — collapsible section card                      */
+/* ================================================================== */
+
+.checklist-category {
+  padding: 0;
+  overflow: hidden;
+}
+
+.checklist-category__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+}
+
+.checklist-category__header:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.checklist-category__header:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.checklist-category__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--tool-color-subtle, var(--teal-50));
+  color: var(--tool-color, var(--color-primary));
+}
+
+.checklist-category__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist-category__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.checklist-category__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.checklist-category__progress {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.checklist-category__percent {
+  flex-shrink: 0;
+}
+
+.checklist-category__chevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition: transform var(--transition-base);
+}
+
+.checklist-category__chevron--open {
+  transform: rotate(180deg);
+}
+
+.checklist-category__body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-slow);
+  border-top: 1px solid transparent;
+}
+
+.checklist-category__body-wrap--open {
+  grid-template-rows: 1fr;
+  border-top-color: var(--color-border);
+}
+
+.checklist-category__body-wrap > .checklist-category__body {
+  overflow: hidden;
+  min-height: 0;
+  padding: var(--space-2) var(--space-4) var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checklist-category__body-wrap,
+  .checklist-category__chevron {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .checklist-category__header {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .checklist-category__description {
+    display: none;
+  }
+
+  .checklist-category__progress {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: calc(2.5rem + var(--space-4));
+  }
+}
