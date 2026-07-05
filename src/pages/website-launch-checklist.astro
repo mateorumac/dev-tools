@@ -1,18 +1,11 @@
 ---
 import ToolLayout from "@/layouts/ToolLayout.astro";
 import { getTool } from "@/data/tools";
+import { WebsiteLaunchChecklist as WebsiteLaunchChecklistIsland } from "@/components/tools/website-launch-checklist/WebsiteLaunchChecklist";
 
 const tool = getTool("website-launch-checklist");
 ---
 
-<ToolLayout tool={tool}>
-  <div class="coming-soon">
-    <span class="coming-soon__label">In development</span>
-    <h2 class="coming-soon__title">Coming soon</h2>
-    <p class="coming-soon__description">
-      Work through the SEO, performance, accessibility, and legal basics
-      worth checking before your site goes live. Track progress and export
-      your results.
-    </p>
-  </div>
+<ToolLayout tool={tool} hideHeader={true}>
+  <WebsiteLaunchChecklistIsland client:load />
 </ToolLayout>

@@ -199,7 +199,7 @@ export const tools: Tool[] = [
     description:
       "Work through the SEO, performance, accessibility, and legal basics worth checking before you launch. Track progress and export your results.",
     category: "audit",
-    status: "coming-soon",
+    status: "live",
     tags: ["launch", "checklist", "audit", "pre-launch", "website"],
     icon: "checklist",
     featured: false,
