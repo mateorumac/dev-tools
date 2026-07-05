@@ -2326,3 +2326,183 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
     flex-wrap: wrap;
   }
 }
+
+/* ================================================================== */
+/* CHECKLIST HERO + PROGRESS CARD                                      */
+/* ================================================================== */
+
+.checklist-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.checklist-hero__intro {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.checklist-hero__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--tool-color-subtle, var(--teal-50));
+  color: var(--tool-color, var(--color-primary));
+}
+
+.checklist-hero__eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--tool-color, var(--color-primary));
+  margin-bottom: var(--space-1);
+}
+
+.checklist-hero__title {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--space-2);
+}
+
+.checklist-hero__description {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  max-width: 52ch;
+  line-height: var(--leading-relaxed);
+}
+
+.checklist-progress-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.checklist-progress-card__stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.checklist-progress-card__stat {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.checklist-progress-card__stat-value {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.checklist-progress-card__stat--success .checklist-progress-card__stat-value {
+  color: var(--color-success);
+}
+
+.checklist-progress-card__stat--warning .checklist-progress-card__stat-value {
+  color: var(--color-warning);
+}
+
+@media (max-width: 768px) {
+  .checklist-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================================================== */
+/* CHECKLIST PINNED STRIP                                              */
+/* ================================================================== */
+
+.checklist-pinned__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.checklist-pinned__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.checklist-pinned__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.checklist-pinned__item-text {
+  flex: 1;
+  color: var(--color-text);
+}
+
+.checklist-pinned__item-text--checked {
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+}
+
+.checklist-pinned__item-category {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+/* ================================================================== */
+/* CHECKLIST COMPLETION STATE                                          */
+/* ================================================================== */
+
+.checklist-complete {
+  display: flex;
+  align-items: center;
+}
+
+.checklist-complete__title {
+  font-weight: var(--weight-semibold);
+  margin-bottom: 2px;
+}
+
+.checklist-complete__message {
+  font-size: var(--text-sm);
+}
+
+/* ================================================================== */
+/* CHECKLIST CONFETTI — one-shot, dependency-free                     */
+/* ================================================================== */
+
+.checklist-confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-toast);
+  overflow: hidden;
+}
+
+.checklist-confetti__piece {
+  position: absolute;
+  top: -10px;
+  left: calc(var(--i, 0) * 4.2%);
+  width: 7px;
+  height: 12px;
+  background-color: var(--tool-color, var(--color-primary));
+  opacity: 0.85;
+  border-radius: 2px;
+  animation: checklist-confetti-fall 1200ms ease-in forwards;
+  animation-delay: calc(var(--i, 0) * 18ms);
+}
+
+.checklist-confetti__piece:nth-child(3n) { background-color: var(--green-400); }
+.checklist-confetti__piece:nth-child(3n + 1) { background-color: var(--amber-400); }
+
+@keyframes checklist-confetti-fall {
+  from { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  to   { transform: translateY(90vh) rotate(220deg); opacity: 0; }
+}
