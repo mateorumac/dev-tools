@@ -1,11 +1,29 @@
 import type { ChecklistCategoryDef } from "./types";
 
+// Distinct icon color per category so the checklist reads as 12 separate
+// sections at a glance rather than one uniform block of teal.
+const PALETTE = {
+  teal:   { color: "#0F766E", bg: "#F0FDFA" },
+  purple: { color: "#7E22CE", bg: "#FAF5FF" },
+  green:  { color: "#047857", bg: "#ECFDF5" },
+  orange: { color: "#C2410C", bg: "#FFF7ED" },
+  indigo: { color: "#4338CA", bg: "#EEF2FF" },
+  rose:   { color: "#BE123C", bg: "#FFF1F2" },
+  blue:   { color: "#1D4ED8", bg: "#EFF6FF" },
+  cyan:   { color: "#0E7490", bg: "#ECFEFF" },
+  amber:  { color: "#B45309", bg: "#FFFBEB" },
+  fuchsia:{ color: "#A21CAF", bg: "#FDF4FF" },
+  gray:   { color: "#44403C", bg: "#F5F4F0" },
+} as const;
+
 export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
   {
     id: "general",
     title: "General",
     description: "Basic website setup and essential configuration.",
     icon: "globe",
+    iconColor: PALETTE.teal.color,
+    iconBg: PALETTE.teal.bg,
     items: [
       { id: "general:domain-connected", label: "Domain connected" },
       { id: "general:ssl-certificate", label: "SSL certificate active", critical: true },
@@ -26,6 +44,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "UI / UX",
     description: "Design, usability and user experience.",
     icon: "monitor",
+    iconColor: PALETTE.purple.color,
+    iconBg: PALETTE.purple.bg,
     items: [
       { id: "ui-ux:responsive-mobile", label: "Responsive on mobile" },
       { id: "ui-ux:responsive-tablet", label: "Responsive on tablet" },
@@ -44,6 +64,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "SEO",
     description: "Search engine optimization essentials.",
     icon: "search",
+    iconColor: PALETTE.green.color,
+    iconBg: PALETTE.green.bg,
     items: [
       { id: "seo:title-every-page", label: "Title on every page", critical: true },
       { id: "seo:meta-descriptions", label: "Meta descriptions added", critical: true },
@@ -64,6 +86,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Performance",
     description: "Speed, optimization and best practices.",
     icon: "bolt",
+    iconColor: PALETTE.orange.color,
+    iconBg: PALETTE.orange.bg,
     items: [
       { id: "performance:lighthouse-performance", label: "Lighthouse Performance >90" },
       { id: "performance:images-optimized", label: "Images optimized" },
@@ -82,6 +106,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Accessibility",
     description: "Make your site usable for everyone.",
     icon: "person",
+    iconColor: PALETTE.indigo.color,
+    iconBg: PALETTE.indigo.bg,
     items: [
       { id: "accessibility:lighthouse-accessibility", label: "Lighthouse Accessibility >90" },
       { id: "accessibility:color-contrast-wcag", label: "Color contrast passes WCAG" },
@@ -99,6 +125,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Security",
     description: "Keep your website and users safe.",
     icon: "shield",
+    iconColor: PALETTE.rose.color,
+    iconBg: PALETTE.rose.bg,
     items: [
       { id: "security:https-everywhere", label: "HTTPS everywhere" },
       { id: "security:security-headers", label: "Security headers configured" },
@@ -118,6 +146,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Analytics",
     description: "Tracking, insights and measurement.",
     icon: "chart",
+    iconColor: PALETTE.blue.color,
+    iconBg: PALETTE.blue.bg,
     items: [
       { id: "analytics:google-analytics-installed", label: "Google Analytics installed" },
       { id: "analytics:consent-banner-working", label: "Consent banner working" },
@@ -133,6 +163,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Forms",
     description: "Contact forms, validation and emails.",
     icon: "mail",
+    iconColor: PALETTE.cyan.color,
+    iconBg: PALETTE.cyan.bg,
     items: [
       { id: "forms:contact-form-submits", label: "Contact form submits", critical: true },
       { id: "forms:success-message-shown", label: "Success message shown" },
@@ -147,6 +179,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Content",
     description: "Content quality and final checks.",
     icon: "document",
+    iconColor: PALETTE.amber.color,
+    iconBg: PALETTE.amber.bg,
     items: [
       { id: "content:no-lorem-ipsum", label: "No Lorem Ipsum", critical: true },
       { id: "content:no-placeholder-images", label: "No placeholder images", critical: true },
@@ -165,6 +199,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Ecommerce",
     description: "Online store and payment checks.",
     icon: "cart",
+    iconColor: PALETTE.fuchsia.color,
+    iconBg: PALETTE.fuchsia.bg,
     items: [
       { id: "ecommerce:test-payment-successful", label: "Test payment successful" },
       { id: "ecommerce:failed-payment-handled", label: "Failed payment handled" },
@@ -179,6 +215,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Technical",
     description: "Technical setup and backend checks.",
     icon: "code",
+    iconColor: PALETTE.gray.color,
+    iconBg: PALETTE.gray.bg,
     items: [
       { id: "technical:env-vars-configured", label: "Environment variables configured", critical: true },
       { id: "technical:production-build-passes", label: "Production build passes", critical: true },
@@ -194,6 +232,8 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     title: "Final Launch",
     description: "Final steps before going live.",
     icon: "rocket",
+    iconColor: PALETTE.green.color,
+    iconBg: PALETTE.green.bg,
     items: [
       { id: "final-launch:dns-propagated", label: "DNS propagated", critical: true },
       { id: "final-launch:production-deployment-successful", label: "Production deployment successful", critical: true },

@@ -1,9 +1,33 @@
 import { useEffect, useState } from "react";
+import { tools } from "@/data/tools";
 import { useLaunchChecklist } from "./useLaunchChecklist";
 import { ProgressRing } from "./ProgressRing";
 import { CategoryCard } from "./CategoryCard";
 import { Toolbar } from "./Toolbar";
 import { ToolIconInline } from "./ToolIconInline";
+
+const RELATED_SLUGS = ["color-contrast-checker", "seo-package-generator", "legal-pages-generator"];
+
+const RELATED_ICONS: Record<string, React.ReactNode> = {
+  "color-contrast-checker": (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+  "seo-package-generator": (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.75" />
+      <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  ),
+  "legal-pages-generator": (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M15 2v5h5" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+    </svg>
+  ),
+};
 
 export function WebsiteLaunchChecklist() {
   const {
@@ -42,6 +66,11 @@ export function WebsiteLaunchChecklist() {
   }, [justCompleted]);
 
   const isComplete = overallStats.percent === 100 && overallStats.total > 0;
+  const remaining = overallStats.total - overallStats.completed;
+
+  const relatedTools = RELATED_SLUGS
+    .map(slug => tools.find(t => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => t !== undefined);
 
   return (
     <div className="wlc-root">
@@ -150,12 +179,45 @@ export function WebsiteLaunchChecklist() {
         )}
       </div>
 
-      {isComplete && (
+      {isComplete ? (
         <div className="card alert alert--success checklist-complete">
           <div>
             <p className="checklist-complete__title">Your website is ready for launch.</p>
             <p className="checklist-complete__message">All {overallStats.total} items checked off. Nice work.</p>
           </div>
+        </div>
+      ) : (
+        <div className="checklist-cta">
+          <div className="checklist-cta__intro">
+            <span className="checklist-cta__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2c3 1.5 5 5 5 9 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-7.5 5-9Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="12" cy="10" r="1.7" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </span>
+            <div>
+              <p className="checklist-cta__title">Almost there!</p>
+              <p className="checklist-cta__desc">You&rsquo;re doing great. Complete all items to launch with confidence.</p>
+            </div>
+          </div>
+
+          <div className="checklist-cta__divider" aria-hidden="true" />
+
+          <div className="checklist-cta__status">
+            <p className="checklist-cta__status-title">Keep going!</p>
+            <p className="checklist-cta__status-desc">{remaining} item{remaining === 1 ? "" : "s"} left to complete.</p>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn--primary btn--sm checklist-cta__action"
+            onClick={() => setShowIncompleteOnly(true)}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+            </svg>
+            Show incomplete
+          </button>
         </div>
       )}
 
@@ -166,6 +228,50 @@ export function WebsiteLaunchChecklist() {
           ))}
         </div>
       )}
+
+      <div className="wlc-about-related">
+        <div className="wlc-about">
+          <h2 className="wlc-section-title">About this tool</h2>
+          <p className="wlc-about__body">
+            Work through 108 checks across 12 categories — SEO, performance, accessibility,
+            security, and more — before you launch. Mark launch-blocking items as Critical, pin
+            the ones you reference often, and export your results. Everything is saved locally
+            in your browser.
+          </p>
+          <div className="wlc-about__perfect-for">
+            <p className="wlc-about__perfect-label">Perfect for</p>
+            <div className="wlc-about__tags">
+              {["Pre-launch QA", "Agencies", "Freelancers", "Client handoffs"].map(tag => (
+                <span key={tag} className="wlc-about__tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="wlc-related">
+          <h2 className="wlc-section-title">Related tools</h2>
+          <div className="wlc-related-list">
+            {relatedTools.map(tool => (
+              <a key={tool.slug} href={`/${tool.slug}`} className="wlc-related-item">
+                <span
+                  className="wlc-related-icon"
+                  style={{ backgroundColor: tool.accent.subtle, color: tool.accent.color }}
+                  aria-hidden="true"
+                >
+                  {RELATED_ICONS[tool.slug] ?? null}
+                </span>
+                <div className="wlc-related-content">
+                  <span className="wlc-related-name">{tool.title}</span>
+                  <span className="wlc-related-desc">{tool.shortDescription}</span>
+                </div>
+                <svg className="wlc-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

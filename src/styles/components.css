@@ -2584,6 +2584,101 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
 }
 
 /* ================================================================== */
+/* CHECKLIST CTA — "keep going" card shown until 100% complete         */
+/* ================================================================== */
+
+.checklist-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  background: linear-gradient(135deg, var(--tool-color-subtle, var(--teal-50)) 0%, var(--white) 70%);
+  border: 1px solid var(--tool-color-muted, var(--teal-100));
+  border-radius: var(--radius-xl);
+  flex-wrap: wrap;
+}
+
+.checklist-cta__intro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 220px;
+}
+
+.checklist-cta__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--white);
+  color: var(--tool-color, var(--color-primary));
+  box-shadow: var(--shadow-xs);
+}
+
+.checklist-cta__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.checklist-cta__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.checklist-cta__divider {
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--tool-color-muted, var(--teal-100));
+}
+
+.checklist-cta__status {
+  flex-shrink: 0;
+}
+
+.checklist-cta__status-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.checklist-cta__status-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.checklist-cta__action {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .checklist-cta {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .checklist-cta__intro {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .checklist-cta__divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .checklist-cta__action {
+    margin-left: 0;
+  }
+}
+
+/* ================================================================== */
 /* CHECKLIST CONFETTI — one-shot, dependency-free                     */
 /* ================================================================== */
 

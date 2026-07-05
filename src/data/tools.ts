@@ -210,7 +210,7 @@ export const tools: Tool[] = [
         "A free pre-launch checklist covering SEO, performance, accessibility, and legal basics for any website.",
       keywords: ["launch checklist", "website launch checklist", "pre-launch checklist", "site launch checklist"],
     },
-    related: ["color-contrast-checker", "seo-package-generator"],
+    related: ["color-contrast-checker", "seo-package-generator", "legal-pages-generator"],
     addedAt: "2025-01-01",
   },
 ];

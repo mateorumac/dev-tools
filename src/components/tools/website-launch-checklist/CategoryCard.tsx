@@ -35,7 +35,10 @@ export function CategoryCard({
         aria-expanded={!collapsed}
         aria-controls={bodyId}
       >
-        <span className="checklist-category__icon">
+        <span
+          className="checklist-category__icon"
+          style={{ backgroundColor: category.iconBg, color: category.iconColor }}
+        >
           <ToolIconInline icon={category.icon} size={20} />
         </span>
         <span className="checklist-category__meta">
