@@ -59,8 +59,8 @@ export function WebsiteLaunchChecklist() {
             </div>
             <h1 className="wlc-hero__title">Website Launch Checklist</h1>
             <p className="wlc-hero__desc">
-              Work through the SEO, performance, accessibility, and legal basics worth checking
-              before you launch. Track progress and export your results.
+              Check SEO, performance, accessibility, and legal basics before launch.
+              Track progress and export your results.
             </p>
             <p className="wlc-hero__privacy">
               <span className="wlc-hero__privacy-icon" aria-hidden="true">
