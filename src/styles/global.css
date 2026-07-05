@@ -12,4 +12,5 @@
 @import "./tools/legal-pages-generator.css"   layer(components);
 @import "./tools/component-prompt-generator.css" layer(components);
 @import "./tools/color-contrast-checker.css"  layer(components);
+@import "./tools/website-launch-checklist.css" layer(components);
 @import "./utilities.css"              layer(utilities);

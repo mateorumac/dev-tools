@@ -46,37 +46,49 @@ export function WebsiteLaunchChecklist() {
   const isComplete = overallStats.percent === 100 && overallStats.total > 0;
 
   return (
-    <div className="stack stack--lg checklist-page">
-      <header className="checklist-hero">
-        <div className="checklist-hero__intro">
-          <span className="checklist-hero__icon">
-            <ToolIconInline icon="checklist" size={26} />
-          </span>
-          <div>
-            <p className="checklist-hero__eyebrow">Launch confidence</p>
-            <h1 className="checklist-hero__title">Website Launch Checklist</h1>
-            <p className="checklist-hero__description">
-              Your complete pre-launch checklist to make sure nothing gets missed. Stay organized,
-              ship with confidence.
+    <div className="wlc-root">
+      <div className="wlc-hero">
+        <span className="wlc-hero__live" aria-label="Status: Live">Live</span>
+        <div className="wlc-hero__inner">
+          <div className="wlc-hero__icon-wrap">
+            <ToolIconInline icon="checklist" size={40} />
+          </div>
+          <div className="wlc-hero__content">
+            <div className="wlc-hero__top-row">
+              <span className="wlc-hero__category">Audit</span>
+            </div>
+            <h1 className="wlc-hero__title">Website Launch Checklist</h1>
+            <p className="wlc-hero__desc">
+              Work through the SEO, performance, accessibility, and legal basics worth checking
+              before you launch. Track progress and export your results.
+            </p>
+            <p className="wlc-hero__privacy">
+              <span className="wlc-hero__privacy-icon" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </span>
+              Everything runs in your browser. Nothing is uploaded.
             </p>
           </div>
         </div>
+      </div>
 
-        <div className="card checklist-progress-card">
-          <ProgressRing percent={overallStats.percent} />
-          <div className="checklist-progress-card__stats">
-            <p className="checklist-progress-card__stat">
-              <span className="checklist-progress-card__stat-value">{overallStats.total}</span> Total items
-            </p>
-            <p className="checklist-progress-card__stat checklist-progress-card__stat--success">
-              <span className="checklist-progress-card__stat-value">{overallStats.completed}</span> Completed
-            </p>
-            <p className="checklist-progress-card__stat checklist-progress-card__stat--warning">
-              <span className="checklist-progress-card__stat-value">{overallStats.total - overallStats.completed}</span> Remaining
-            </p>
-          </div>
+      <div className="card checklist-progress-card">
+        <ProgressRing percent={overallStats.percent} />
+        <div className="checklist-progress-card__stats">
+          <p className="checklist-progress-card__stat">
+            <span className="checklist-progress-card__stat-value">{overallStats.total}</span> Total items
+          </p>
+          <p className="checklist-progress-card__stat checklist-progress-card__stat--success">
+            <span className="checklist-progress-card__stat-value">{overallStats.completed}</span> Completed
+          </p>
+          <p className="checklist-progress-card__stat checklist-progress-card__stat--warning">
+            <span className="checklist-progress-card__stat-value">{overallStats.total - overallStats.completed}</span> Remaining
+          </p>
         </div>
-      </header>
+      </div>
 
       <div className="card">
         <Toolbar
