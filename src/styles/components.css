@@ -2591,7 +2591,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   display: flex;
   align-items: center;
   gap: var(--space-5);
-  padding: var(--space-6) var(--space-8);
+  padding: var(--space-8);
   background: linear-gradient(135deg, var(--tool-color-subtle, var(--teal-50)) 0%, var(--white) 70%);
   border: 1px solid var(--tool-color-muted, var(--teal-100));
   border-radius: var(--radius-xl);
@@ -2602,6 +2602,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  flex: 0 1 380px;
   min-width: 220px;
 }
 
@@ -2610,7 +2611,10 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--tool-color, var(--color-primary));
+}
+
+.checklist-cta__icon img {
+  display: block;
 }
 
 .checklist-cta__title {

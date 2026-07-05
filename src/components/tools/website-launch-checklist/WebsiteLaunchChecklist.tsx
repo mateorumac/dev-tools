@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { tools } from "@/data/tools";
+import confettiIcon from "@/assets/icons/confetti.png";
 import { useLaunchChecklist } from "./useLaunchChecklist";
 import { ProgressRing } from "./ProgressRing";
 import { CategoryCard } from "./CategoryCard";
@@ -190,14 +191,7 @@ export function WebsiteLaunchChecklist() {
         <div className="checklist-cta">
           <div className="checklist-cta__intro">
             <span className="checklist-cta__icon" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-                <path d="M3 21 11 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <path d="M11 13c2-2 3-5 1-8-2 2-3 5-1 8Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                <circle cx="17" cy="4" r="1" fill="currentColor" stroke="none" />
-                <circle cx="21" cy="8" r="1" fill="currentColor" stroke="none" />
-                <circle cx="19" cy="13" r="1" fill="currentColor" stroke="none" />
-                <path d="M14 8l2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
+              <img src={confettiIcon.src} width={36} height={36} alt="" />
             </span>
             <div>
               <p className="checklist-cta__title">Almost there!</p>
