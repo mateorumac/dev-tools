@@ -21,8 +21,6 @@ export function WebsiteLaunchChecklist() {
     toggleItem,
     togglePin,
     toggleCategoryCollapsed,
-    expandAll,
-    collapseAll,
     setSearch,
     setCategoryFilter,
     setShowIncompleteOnly,
@@ -76,6 +74,19 @@ export function WebsiteLaunchChecklist() {
       </div>
 
       <div className="checklist-controls-row">
+        <Toolbar
+          categories={categories}
+          search={search}
+          onSearchChange={setSearch}
+          categoryFilter={categoryFilter}
+          onCategoryFilterChange={setCategoryFilter}
+          showIncompleteOnly={showIncompleteOnly}
+          onShowIncompleteOnlyChange={setShowIncompleteOnly}
+          onExport={exportAs}
+          onReset={reset}
+          onMarkAllComplete={markAllComplete}
+        />
+
         <div className="card checklist-progress-card">
           <ProgressRing percent={overallStats.percent} size={92} strokeWidth={8} caption="Overall progress" />
           <div className="checklist-progress-card__stats">
@@ -92,23 +103,6 @@ export function WebsiteLaunchChecklist() {
               <span className="checklist-progress-card__stat-value">{overallStats.total - overallStats.completed}</span> Remaining
             </p>
           </div>
-        </div>
-
-        <div className="card">
-          <Toolbar
-            categories={categories}
-            search={search}
-            onSearchChange={setSearch}
-            categoryFilter={categoryFilter}
-            onCategoryFilterChange={setCategoryFilter}
-            showIncompleteOnly={showIncompleteOnly}
-            onShowIncompleteOnlyChange={setShowIncompleteOnly}
-            onExport={exportAs}
-            onReset={reset}
-            onMarkAllComplete={markAllComplete}
-            onExpandAll={expandAll}
-            onCollapseAll={collapseAll}
-          />
         </div>
       </div>
 

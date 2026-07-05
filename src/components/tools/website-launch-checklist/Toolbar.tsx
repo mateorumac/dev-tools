@@ -13,8 +13,6 @@ interface ToolbarProps {
   onExport: (format: ExportFormat) => void;
   onReset: () => void;
   onMarkAllComplete: () => void;
-  onExpandAll: () => void;
-  onCollapseAll: () => void;
 }
 
 export function Toolbar({
@@ -28,8 +26,6 @@ export function Toolbar({
   onExport,
   onReset,
   onMarkAllComplete,
-  onExpandAll,
-  onCollapseAll,
 }: ToolbarProps) {
   const [exportOpen, setExportOpen] = useState(false);
 
@@ -81,16 +77,7 @@ export function Toolbar({
           />
         </div>
 
-        <div className="checklist-toolbar__spacer" />
-
         <div className="cluster cluster--sm checklist-toolbar__primary-actions">
-          <button type="button" className="btn btn--ghost btn--sm" onClick={onExpandAll}>
-            Expand all
-          </button>
-          <button type="button" className="btn btn--ghost btn--sm" onClick={onCollapseAll}>
-            Collapse all
-          </button>
-
           <div className="checklist-toolbar__export">
             <button
               type="button"

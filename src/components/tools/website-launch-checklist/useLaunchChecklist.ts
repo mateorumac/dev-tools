@@ -112,22 +112,6 @@ export function useLaunchChecklist() {
     }));
   }
 
-  function expandAll() {
-    setState(prev => {
-      const collapsed: Record<string, boolean> = {};
-      for (const category of CHECKLIST_CATEGORIES) collapsed[category.id] = false;
-      return { ...prev, collapsed };
-    });
-  }
-
-  function collapseAll() {
-    setState(prev => {
-      const collapsed: Record<string, boolean> = {};
-      for (const category of CHECKLIST_CATEGORIES) collapsed[category.id] = true;
-      return { ...prev, collapsed };
-    });
-  }
-
   function markAllComplete() {
     setState(prev => {
       const checked: Record<string, boolean> = { ...prev.checked };
@@ -187,8 +171,6 @@ export function useLaunchChecklist() {
     toggleItem,
     togglePin,
     toggleCategoryCollapsed,
-    expandAll,
-    collapseAll,
     setSearch,
     setCategoryFilter,
     setShowIncompleteOnly,

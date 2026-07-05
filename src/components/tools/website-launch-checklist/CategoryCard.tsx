@@ -60,16 +60,18 @@ export function CategoryCard({
 
       <div id={bodyId} className={`checklist-category__body-wrap${collapsed ? "" : " checklist-category__body-wrap--open"}`}>
         <div className="checklist-category__body">
-          {category.items.map(item => (
-            <ChecklistItem
-              key={item.id}
-              item={item}
-              checked={Boolean(checked[item.id])}
-              pinned={Boolean(pinned[item.id])}
-              onToggle={() => onToggleItem(item.id)}
-              onTogglePin={() => onTogglePin(item.id)}
-            />
-          ))}
+          <div className="checklist-category__items">
+            {category.items.map(item => (
+              <ChecklistItem
+                key={item.id}
+                item={item}
+                checked={Boolean(checked[item.id])}
+                pinned={Boolean(pinned[item.id])}
+                onToggle={() => onToggleItem(item.id)}
+                onTogglePin={() => onTogglePin(item.id)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>

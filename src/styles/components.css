@@ -2215,22 +2215,33 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   border-top-color: var(--color-border);
 }
 
+/*
+  .checklist-category__body is the direct grid item inside the 0fr/1fr
+  collapse wrapper — kept as a plain block box (overflow:hidden + min-height:0)
+  so the grid track reliably collapses to zero height. The CSS multicol
+  layout lives one level deeper on .checklist-category__items instead,
+  since multicol containers compute intrinsic height from their tallest
+  column and can defeat the 0fr collapse if applied directly to the grid item.
+*/
 .checklist-category__body-wrap > .checklist-category__body {
   overflow: hidden;
   min-height: 0;
+}
+
+.checklist-category__items {
   padding: var(--space-2) var(--space-5) var(--space-4);
   columns: 3;
   column-gap: var(--space-6);
 }
 
 @media (max-width: 1024px) {
-  .checklist-category__body-wrap > .checklist-category__body {
+  .checklist-category__items {
     columns: 2;
   }
 }
 
 @media (max-width: 640px) {
-  .checklist-category__body-wrap > .checklist-category__body {
+  .checklist-category__items {
     columns: 1;
   }
 }
@@ -2375,13 +2386,9 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-color, var(--color-primary)) 12%, transparent);
 }
 
-.checklist-toolbar__spacer {
-  flex: 1;
-  min-width: 0;
-}
-
 .checklist-toolbar__primary-actions {
   flex-wrap: wrap;
+  margin-left: auto;
 }
 
 .checklist-toolbar__export {
@@ -2418,13 +2425,9 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   background-color: var(--color-bg-subtle);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .checklist-toolbar__row {
     align-items: stretch;
-  }
-
-  .checklist-toolbar__spacer {
-    display: none;
   }
 
   .checklist-toolbar__search {
@@ -2434,6 +2437,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
 
   .checklist-toolbar__primary-actions {
     flex-basis: 100%;
+    margin-left: 0;
     order: 5;
   }
 }
@@ -2450,7 +2454,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
 
 .checklist-controls-row {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: var(--space-5);
   flex-wrap: wrap;
 }
@@ -2460,17 +2464,13 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   align-items: center;
   gap: var(--space-4);
   flex-shrink: 0;
-}
-
-.checklist-controls-row .card:last-child {
-  flex: 1;
-  min-width: 280px;
-  display: flex;
-  align-items: center;
+  order: 2;
 }
 
 .checklist-controls-row .checklist-toolbar {
-  width: 100%;
+  flex: 1;
+  min-width: 280px;
+  order: 1;
 }
 
 .checklist-progress-card__stats {
@@ -2518,7 +2518,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
 }
 
 @media (max-width: 768px) {
-  .checklist-controls-row .card:last-child {
+  .checklist-controls-row .checklist-toolbar {
     min-width: 100%;
   }
 }
