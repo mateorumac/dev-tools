@@ -254,7 +254,7 @@ export function WebsiteLaunchChecklist() {
               </svg>
             ),
             title: "12 categories",
-            desc: "108 checks covering SEO, performance, accessibility, and security.",
+            desc: "108 checks covering SEO, performance, and security.",
           },
           {
             icon: (
