@@ -190,9 +190,13 @@ export function WebsiteLaunchChecklist() {
         <div className="checklist-cta">
           <div className="checklist-cta__intro">
             <span className="checklist-cta__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2c3 1.5 5 5 5 9 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-7.5 5-9Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="12" cy="10" r="1.7" stroke="currentColor" strokeWidth="1.5" />
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21 11 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M11 13c2-2 3-5 1-8-2 2-3 5-1 8Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                <circle cx="17" cy="4" r="1" fill="currentColor" stroke="none" />
+                <circle cx="21" cy="8" r="1" fill="currentColor" stroke="none" />
+                <circle cx="19" cy="13" r="1" fill="currentColor" stroke="none" />
+                <path d="M14 8l2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </span>
             <div>
@@ -210,7 +214,7 @@ export function WebsiteLaunchChecklist() {
 
           <button
             type="button"
-            className="btn btn--primary btn--sm checklist-cta__action"
+            className="btn btn--primary checklist-cta__action"
             onClick={() => setShowIncompleteOnly(true)}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -233,10 +237,10 @@ export function WebsiteLaunchChecklist() {
         <div className="wlc-about">
           <h2 className="wlc-section-title">About this tool</h2>
           <p className="wlc-about__body">
-            Work through 108 checks across 12 categories — SEO, performance, accessibility,
-            security, and more — before you launch. Mark launch-blocking items as Critical, pin
-            the ones you reference often, and export your results. Everything is saved locally
-            in your browser.
+            Work through 108 checks across 12 categories, including SEO, performance,
+            accessibility, and security, before you launch. Mark launch-blocking items as
+            Critical, pin the ones you reference often, and export your results. Everything is
+            saved locally in your browser.
           </p>
           <div className="wlc-about__perfect-for">
             <p className="wlc-about__perfect-label">Perfect for</p>

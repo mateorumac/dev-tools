@@ -2591,7 +2591,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   display: flex;
   align-items: center;
   gap: var(--space-5);
-  padding: var(--space-5) var(--space-6);
+  padding: var(--space-6) var(--space-8);
   background: linear-gradient(135deg, var(--tool-color-subtle, var(--teal-50)) 0%, var(--white) 70%);
   border: 1px solid var(--tool-color-muted, var(--teal-100));
   border-radius: var(--radius-xl);
@@ -2601,8 +2601,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
 .checklist-cta__intro {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  flex: 1;
+  gap: var(--space-4);
   min-width: 220px;
 }
 
@@ -2610,17 +2609,12 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
   flex-shrink: 0;
-  border-radius: var(--radius-lg);
-  background-color: var(--white);
   color: var(--tool-color, var(--color-primary));
-  box-shadow: var(--shadow-xs);
 }
 
 .checklist-cta__title {
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
 }
@@ -2654,6 +2648,7 @@ body[data-tool="color-contrast-checker"] .site-footer__privacy-icon {
 .checklist-cta__action {
   flex-shrink: 0;
   margin-left: auto;
+  padding: 0.75rem var(--space-6);
 }
 
 @media (max-width: 640px) {
