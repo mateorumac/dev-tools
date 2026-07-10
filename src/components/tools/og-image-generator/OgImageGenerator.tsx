@@ -3,6 +3,7 @@ import { useOgImage } from './useOgImage';
 import { PreviewPanel } from './PreviewPanel';
 import { TemplatePicker } from './TemplatePicker';
 import { TextPanel } from './TextPanel';
+import { BackgroundPanel } from './BackgroundPanel';
 
 const RELATED_SLUGS = ['seo-package-generator', 'favicon-generator', 'image-converter'];
 
@@ -76,7 +77,18 @@ export function OgImageGenerator() {
         <div className="og-left">
           <TemplatePicker value={og.settings.template} onChange={id => og.setSetting('template', id)} />
           <TextPanel settings={og.settings} warning={og.warning} onChange={og.setSetting} />
-          {/* Task 6: <BackgroundPanel /> */}
+          <BackgroundPanel
+            settings={og.settings}
+            onChange={og.setSetting}
+            background={og.background}
+            backgroundError={og.backgroundError}
+            onSelectBackground={file => void og.setBackground(file)}
+            onClearBackground={og.clearBackground}
+            logo={og.logo}
+            logoError={og.logoError}
+            onSelectLogo={file => void og.setLogo(file)}
+            onClearLogo={og.clearLogo}
+          />
         </div>
         <div className="og-right">
           <PreviewPanel

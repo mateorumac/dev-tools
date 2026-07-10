@@ -739,3 +739,78 @@
   .og-color-grid { grid-template-columns: minmax(0, 1fr); }
   .og-templates { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ── Segmented control ─────────────────────────────────────────────── */
+
+.og-segment {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.og-segment__btn {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.og-segment__btn + .og-segment__btn { border-left: 1px solid var(--color-border); }
+.og-segment__btn--active {
+  background: var(--tool-color-subtle);
+  color: var(--tool-color);
+  font-weight: var(--weight-semibold);
+}
+.og-segment__btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+
+/* ── Upload rows ───────────────────────────────────────────────────── */
+
+.og-upload-btn {
+  width: 100%;
+  justify-content: center;
+  border-style: dashed;
+  min-height: 48px;
+}
+
+.og-upload-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.og-upload-thumb {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background:
+    repeating-conic-gradient(var(--color-border) 0% 25%, transparent 0% 50%)
+    0 0 / 12px 12px;               /* checkerboard reveals transparency */
+}
+
+.og-upload-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+}
+
+.og-divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-2) 0;
+}
