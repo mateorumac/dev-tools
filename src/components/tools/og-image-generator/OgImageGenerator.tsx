@@ -6,6 +6,8 @@ import { TextPanel } from './TextPanel';
 import { BackgroundPanel } from './BackgroundPanel';
 import { ExportPanel } from './ExportPanel';
 import { MetaSnippetCard } from './MetaSnippetCard';
+import { StickyBar } from './StickyBar';
+import { getSize, FORMAT_EXT } from './logic';
 
 const RELATED_SLUGS = ['seo-package-generator', 'favicon-generator', 'image-converter'];
 
@@ -119,7 +121,11 @@ export function OgImageGenerator() {
         </div>
       </div>
 
-      {/* Task 8: <StickyBar /> */}
+      <StickyBar
+        label={`Download ${getSize(og.settings.sizeId).label} .${FORMAT_EXT[og.settings.format]}`}
+        exporting={og.exporting}
+        onDownload={() => void og.download()}
+      />
 
       {/* ── Feature cards ─────────────────────────────────────────── */}
       <div className="og-features" aria-label="Tool features">

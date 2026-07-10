@@ -850,3 +850,29 @@
   line-height: 1.6;
   overflow-x: auto;               /* wide code scrolls inside the card */
 }
+
+/* ── Mobile sticky bar ─────────────────────────────────────────────── */
+
+.og-sticky-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.og-sticky-bar__main { flex: 1; }
+
+@media (min-width: 768px) {
+  .og-sticky-bar { display: none; }
+}
+
+/* Keep the sticky bar from covering the last content on mobile */
+@media (max-width: 767px) {
+  .og-root { padding-bottom: 72px; }
+}
