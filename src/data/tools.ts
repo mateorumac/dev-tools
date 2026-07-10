@@ -155,7 +155,7 @@ export const tools: Tool[] = [
     description:
       "Compose a title, background, and logo into a 1200×630 Open Graph image, right in the browser. Preview how it looks on Twitter/X and Facebook, then download the PNG.",
     category: "seo",
-    status: "coming-soon",
+    status: "live",
     tags: ["og image", "open graph", "social share", "twitter card", "seo"],
     icon: "ogimage",
     featured: false,

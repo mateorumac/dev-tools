@@ -1,0 +1,183 @@
+import { tools } from '@/data/tools';
+import { useOgImage } from './useOgImage';
+
+const RELATED_SLUGS = ['seo-package-generator', 'favicon-generator', 'image-converter'];
+
+const RELATED_ICONS: Record<string, React.ReactNode> = {
+  'seo-package-generator': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.75"/>
+      <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+    </svg>
+  ),
+  'favicon-generator': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"/>
+    </svg>
+  ),
+  'image-converter': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="1.75"/>
+      <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/>
+      <path d="m3 15 5-5 4 4 3-3 6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  ),
+};
+
+export function OgImageGenerator() {
+  const og = useOgImage();
+  void og; // wired in Tasks 4–8
+
+  const relatedTools = RELATED_SLUGS
+    .map(slug => tools.find(t => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => t !== undefined);
+
+  return (
+    <div className="og-root">
+
+      {/* ── Tool Hero ──────────────────────────────────────────────── */}
+      <div className="og-hero">
+        <span className="og-hero__live" aria-label="Status: Live">Live</span>
+        <div className="og-hero__inner">
+          <div className="og-hero__icon-wrap" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.75"/>
+              <circle cx="8" cy="10" r="1.5" fill="currentColor" stroke="none"/>
+              <path d="m2 15 5-4 4 3 3-2 6 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className="og-hero__content">
+            <div className="og-hero__top-row">
+              <span className="og-hero__category">SEO</span>
+            </div>
+            <h1 className="og-hero__title">Open Graph Image Generator</h1>
+            <p className="og-hero__desc">
+              Design a social share image with your title, brand, and logo. Pick a
+              template and size, preview it live, then download the image and copy
+              the matching meta tags.
+            </p>
+            <p className="og-hero__privacy">
+              <span className="og-hero__privacy-icon" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </span>
+              Everything renders in your browser. Images and text never leave your device.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Main two-column layout — panels land in Tasks 4–7 ──────── */}
+      <div className="og-layout">
+        <div className="og-left">
+          {/* Task 5: <TemplatePicker /> */}
+          {/* Task 5: <TextPanel /> */}
+          {/* Task 6: <BackgroundPanel /> */}
+        </div>
+        <div className="og-right">
+          {/* Task 4: <PreviewPanel /> */}
+          {/* Task 7: <ExportPanel /> */}
+          {/* Task 7: <MetaSnippetCard /> */}
+        </div>
+      </div>
+
+      {/* Task 8: <StickyBar /> */}
+
+      {/* ── Feature cards ─────────────────────────────────────────── */}
+      <div className="og-features" aria-label="Tool features">
+        {[
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            ),
+            title: '100% Private',
+            desc: 'Rendered locally with the Canvas API.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.75"/>
+                <path d="M3 10h18" stroke="currentColor" strokeWidth="1.75"/>
+              </svg>
+            ),
+            title: 'Four Templates',
+            desc: 'Classic, centered, accent bar, and brand strip.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.75"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.75"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.75"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.75"/>
+              </svg>
+            ),
+            title: 'Every Size',
+            desc: '1200×630 plus Twitter and square formats.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m8 8-5 4 5 4M16 8l5 4-5 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            ),
+            title: 'Copy-Ready Tags',
+            desc: 'OG and Twitter meta tags built for you.',
+          },
+        ].map(({ icon, title, desc }) => (
+          <div key={title} className="og-feature">
+            <div className="og-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="og-feature__body">
+              <p className="og-feature__title">{title}</p>
+              <p className="og-feature__desc">{desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── About + Related ───────────────────────────────────────── */}
+      <div className="og-about-related">
+        <div className="og-about">
+          <h2 className="og-section-title">About this tool</h2>
+          <p className="og-about__body">
+            Open Graph Image Generator composes your title, subtitle, brand, and logo
+            into a share image using the Canvas API, entirely in your browser. Text
+            wraps and scales automatically so it always fits, and every size renders
+            the same composition. Download PNG, JPEG, or WebP — or all sizes at once —
+            and paste the generated meta tags into your page head.
+          </p>
+          <a href="/" className="og-learn-btn">Learn more</a>
+        </div>
+
+        <div className="og-related">
+          <h2 className="og-section-title">Related tools</h2>
+          <div className="og-related-list">
+            {relatedTools.map(tool => (
+              <a key={tool.slug} href={`/${tool.slug}`} className="og-related-item">
+                <span
+                  className="og-related-icon"
+                  style={{ backgroundColor: tool.accent.subtle, color: tool.accent.color }}
+                  aria-hidden="true"
+                >
+                  {RELATED_ICONS[tool.slug] ?? null}
+                </span>
+                <div className="og-related-content">
+                  <span className="og-related-name">{tool.title}</span>
+                  <span className="og-related-desc">{tool.shortDescription}</span>
+                </div>
+                <svg className="og-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+}
