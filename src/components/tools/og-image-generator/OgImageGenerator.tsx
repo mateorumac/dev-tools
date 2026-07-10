@@ -1,6 +1,8 @@
 import { tools } from '@/data/tools';
 import { useOgImage } from './useOgImage';
 import { PreviewPanel } from './PreviewPanel';
+import { TemplatePicker } from './TemplatePicker';
+import { TextPanel } from './TextPanel';
 
 const RELATED_SLUGS = ['seo-package-generator', 'favicon-generator', 'image-converter'];
 
@@ -72,8 +74,8 @@ export function OgImageGenerator() {
       {/* ── Main two-column layout — panels land in Tasks 4–7 ──────── */}
       <div className="og-layout">
         <div className="og-left">
-          {/* Task 5: <TemplatePicker /> */}
-          {/* Task 5: <TextPanel /> */}
+          <TemplatePicker value={og.settings.template} onChange={id => og.setSetting('template', id)} />
+          <TextPanel settings={og.settings} warning={og.warning} onChange={og.setSetting} />
           {/* Task 6: <BackgroundPanel /> */}
         </div>
         <div className="og-right">
