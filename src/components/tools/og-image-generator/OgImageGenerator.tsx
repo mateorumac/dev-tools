@@ -1,5 +1,6 @@
 import { tools } from '@/data/tools';
 import { useOgImage } from './useOgImage';
+import { PreviewPanel } from './PreviewPanel';
 
 const RELATED_SLUGS = ['seo-package-generator', 'favicon-generator', 'image-converter'];
 
@@ -26,7 +27,6 @@ const RELATED_ICONS: Record<string, React.ReactNode> = {
 
 export function OgImageGenerator() {
   const og = useOgImage();
-  void og; // wired in Tasks 4–8
 
   const relatedTools = RELATED_SLUGS
     .map(slug => tools.find(t => t.slug === slug))
@@ -77,7 +77,12 @@ export function OgImageGenerator() {
           {/* Task 6: <BackgroundPanel /> */}
         </div>
         <div className="og-right">
-          {/* Task 4: <PreviewPanel /> */}
+          <PreviewPanel
+            canvasRef={og.canvasRef}
+            sizeId={og.settings.sizeId}
+            renderState={og.renderState}
+            onSizeChange={id => og.setSetting('sizeId', id)}
+          />
           {/* Task 7: <ExportPanel /> */}
           {/* Task 7: <MetaSnippetCard /> */}
         </div>
