@@ -1,17 +1,11 @@
 ---
 import ToolLayout from "@/layouts/ToolLayout.astro";
 import { getTool } from "@/data/tools";
+import { FaviconGenerator as FaviconGeneratorIsland } from "@/components/tools/favicon-generator/FaviconGenerator";
 
 const tool = getTool("favicon-generator");
 ---
 
-<ToolLayout tool={tool}>
-  <div class="coming-soon">
-    <span class="coming-soon__label">In development</span>
-    <h2 class="coming-soon__title">Coming soon</h2>
-    <p class="coming-soon__description">
-      Upload one image and get a complete favicon package — ICO, all PNG sizes,
-      Apple Touch icons, and web manifest JSON — downloaded as a ZIP.
-    </p>
-  </div>
+<ToolLayout tool={tool} hideHeader={true}>
+  <FaviconGeneratorIsland client:load />
 </ToolLayout>

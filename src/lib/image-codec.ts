@@ -156,3 +156,47 @@ export function encodeAsIco(pngBuffer: ArrayBuffer, width: number, height: numbe
   result.set(pngBytes, 22);
   return result.buffer;
 }
+
+export interface IcoImageEntry {
+  png: ArrayBuffer;
+  width: number;
+  height: number;
+}
+
+// Pack multiple PNG buffers into a single ICO container.
+// Standard favicon.ico carries 16/32/48 entries; ICO caps dimensions at 256.
+export function encodeMultiIco(entries: IcoImageEntry[]): ArrayBuffer {
+  const count = entries.length;
+  const headerSize = 6 + 16 * count;
+  const dataSize = entries.reduce((sum, e) => sum + e.png.byteLength, 0);
+
+  const result = new Uint8Array(headerSize + dataSize);
+  const view = new DataView(result.buffer);
+
+  // ICONDIR
+  view.setUint16(0, 0, true); // reserved
+  view.setUint16(2, 1, true); // type: 1 = ICO
+  view.setUint16(4, count, true);
+
+  let offset = headerSize;
+  entries.forEach((entry, i) => {
+    const base = 6 + 16 * i;
+    const w = Math.min(256, entry.width);
+    const h = Math.min(256, entry.height);
+
+    // ICONDIRENTRY — 0 in width/height means 256
+    view.setUint8(base, w >= 256 ? 0 : w);
+    view.setUint8(base + 1, h >= 256 ? 0 : h);
+    view.setUint8(base + 2, 0);           // color palette count
+    view.setUint8(base + 3, 0);           // reserved
+    view.setUint16(base + 4, 1, true);    // color planes
+    view.setUint16(base + 6, 32, true);   // bits per pixel
+    view.setUint32(base + 8, entry.png.byteLength, true);
+    view.setUint32(base + 12, offset, true);
+
+    result.set(new Uint8Array(entry.png), offset);
+    offset += entry.png.byteLength;
+  });
+
+  return result.buffer;
+}

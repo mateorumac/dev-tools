@@ -45,7 +45,7 @@ export const tools: Tool[] = [
     description:
       "Upload one image and get a complete favicon package — ICO, PNG at all sizes, Apple Touch icons, and web manifest. Download as a ready-to-use ZIP.",
     category: "icons",
-    status: "coming-soon",
+    status: "live",
     tags: ["favicon", "icons", "app icons", "manifest", "pwa"],
     icon: "star",
     featured: true,

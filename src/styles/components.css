@@ -1459,6 +1459,21 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
   color: #0E7490;
 }
 
+body[data-tool="favicon-generator"] .site-header__logo-mark,
+body[data-tool="favicon-generator"] .site-header__cta,
+body[data-tool="favicon-generator"] .site-footer__cta {
+  background-color: #7E22CE;
+}
+
+body[data-tool="favicon-generator"] .site-header__cta:hover,
+body[data-tool="favicon-generator"] .site-footer__cta:hover {
+  background-color: #6B21A8;
+}
+
+body[data-tool="favicon-generator"] .site-footer__privacy-icon {
+  color: #7E22CE;
+}
+
 @media (max-width: 768px) {
   /* Mobile header CTA becomes a ghost circle — recolor its border/text too */
   body[data-tool="legal-pages-generator"] .site-header__cta {
@@ -1504,6 +1519,15 @@ body[data-tool="website-launch-checklist"] .site-footer__privacy-icon {
   body[data-tool="website-launch-checklist"] .site-header__cta:hover {
     background-color: #ECFEFF;
     border-color: #0E7490;
+  }
+
+  body[data-tool="favicon-generator"] .site-header__cta {
+    color: #7E22CE;
+    border-color: #7E22CE;
+  }
+  body[data-tool="favicon-generator"] .site-header__cta:hover {
+    background-color: #FAF5FF;
+    border-color: #7E22CE;
   }
 }
 
