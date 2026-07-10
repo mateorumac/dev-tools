@@ -814,3 +814,39 @@
   border-top: 1px solid var(--color-border);
   margin: var(--space-2) 0;
 }
+
+/* ── Export & snippet ──────────────────────────────────────────────── */
+
+.og-export-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.og-export-actions .og-btn--primary {
+  flex: 1;
+  min-width: 200px;
+}
+
+.og-url-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .og-url-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.og-snippet {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  overflow-x: auto;               /* wide code scrolls inside the card */
+}

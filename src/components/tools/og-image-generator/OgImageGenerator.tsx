@@ -4,6 +4,8 @@ import { PreviewPanel } from './PreviewPanel';
 import { TemplatePicker } from './TemplatePicker';
 import { TextPanel } from './TextPanel';
 import { BackgroundPanel } from './BackgroundPanel';
+import { ExportPanel } from './ExportPanel';
+import { MetaSnippetCard } from './MetaSnippetCard';
 
 const RELATED_SLUGS = ['seo-package-generator', 'favicon-generator', 'image-converter'];
 
@@ -97,8 +99,23 @@ export function OgImageGenerator() {
             renderState={og.renderState}
             onSizeChange={id => og.setSetting('sizeId', id)}
           />
-          {/* Task 7: <ExportPanel /> */}
-          {/* Task 7: <MetaSnippetCard /> */}
+          <ExportPanel
+            settings={og.settings}
+            exporting={og.exporting}
+            exportError={og.exportError}
+            onFormatChange={f => og.setSetting('format', f)}
+            onDownload={() => void og.download()}
+            onDownloadAll={() => void og.downloadAllSizes()}
+          />
+          <MetaSnippetCard
+            snippet={og.snippet}
+            copied={og.copied}
+            pageUrl={og.pageUrl}
+            imageUrl={og.imageUrl}
+            onPageUrl={og.setPageUrl}
+            onImageUrl={og.setImageUrl}
+            onCopy={() => void og.copySnippet()}
+          />
         </div>
       </div>
 
