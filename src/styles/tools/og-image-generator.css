@@ -404,7 +404,6 @@
   gap: var(--space-3);
 }
 .og-panel__header .og-panel__title { margin-bottom: var(--space-4); }
-.og-panel__status { font-size: var(--text-sm); color: var(--color-text-muted); }
 
 /* ── Buttons (tool-scoped) ─────────────────────────────────────────── */
 
@@ -443,7 +442,6 @@
 /* ── Settings / fields ────────────────────────────────────────────── */
 
 .og-field { display: flex; flex-direction: column; gap: var(--space-1); }
-.og-field--row { flex-direction: row; align-items: center; gap: var(--space-2); }
 .og-field__label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text); }
 .og-field__value { color: var(--color-text-muted); font-weight: var(--weight-normal); }
 .og-field__hint { font-size: var(--text-xs); color: var(--color-text-muted); }
@@ -460,110 +458,54 @@
 }
 .og-input:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 1px; }
 
-/* Cohesive swatch + hex input + copy button, read as one control */
-.og-color-control {
+/* Native color swatch + hex input, read as one row */
+.og-color-input {
   display: flex;
-  align-items: stretch;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--white);
-  overflow: hidden;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  align-items: center;
+  gap: var(--space-2);
 }
 
-.og-color-control:focus-within {
-  border-color: var(--tool-color);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-color) 12%, transparent);
-}
-
-.og-color-control__swatch-wrap {
-  position: relative;
-  display: flex;
+.og-color-input input[type="color"] {
   flex-shrink: 0;
-  width: 3rem;
-  cursor: pointer;
-  overflow: hidden;
-  border-radius: 0;
-}
-
-.og-swatch {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 3rem;
-  flex-shrink: 0;
-  margin: 0;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: none;
-  border-radius: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
   cursor: pointer;
-  background: none;
   -webkit-appearance: none;
   appearance: none;
 }
 
-.og-swatch::-webkit-color-swatch-wrapper {
-  padding: 0;
-  border-radius: 0;
+.og-color-input input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 2px;
+  border-radius: var(--radius-md);
 }
 
-.og-swatch::-webkit-color-swatch {
+.og-color-input input[type="color"]::-webkit-color-swatch {
   border: none;
-  border-radius: 0;
+  border-radius: calc(var(--radius-md) - 2px);
 }
 
-.og-swatch::-moz-color-swatch {
+.og-color-input input[type="color"]::-moz-color-swatch {
   border: none;
-  border-radius: 0;
+  border-radius: calc(var(--radius-md) - 2px);
 }
 
-.og-color-control__divider {
-  width: 1px;
-  align-self: stretch;
-  background-color: var(--color-border);
+.og-color-input input[type="color"]:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
 }
 
-.og-color-control__input {
+.og-color-input__hex {
   flex: 1;
   min-width: 0;
-  padding: 0 var(--space-4);
-  border: none;
-  background: none;
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
   font-family: var(--font-mono);
-  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--color-text);
-  outline: none;
-}
-
-.og-color-control__copy {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  flex-shrink: 0;
-  border: none;
-  border-left: 1px solid var(--color-border);
-  background: var(--color-bg-subtle);
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.og-color-control__copy:hover:not(:disabled) {
-  background-color: var(--color-bg);
-  color: var(--tool-color);
-}
-
-.og-color-control__copy--copied {
-  color: var(--green-700);
-  background-color: var(--green-50);
 }
 
 .og-range { width: 100%; accent-color: var(--tool-color); min-height: 24px; }
-.og-field input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--tool-color); }
 
 /* ── Notices ───────────────────────────────────────────────────────── */
 
