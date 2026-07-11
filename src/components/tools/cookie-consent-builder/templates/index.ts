@@ -98,9 +98,17 @@ export function buildPreviewSrcdoc(js: string, state: PreviewState): string {
   });
 
   var state = ${JSON.stringify(state)};
-  if (window.CookieConsent) {
-    if (state === 'preferences') window.CookieConsent.openPreferences();
-    if (state === 'fab') window.CookieConsent.acceptAll();
+  var applyPreviewState = function () {
+    if (window.CookieConsent) {
+      if (state === 'preferences') window.CookieConsent.openPreferences();
+      if (state === 'fab') window.CookieConsent.acceptAll();
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyPreviewState);
+  } else {
+    applyPreviewState();
   }
 })();
 </script>
