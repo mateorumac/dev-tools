@@ -7,6 +7,9 @@ import { ThemeSection } from './ThemeSection';
 import { LayoutSection } from './LayoutSection';
 import { FabSection } from './FabSection';
 import { BehaviorSection } from './BehaviorSection';
+import { ComplianceCard } from './ComplianceCard';
+import { StickyBar } from './StickyBar';
+import type { SectionId } from './logic';
 
 const RELATED_SLUGS = ['legal-pages-generator', 'seo-package-generator', 'website-launch-checklist'];
 
@@ -37,6 +40,16 @@ export function CookieConsentBuilder() {
   const relatedTools = RELATED_SLUGS
     .map(slug => tools.find(t => t.slug === slug))
     .filter((t): t is NonNullable<typeof t> => t !== undefined);
+
+  const focusCheck = (sectionId: SectionId | undefined, fieldId: string | undefined) => {
+    if (sectionId) cc.openSection(sectionId);
+    if (!fieldId) return;
+    requestAnimationFrame(() => {
+      const el = document.getElementById(fieldId);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el?.focus({ preventScroll: true });
+    });
+  };
 
   return (
     <div className="ccb-root">
@@ -132,6 +145,7 @@ export function CookieConsentBuilder() {
 
         <div className="ccb-right">
           <div className="ccb-output-stack">
+            <ComplianceCard report={cc.compliance} onFocusCheck={focusCheck} />
             <PreviewPanel
               srcdoc={cc.previewSrcdoc}
               state={cc.previewState}
@@ -194,6 +208,12 @@ export function CookieConsentBuilder() {
         </div>
       </div>
 
+      <StickyBar
+        report={cc.compliance}
+        copiedSection={cc.copiedSection}
+        js={cc.output.js}
+        onCopy={cc.copy}
+      />
     </div>
   );
 }
