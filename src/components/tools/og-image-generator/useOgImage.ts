@@ -9,6 +9,7 @@ import {
   exportImage,
   exportFilename,
   buildMetaSnippet,
+  normalizeDecorations,
   type OgSettings,
   type LoadedImage,
 } from './logic';
@@ -30,7 +31,7 @@ interface MetaUrls {
 function loadSettings(): OgSettings {
   const saved = storageGet<Partial<OgSettings>>(SETTINGS_KEY);
   if (!saved) return DEFAULT_SETTINGS;
-  return { ...DEFAULT_SETTINGS, ...saved };
+  return { ...DEFAULT_SETTINGS, ...saved, decorations: normalizeDecorations(saved.decorations) };
 }
 
 function loadUrls(): MetaUrls {

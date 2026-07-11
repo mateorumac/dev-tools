@@ -665,14 +665,20 @@
 @media (min-width: 1024px) {
   .og-layout {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: stretch;      /* lets og-right stretch to match the (often taller) left column, giving og-output-stack room to stick */
+    align-items: stretch;      /* lets og-right stretch to match the (often taller) left column */
   }
   .og-right { order: 0; }
 
-  /* Sticky output stack: Download + Meta tags. Keeps them visible while the
-     left column scrolls past. og-right stretches to the row height (above),
-     so this releases right at the bottom of the taller column — never past it. */
-  .og-output-stack {
+  /* og-sticky-region grows to fill all of og-right's stretched height minus
+     the meta card's own natural height — so its bottom edge lands exactly at
+     the meta card's top. That region is the sticky stack's containing block,
+     so release happens right there, never partway over the meta card. */
+  .og-sticky-region {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .og-sticky-stack {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
@@ -820,6 +826,21 @@
   background: transparent; border: 1.5px solid var(--tool-color); border-radius: 4px;
 }
 
+.og-template__thumb--frame i:nth-child(1) { left: 16%; top: 38%; width: 56%; }
+.og-template__thumb--frame i:nth-child(2) { left: 16%; top: 58%; width: 40%; }
+.og-template__thumb--frame i:nth-child(3) {
+  left: 6%; top: 10%; width: 88%; height: 80%;
+  background: transparent; border: 1.5px solid var(--tool-color); border-radius: 2px;
+}
+
+.og-template__thumb--quote i:nth-child(1) { left: 22%; top: 56%; width: 56%; }
+.og-template__thumb--quote i:nth-child(2) { left: 32%; top: 74%; width: 36%; }
+.og-template__thumb--quote i:nth-child(3) {
+  left: 40%; top: 12%; width: 20%; height: 22%;
+  border-radius: 50% 50% 50% 4%;
+  opacity: 0.5;
+}
+
 .og-template__label { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
 .og-template__desc { font-size: var(--text-xs); color: var(--color-text-muted); }
 
@@ -874,6 +895,74 @@
   font-weight: var(--weight-semibold);
 }
 .og-segment__btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+
+/* Preview each font option in its own family — same system stacks used on canvas */
+.og-segment__btn--font-serif { font-family: var(--font-serif-italic); }
+.og-segment__btn--font-mono { font-family: "SF Mono", Consolas, "Liberation Mono", monospace; }
+
+/* ── Decoration layers (each independently toggled and styled) ──────── */
+
+.og-decoration-layers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.og-decoration-layer {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.og-decoration-layer__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.og-decoration-layer__toggle:hover { background: var(--color-bg); }
+.og-decoration-layer__toggle--active { background: var(--tool-color-subtle); color: var(--tool-color); }
+.og-decoration-layer__toggle:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+
+.og-decoration-layer__state {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.og-decoration-layer__toggle--active .og-decoration-layer__state { color: var(--tool-color); }
+
+/* Grid-rows trick: animates from 0fr to 1fr so the panel smoothly grows/shrinks
+   to its content's height without knowing that height up front. The child needs
+   overflow: hidden so it clips during the transition instead of reflowing. */
+.og-decoration-layer__body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-base);
+}
+.og-decoration-layer__body-wrap--open { grid-template-rows: 1fr; }
+
+.og-decoration-layer__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow: hidden;
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+  transition: padding var(--transition-base);
+}
+.og-decoration-layer__body-wrap--open .og-decoration-layer__body {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
 
 /* ── Upload rows ───────────────────────────────────────────────────── */
 

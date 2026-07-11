@@ -69,7 +69,7 @@ export function OgImageGenerator() {
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </span>
-              Everything renders in your browser. Images and text never leave your device.
+              Everything happens in your browser. Nothing gets uploaded.
             </p>
           </div>
         </div>
@@ -94,31 +94,35 @@ export function OgImageGenerator() {
           <TextPanel settings={og.settings} warning={og.warning} onChange={og.setSetting} />
         </div>
         <div className="og-right">
-          <PreviewPanel
-            canvasRef={og.canvasRef}
-            sizeId={og.settings.sizeId}
-            renderState={og.renderState}
-            onSizeChange={id => og.setSetting('sizeId', id)}
-          />
-          <div className="og-output-stack">
-            <ExportPanel
-              settings={og.settings}
-              exporting={og.exporting}
-              exportError={og.exportError}
-              onFormatChange={f => og.setSetting('format', f)}
-              onDownload={() => void og.download()}
-              onDownloadAll={() => void og.downloadAllSizes()}
-            />
-            <MetaSnippetCard
-              snippet={og.snippet}
-              copied={og.copied}
-              pageUrl={og.pageUrl}
-              imageUrl={og.imageUrl}
-              onPageUrl={og.setPageUrl}
-              onImageUrl={og.setImageUrl}
-              onCopy={() => void og.copySnippet()}
-            />
+          {/* flex:1 — its bottom edge is the sticky stack's containing block,
+              so release happens right at the meta card's top, not its bottom. */}
+          <div className="og-sticky-region">
+            <div className="og-sticky-stack">
+              <PreviewPanel
+                canvasRef={og.canvasRef}
+                sizeId={og.settings.sizeId}
+                renderState={og.renderState}
+                onSizeChange={id => og.setSetting('sizeId', id)}
+              />
+              <ExportPanel
+                settings={og.settings}
+                exporting={og.exporting}
+                exportError={og.exportError}
+                onFormatChange={f => og.setSetting('format', f)}
+                onDownload={() => void og.download()}
+                onDownloadAll={() => void og.downloadAllSizes()}
+              />
+            </div>
           </div>
+          <MetaSnippetCard
+            snippet={og.snippet}
+            copied={og.copied}
+            pageUrl={og.pageUrl}
+            imageUrl={og.imageUrl}
+            onPageUrl={og.setPageUrl}
+            onImageUrl={og.setImageUrl}
+            onCopy={() => void og.copySnippet()}
+          />
         </div>
       </div>
 

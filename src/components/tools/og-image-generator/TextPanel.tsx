@@ -1,4 +1,4 @@
-import { TITLE_MAX, SUBTITLE_MAX, BRAND_MAX, type OgSettings } from './logic';
+import { TITLE_MAX, SUBTITLE_MAX, BRAND_MAX, FONTS, type OgSettings } from './logic';
 import { ColorField } from './ColorField';
 
 interface TextPanelProps {
@@ -57,6 +57,24 @@ export function TextPanel({ settings, warning, onChange }: TextPanelProps) {
             placeholder="yoursite.com"
           />
           <p className="og-field__hint">Shown in the brand row, in the accent color.</p>
+        </div>
+
+        <div className="og-field">
+          <span className="og-field__label" id="og-font-label">Font</span>
+          <div className="og-segment" role="radiogroup" aria-labelledby="og-font-label">
+            {FONTS.map(f => (
+              <button
+                key={f.id}
+                type="button"
+                role="radio"
+                aria-checked={settings.fontFamily === f.id}
+                className={`og-segment__btn og-segment__btn--font-${f.id}${settings.fontFamily === f.id ? ' og-segment__btn--active' : ''}`}
+                onClick={() => onChange('fontFamily', f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="og-color-grid">

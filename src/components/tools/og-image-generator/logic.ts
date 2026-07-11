@@ -30,7 +30,8 @@ export function getSize(id: SizeId): SizeDef {
 
 export type TemplateId =
   | 'classic' | 'centered' | 'banner' | 'strip'
-  | 'split' | 'minimal' | 'overlay' | 'card';
+  | 'split' | 'minimal' | 'overlay' | 'card'
+  | 'frame' | 'quote';
 
 export interface TemplateDef {
   id: TemplateId;
@@ -47,11 +48,15 @@ export const TEMPLATES: TemplateDef[] = [
   { id: 'minimal',  label: 'Minimal',     desc: 'Big type only — no brand row or logo' },
   { id: 'overlay',  label: 'Overlay',     desc: 'Bottom gradient scrim holds the title' },
   { id: 'card',     label: 'Card',        desc: 'Title floats in an inset panel over the background' },
+  { id: 'frame',    label: 'Frame',       desc: 'Thin inset border around the whole canvas' },
+  { id: 'quote',    label: 'Quote',       desc: 'Large quotation mark above centered text' },
 ];
 
 // ── Decorations ──────────────────────────────────────────────────────
 
-export type DecorationId = 'none' | 'blobs' | 'dots' | 'shapes' | 'stripes';
+// A decoration id is one visual motif; settings.decorations is a list of
+// active ones, layered together — there's no "none" id, an empty list means no decoration.
+export type DecorationId = 'blobs' | 'dots' | 'shapes' | 'stripes' | 'waves';
 
 export interface DecorationDef {
   id: DecorationId;
@@ -59,14 +64,16 @@ export interface DecorationDef {
 }
 
 export const DECORATIONS: DecorationDef[] = [
-  { id: 'none',    label: 'None' },
   { id: 'blobs',   label: 'Blobs' },
   { id: 'dots',    label: 'Dot grid' },
   { id: 'shapes',  label: 'Shapes' },
   { id: 'stripes', label: 'Stripes' },
+  { id: 'waves',   label: 'Waves' },
 ];
 
-export type DecorationPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
+export type DecorationPosition =
+  | 'top-left' | 'top-right' | 'left' | 'right' | 'bottom-left' | 'bottom-right'
+  | 'center' | 'all';
 
 export interface DecorationPositionDef {
   id: DecorationPosition;
@@ -76,10 +83,46 @@ export interface DecorationPositionDef {
 export const DECORATION_POSITIONS: DecorationPositionDef[] = [
   { id: 'top-left',     label: 'Top left' },
   { id: 'top-right',    label: 'Top right' },
+  { id: 'left',         label: 'Left' },
+  { id: 'right',        label: 'Right' },
   { id: 'bottom-left',  label: 'Bottom left' },
   { id: 'bottom-right', label: 'Bottom right' },
   { id: 'center',       label: 'Center' },
+  { id: 'all',          label: 'All corners' },
 ];
+
+// Each decoration is independently configurable — its own color, position,
+// size, rotation, and density — rather than sharing one set of controls.
+export interface DecorationLayer {
+  id: DecorationId;
+  enabled: boolean;
+  color: string;              // #rrggbb — independent of accentColor
+  opacity: number;            // 0–100 (%)
+  position: DecorationPosition;
+  scale: number;               // 5–200 (%)
+  rotation: number;            // 0–360 (deg)
+  density: number;             // 1–5, sparse → dense
+}
+
+function defaultDecorationLayer(id: DecorationId): DecorationLayer {
+  return { id, enabled: false, color: '#f59e0b', opacity: 20, position: 'top-right', scale: 100, rotation: 0, density: 3 };
+}
+
+const DEFAULT_DECORATION_LAYERS: DecorationLayer[] = DECORATIONS.map(d => defaultDecorationLayer(d.id));
+
+// Reconciles persisted settings against the current decoration set — a save from
+// before decorations became per-layer (a plain id array, or missing entries)
+// falls back to defaults per id instead of the whole panel going blank.
+export function normalizeDecorations(saved: unknown): DecorationLayer[] {
+  const arr = Array.isArray(saved) ? saved : [];
+  return DECORATIONS.map(d => {
+    const found = arr.find(l => l && typeof l === 'object' && (l as { id?: unknown }).id === d.id);
+    if (found && typeof (found as { enabled?: unknown }).enabled === 'boolean') {
+      return { ...defaultDecorationLayer(d.id), ...(found as Partial<DecorationLayer>), id: d.id };
+    }
+    return defaultDecorationLayer(d.id);
+  });
+}
 
 // ── Settings ──────────────────────────────────────────────────────────
 
@@ -91,13 +134,8 @@ export interface OgSettings {
   subtitle: string;
   brand: string;
   template: TemplateId;
-  decoration: DecorationId;
-  decorationColor: string;      // #rrggbb — independent of accentColor
-  decorationOpacity: number;    // 0–100 (%)
-  decorationPosition: DecorationPosition;
-  decorationScale: number;      // 50–200 (%)
-  decorationRotation: number;   // 0–360 (deg)
-  decorationDensity: number;    // 1–5, sparse → dense
+  fontFamily: FontId;
+  decorations: DecorationLayer[]; // one entry per DecorationId, independently styled
   sizeId: SizeId;
   backgroundMode: BackgroundMode;
   bgColor: string;          // #rrggbb
@@ -115,13 +153,8 @@ export const DEFAULT_SETTINGS: OgSettings = {
   subtitle: 'Free, privacy-first developer tools that run entirely in your browser.',
   brand: 'yoursite.com',
   template: 'classic',
-  decoration: 'none',
-  decorationColor: '#f59e0b',
-  decorationOpacity: 20,
-  decorationPosition: 'top-right',
-  decorationScale: 100,
-  decorationRotation: 0,
-  decorationDensity: 3,
+  fontFamily: 'sans',
+  decorations: DEFAULT_DECORATION_LAYERS,
   sizeId: 'og',
   backgroundMode: 'gradient',
   bgColor: '#0e0e0b',
@@ -209,12 +242,28 @@ export async function loadImage(file: File): Promise<LoadedImage> {
 
 // ── Text layout ───────────────────────────────────────────────────────
 
-// The site self-hosts no webfonts, so canvas text uses the system stack for
-// deterministic, zero-download rendering.
-export const OG_FONT = '-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+// The site self-hosts no webfonts — every option below is a system font
+// stack, so text renders with zero downloads and no layout-shift wait.
+export type FontId = 'sans' | 'serif' | 'mono';
+
+export const FONT_STACKS: Record<FontId, string> = {
+  sans: '-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  serif: 'Georgia, "Times New Roman", Times, serif',
+  mono: '"SF Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace',
+};
+
+export const FONTS: { id: FontId; label: string }[] = [
+  { id: 'sans', label: 'Sans' },
+  { id: 'serif', label: 'Serif' },
+  { id: 'mono', label: 'Mono' },
+];
+
+// Set once at the top of drawArtwork for the current render pass — setFont
+// reads it instead of taking a font-stack param at every one of its ~15 call sites.
+let activeFontStack: string = FONT_STACKS.sans;
 
 function setFont(ctx: CanvasRenderingContext2D, size: number, weight: number): void {
-  ctx.font = `${weight} ${Math.round(size)}px ${OG_FONT}`;
+  ctx.font = `${weight} ${Math.round(size)}px ${activeFontStack}`;
 }
 
 // Split a single word wider than maxWidth into measured character chunks.
@@ -344,19 +393,21 @@ function paintBackground(
 // Positions are fixed (no randomness) so preview and full-resolution
 // export always render identically.
 
+interface Anchor { ax: number; ay: number; mx: number; my: number; }
+
 interface DecorationRenderOpts {
   color: string;
   opacity: number;             // 0–100
-  position: DecorationPosition;
+  anchor: Anchor;
   effScale: number;            // combined resolution (u) + user scale factor
   rotationRad: number;
   density: number;             // 1–5
 }
 
+type CornerPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
+
 // Where the local origin lands in canvas space, and how the local axes mirror.
-function decorationTransform(w: number, h: number, position: DecorationPosition, effScale: number): {
-  ax: number; ay: number; mx: number; my: number;
-} {
+function cornerAnchor(w: number, h: number, position: CornerPosition, effScale: number): Anchor {
   switch (position) {
     case 'top-left':     return { ax: 0,   ay: 0,   mx: 1,  my: 1 };
     case 'top-right':    return { ax: w,   ay: 0,   mx: -1, my: 1 };
@@ -370,13 +421,37 @@ function decorationTransform(w: number, h: number, position: DecorationPosition,
   }
 }
 
+// 'all' fans a decoration across all 4 corners. 'left'/'right' mirror the motif
+// both above and below the edge midpoint (two anchors, my flipped) so it reads
+// as a diagonal spread hugging that edge, not a one-sided fan into a corner.
+// Every other position resolves to exactly one anchor.
+function resolveAnchors(w: number, h: number, position: DecorationPosition, effScale: number): Anchor[] {
+  switch (position) {
+    case 'all':
+      return (['top-left', 'top-right', 'bottom-left', 'bottom-right'] as const)
+        .map(p => cornerAnchor(w, h, p, effScale));
+    case 'left':
+      return [
+        { ax: 0, ay: h / 2, mx: 1, my: 1 },
+        { ax: 0, ay: h / 2, mx: 1, my: -1 },
+      ];
+    case 'right':
+      return [
+        { ax: w, ay: h / 2, mx: -1, my: 1 },
+        { ax: w, ay: h / 2, mx: -1, my: -1 },
+      ];
+    default:
+      return [cornerAnchor(w, h, position, effScale)];
+  }
+}
+
 // pivot is the local-space point the decoration spins around — roughly the
 // centroid of its shapes — so rotation turns it in place instead of
 // swinging the whole cluster around the far-off anchor corner.
 function applyDecorationTransform(
-  ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts, pivot: [number, number],
+  ctx: CanvasRenderingContext2D, opts: DecorationRenderOpts, pivot: [number, number],
 ): void {
-  const { ax, ay, mx, my } = decorationTransform(w, h, opts.position, opts.effScale);
+  const { ax, ay, mx, my } = opts.anchor;
   ctx.translate(ax, ay);
   ctx.scale(mx * opts.effScale, my * opts.effScale);
   ctx.translate(pivot[0], pivot[1]);
@@ -389,12 +464,12 @@ const BLOB_POOL: [number, number, number][] = [
 ];
 const BLOB_PIVOT: [number, number] = [95, 130];
 
-function paintBlobs(ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts): void {
+function paintBlobs(ctx: CanvasRenderingContext2D, _w: number, _h: number, opts: DecorationRenderOpts): void {
   ctx.save();
   ctx.globalAlpha = opts.opacity / 100;
   ctx.filter = `blur(${Math.round(48 * opts.effScale)}px)`;
   ctx.fillStyle = opts.color;
-  applyDecorationTransform(ctx, w, h, opts, BLOB_PIVOT);
+  applyDecorationTransform(ctx, opts, BLOB_PIVOT);
   for (const [x, y, r] of BLOB_POOL.slice(0, opts.density)) {
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -405,11 +480,11 @@ function paintBlobs(ctx: CanvasRenderingContext2D, w: number, h: number, opts: D
 
 const DOTS_PIVOT: [number, number] = [100, 100];
 
-function paintDots(ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts): void {
+function paintDots(ctx: CanvasRenderingContext2D, _w: number, _h: number, opts: DecorationRenderOpts): void {
   ctx.save();
   ctx.globalAlpha = opts.opacity / 100;
   ctx.fillStyle = opts.color;
-  applyDecorationTransform(ctx, w, h, opts, DOTS_PIVOT);
+  applyDecorationTransform(ctx, opts, DOTS_PIVOT);
   const spacing = 26;
   const radius = 2.5;
   const cols = 3 + opts.density;
@@ -440,13 +515,13 @@ const SHAPE_POOL: ShapeDesc[] = [
 ];
 const SHAPE_PIVOT: [number, number] = [135, 195];
 
-function paintShapes(ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts): void {
+function paintShapes(ctx: CanvasRenderingContext2D, _w: number, _h: number, opts: DecorationRenderOpts): void {
   ctx.save();
   ctx.globalAlpha = opts.opacity / 100;
   ctx.strokeStyle = opts.color;
   ctx.fillStyle = opts.color;
   ctx.lineWidth = 3;
-  applyDecorationTransform(ctx, w, h, opts, SHAPE_PIVOT);
+  applyDecorationTransform(ctx, opts, SHAPE_PIVOT);
   for (const shape of SHAPE_POOL.slice(0, opts.density)) {
     ctx.beginPath();
     if (shape.kind === 'ring') {
@@ -477,7 +552,7 @@ function paintStripes(ctx: CanvasRenderingContext2D, w: number, h: number, opts:
   ctx.lineWidth = 14;
   ctx.lineCap = 'round';
   // Pivot on the ray origin itself, so rotation just changes ray direction in place.
-  applyDecorationTransform(ctx, w, h, opts, STRIPE_ORIGIN);
+  applyDecorationTransform(ctx, opts, STRIPE_ORIGIN);
   const rayLen = Math.hypot(w, h) / opts.effScale; // local-space length still reaches past the canvas edge
   const [originX, originY] = STRIPE_ORIGIN;
   const count = 1 + opts.density;
@@ -491,22 +566,57 @@ function paintStripes(ctx: CanvasRenderingContext2D, w: number, h: number, opts:
   ctx.restore();
 }
 
-function paintDecoration(ctx: CanvasRenderingContext2D, w: number, h: number, settings: OgSettings): void {
-  if (settings.decoration === 'none') return;
-  const u = w / 1200;
-  const opts: DecorationRenderOpts = {
-    color: normalizeHex(settings.decorationColor, '#f59e0b'),
-    opacity: settings.decorationOpacity,
-    position: settings.decorationPosition,
-    effScale: u * (settings.decorationScale / 100),
-    rotationRad: (settings.decorationRotation * Math.PI) / 180,
-    density: settings.decorationDensity,
-  };
-  switch (settings.decoration) {
+const WAVES_PIVOT: [number, number] = [160, 150];
+
+function paintWaves(ctx: CanvasRenderingContext2D, _w: number, _h: number, opts: DecorationRenderOpts): void {
+  ctx.save();
+  ctx.globalAlpha = opts.opacity / 100;
+  ctx.strokeStyle = opts.color;
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  applyDecorationTransform(ctx, opts, WAVES_PIVOT);
+  const count = 2 + opts.density; // 3–7 bands
+  const bandWidth = 320;
+  const amplitude = 26;
+  const spacing = 34;
+  for (let i = 0; i < count; i++) {
+    const yOffset = i * spacing;
+    ctx.beginPath();
+    for (let x = 0; x <= bandWidth; x += 4) {
+      const y = yOffset + Math.sin((x / bandWidth) * Math.PI * 2 + i * 0.6) * amplitude;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function paintOneDecoration(ctx: CanvasRenderingContext2D, w: number, h: number, id: DecorationId, opts: DecorationRenderOpts): void {
+  switch (id) {
     case 'blobs':   paintBlobs(ctx, w, h, opts); break;
     case 'dots':    paintDots(ctx, w, h, opts); break;
     case 'shapes':  paintShapes(ctx, w, h, opts); break;
     case 'stripes': paintStripes(ctx, w, h, opts); break;
+    case 'waves':   paintWaves(ctx, w, h, opts); break;
+  }
+}
+
+function paintDecoration(ctx: CanvasRenderingContext2D, w: number, h: number, settings: OgSettings): void {
+  const u = w / 1200;
+  for (const layer of settings.decorations) {
+    if (!layer.enabled) continue;
+    const effScale = u * (layer.scale / 100);
+    const base = {
+      color: normalizeHex(layer.color, '#f59e0b'),
+      opacity: layer.opacity,
+      effScale,
+      rotationRad: (layer.rotation * Math.PI) / 180,
+      density: layer.density,
+    };
+    for (const anchor of resolveAnchors(w, h, layer.position, effScale)) {
+      paintOneDecoration(ctx, w, h, layer.id, { ...base, anchor });
+    }
   }
 }
 
@@ -572,6 +682,29 @@ function drawTitleSub(
   }
 }
 
+// Hand-drawn double quotation mark (a block with a tapered tail, repeated
+// twice) — avoids relying on the system font's glyph, which renders as
+// blocky slabs at large sizes on some platforms. Path is authored in a
+// 24-unit box; boxSize is the rendered width/height of that box.
+const QUOTE_MARK_PATH: [number, number][] = [
+  [6, 17], [9, 17], [11, 13], [11, 7], [5, 7], [5, 13], [8, 13],
+];
+
+function drawQuoteMark(ctx: CanvasRenderingContext2D, x: number, y: number, boxSize: number): void {
+  const scale = boxSize / 24;
+  for (const dx of [0, 8]) {
+    ctx.beginPath();
+    QUOTE_MARK_PATH.forEach(([px, py], i) => {
+      const cx = x + (px + dx) * scale;
+      const cy = y + py * scale;
+      if (i === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    });
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+
 // Draw the logo scaled to targetH (contain), returns drawn width.
 function drawLogoRow(ctx: CanvasRenderingContext2D, logo: LoadedImage, x: number, y: number, targetH: number): number {
   const scale = targetH / logo.height;
@@ -589,6 +722,8 @@ function drawArtwork(
   settings: OgSettings,
   images: RenderImages,
 ): void {
+  activeFontStack = FONT_STACKS[settings.fontFamily] ?? FONT_STACKS.sans;
+
   paintBackground(ctx, w, h, settings, images.background);
   paintDecoration(ctx, w, h, settings);
 
@@ -794,6 +929,64 @@ function drawArtwork(
         }
       }
       ctx.restore();
+      break;
+    }
+
+    case 'frame': {
+      const inset = Math.round(40 * u);
+      const strokeW = Math.max(2, Math.round(3 * u));
+      ctx.save();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = strokeW;
+      ctx.strokeRect(
+        inset + strokeW / 2, inset + strokeW / 2,
+        w - inset * 2 - strokeW, h - inset * 2 - strokeW,
+      );
+      ctx.restore();
+
+      const maxWidth = w - margin * 2;
+      const block = layoutTitleSub(ctx, u, maxWidth, title, subtitle);
+      const rowH = brand || logo ? 44 * u : 0;
+      const bottom = h - margin - (rowH > 0 ? rowH + 12 * u : 0);
+      const y = margin + Math.max(0, (bottom - margin - block.height) / 2);
+      drawTitleSub(ctx, block, margin, y, textColor);
+      if (rowH > 0) {
+        const rowY = h - margin - rowH;
+        let bx = margin;
+        if (logo) bx += drawLogoRow(ctx, logo, bx, rowY, rowH) + 16 * u;
+        if (brand) {
+          setFont(ctx, 26 * u, 600);
+          ctx.fillStyle = accent;
+          ctx.fillText(brand, bx, rowY + (rowH - 26 * u) / 2);
+        }
+      }
+      break;
+    }
+
+    case 'quote': {
+      const maxWidth = w - margin * 2;
+      const block = layoutTitleSub(ctx, u, maxWidth, title, subtitle);
+      const boxSize = 84 * u;
+      const quoteGap = 24 * u;
+      const brandH = brand ? 26 * u : 0;
+      const bottom = h - margin - (brandH > 0 ? brandH + 12 * u : 0);
+      const totalH = boxSize + quoteGap + block.height;
+      let y = margin + Math.max(0, (bottom - margin - totalH) / 2);
+
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = 0.55;
+      drawQuoteMark(ctx, w / 2 - boxSize / 2, y, boxSize);
+      ctx.globalAlpha = 1;
+      y += boxSize + quoteGap;
+
+      ctx.textAlign = 'center';
+      drawTitleSub(ctx, block, w / 2, y, textColor);
+      if (brand) {
+        setFont(ctx, 26 * u, 600);
+        ctx.fillStyle = accent;
+        ctx.fillText(brand, w / 2, h - margin - brandH);
+      }
+      ctx.textAlign = 'left';
       break;
     }
   }
