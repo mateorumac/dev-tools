@@ -169,6 +169,59 @@ export function CookieConsentBuilder() {
         </div>
       </div>
 
+      {/* ── Feature cards ────────────────────────────────────────────── */}
+      <div className="ccb-features" aria-label="Tool features">
+        {[
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            ),
+            title: 'Complete consent layer',
+            desc: 'Persistence, expiry, versioning, script blocking, Consent Mode v2 and a JS API — not just HTML.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            ),
+            title: 'True WYSIWYG preview',
+            desc: 'The preview runs the exact generated file in a sandbox — what you see is what you ship.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.75"/>
+                <path d="m9 12 2 2 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            ),
+            title: 'Compliance checks',
+            desc: 'Seven live GDPR-style checks with click-to-fix, from equal buttons to consent expiry.',
+          },
+          {
+            icon: (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21.5 12.5a9.5 9.5 0 1 1-10-9.95 3.5 3.5 0 0 0 4 3.95 3.5 3.5 0 0 0 3.5 3.5c.9 0 1.75-.34 2.4-.9.07.46.1.93.1 1.4Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"/>
+                <circle cx="9" cy="9" r="1" fill="currentColor"/>
+                <circle cx="13" cy="13" r="1" fill="currentColor"/>
+              </svg>
+            ),
+            title: '100% private',
+            desc: 'Everything is generated in your browser. Your config never leaves this tab.',
+          },
+        ].map(({ icon, title, desc }) => (
+          <div key={title} className="ccb-feature">
+            <div className="ccb-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="ccb-feature__body">
+              <p className="ccb-feature__title">{title}</p>
+              <p className="ccb-feature__desc">{desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
       {/* ── About + Related ──────────────────────────────────────────── */}
       <div className="ccb-about-related">
         <div className="ccb-about">

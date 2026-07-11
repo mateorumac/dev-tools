@@ -63,11 +63,11 @@ export const tools: Tool[] = [
     id: "cookie-consent-builder",
     slug: "cookie-consent-builder",
     title: "Cookie Consent Builder",
-    shortDescription: "Build a GDPR-compliant cookie consent banner and export the code.",
+    shortDescription: "Design a branded cookie banner and export a complete consent solution.",
     description:
-      "Configure and preview a cookie consent component. Customize colors, text, and behavior. Export clean HTML/CSS/JS ready to drop into any project.",
+      "Customize a cookie banner, preferences modal, and floating settings button. Live preview runs the real generated code. Export a dependency-free script with consent persistence, script blocking, and Google Consent Mode v2.",
     category: "legal",
-    status: "coming-soon",
+    status: "live",
     tags: ["cookie", "gdpr", "consent", "privacy", "banner"],
     icon: "shield",
     featured: false,
@@ -75,7 +75,7 @@ export const tools: Tool[] = [
     seo: {
       title: "Cookie Consent Builder — dev-tools",
       description:
-        "Build a GDPR-compliant cookie consent banner. Customize and export clean HTML/CSS/JS code for any website.",
+        "Free cookie consent banner builder with preferences modal, script blocking, consent persistence, and Google Consent Mode v2. Customize and export production-ready code.",
       keywords: ["cookie consent", "gdpr banner", "cookie banner generator", "cookie notice"],
     },
     related: ["legal-pages-generator"],
