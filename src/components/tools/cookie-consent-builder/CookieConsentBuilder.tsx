@@ -1,6 +1,8 @@
 import { tools } from '@/data/tools';
 import { useCookieConsent } from './useCookieConsent';
 import { PreviewPanel } from './PreviewPanel';
+import { ContentSection } from './ContentSection';
+import { CategoriesSection } from './CategoriesSection';
 
 const RELATED_SLUGS = ['legal-pages-generator', 'seo-package-generator', 'website-launch-checklist'];
 
@@ -74,7 +76,28 @@ export function CookieConsentBuilder() {
       {/* ── Two-column workspace ─────────────────────────────────────── */}
       <div className="ccb-layout">
         <div className="ccb-left">
-          {/* Form sections are added in Tasks 4–6 */}
+          <div className="ccb-form-head">
+            <button type="button" className="ccb-reset-btn" onClick={cc.resetAll}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 2.64-6.36M3 3v6h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              Reset to defaults
+            </button>
+          </div>
+
+          <ContentSection
+            settings={cc.settings}
+            onField={cc.setField}
+            open={cc.openSections.includes('content')}
+            onToggle={cc.toggleSection}
+          />
+          <CategoriesSection
+            settings={cc.settings}
+            onField={cc.setField}
+            onCategory={cc.setCategory}
+            open={cc.openSections.includes('categories')}
+            onToggle={cc.toggleSection}
+          />
         </div>
 
         <div className="ccb-right">
