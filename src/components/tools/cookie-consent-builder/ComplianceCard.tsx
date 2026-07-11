@@ -13,7 +13,7 @@ export function ComplianceCard({ report, onFocusCheck }: ComplianceCardProps) {
   const ringRadius = 53;
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset = ringCircumference * (1 - pct / 100);
-  const ringFillColor = scoreClass === 'good' ? '#10B981' : scoreClass === 'warn' ? '#F59E0B' : '#EF4444';
+  const ringFillColorVar = scoreClass === 'good' ? 'var(--color-success)' : scoreClass === 'warn' ? 'var(--color-warning)' : 'var(--color-danger)';
 
   const hasIssues = report.checks.some(check => check.status !== 'pass');
 
@@ -33,18 +33,17 @@ export function ComplianceCard({ report, onFocusCheck }: ComplianceCardProps) {
           aria-label={`${pct}% — ${complianceLabel(pct)}`}
         >
           <svg viewBox="0 0 132 132" fill="none">
-            <circle cx="66" cy="66" r={ringRadius} stroke="#E5E7EB" strokeWidth="10" />
+            <circle cx="66" cy="66" r={ringRadius} style={{ stroke: 'var(--color-border)' }} strokeWidth="10" />
             <circle
               cx="66" cy="66" r={ringRadius}
-              stroke={ringFillColor} strokeWidth="10"
+              style={{ stroke: ringFillColorVar, transition: 'stroke-dashoffset 0.4s ease' }} strokeWidth="10"
               strokeDasharray={ringCircumference}
               strokeDashoffset={ringOffset}
               strokeLinecap="round"
               transform="rotate(-90 66 66)"
-              style={{ transition: 'stroke-dashoffset 0.4s ease' }}
             />
           </svg>
-          <div className="ccb-health__ring-label" aria-hidden="true">
+          <div className="ccb-health__ring-label" aria-live="polite">
             <span className="ccb-health__pct">{pct}%</span>
             <span className={`ccb-health__status ccb-health__status--${scoreClass}`}>
               {complianceLabel(pct)}
@@ -58,11 +57,11 @@ export function ComplianceCard({ report, onFocusCheck }: ComplianceCardProps) {
               <span className="ccb-checklist__icon" aria-hidden="true">
                 {check.status === 'pass' ? (
                   <svg width="8" height="8" viewBox="0 0 15 15" fill="none">
-                    <path d="M2.5 7.5l3.5 3.5 6.5-6.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M2.5 7.5l3.5 3.5 6.5-6.5" style={{ stroke: 'var(--white)' }} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 ) : (
                   <svg width="8" height="8" viewBox="0 0 15 15" fill="none">
-                    <path d="M7.5 4v4.5M7.5 11h.01" stroke="white" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M7.5 4v4.5M7.5 11h.01" style={{ stroke: 'var(--white)' }} strokeWidth="2" strokeLinecap="round" />
                   </svg>
                 )}
               </span>
