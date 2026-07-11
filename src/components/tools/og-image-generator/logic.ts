@@ -66,6 +66,21 @@ export const DECORATIONS: DecorationDef[] = [
   { id: 'stripes', label: 'Stripes' },
 ];
 
+export type DecorationPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
+
+export interface DecorationPositionDef {
+  id: DecorationPosition;
+  label: string;
+}
+
+export const DECORATION_POSITIONS: DecorationPositionDef[] = [
+  { id: 'top-left',     label: 'Top left' },
+  { id: 'top-right',    label: 'Top right' },
+  { id: 'bottom-left',  label: 'Bottom left' },
+  { id: 'bottom-right', label: 'Bottom right' },
+  { id: 'center',       label: 'Center' },
+];
+
 // ── Settings ──────────────────────────────────────────────────────────
 
 export type BackgroundMode = 'solid' | 'gradient' | 'image';
@@ -77,6 +92,12 @@ export interface OgSettings {
   brand: string;
   template: TemplateId;
   decoration: DecorationId;
+  decorationColor: string;      // #rrggbb — independent of accentColor
+  decorationOpacity: number;    // 0–100 (%)
+  decorationPosition: DecorationPosition;
+  decorationScale: number;      // 50–200 (%)
+  decorationRotation: number;   // 0–360 (deg)
+  decorationDensity: number;    // 1–5, sparse → dense
   sizeId: SizeId;
   backgroundMode: BackgroundMode;
   bgColor: string;          // #rrggbb
@@ -95,6 +116,12 @@ export const DEFAULT_SETTINGS: OgSettings = {
   brand: 'yoursite.com',
   template: 'classic',
   decoration: 'none',
+  decorationColor: '#f59e0b',
+  decorationOpacity: 20,
+  decorationPosition: 'top-right',
+  decorationScale: 100,
+  decorationRotation: 0,
+  decorationDensity: 3,
   sizeId: 'og',
   backgroundMode: 'gradient',
   bgColor: '#0e0e0b',
@@ -309,40 +336,86 @@ function paintBackground(
 }
 
 // ── Decoration ────────────────────────────────────────────────────────
-// Low-opacity accent-color decoration painted after the background and
-// before any text. Positions are fixed (no randomness) so preview and
-// full-resolution export always render identically.
+// Low-opacity decoration painted after the background and before any text.
+// Every preset is authored in a fixed "local" coordinate space assuming a
+// top-left anchor with "inward" (toward canvas center) = +x, +y. Position,
+// rotation, scale, and mirroring are applied uniformly via a canvas
+// transform, so one set of shape coordinates serves all 5 positions.
+// Positions are fixed (no randomness) so preview and full-resolution
+// export always render identically.
 
-function paintBlobs(ctx: CanvasRenderingContext2D, w: number, h: number, color: string): void {
-  const u = w / 1200;
+interface DecorationRenderOpts {
+  color: string;
+  opacity: number;             // 0–100
+  position: DecorationPosition;
+  effScale: number;            // combined resolution (u) + user scale factor
+  rotationRad: number;
+  density: number;             // 1–5
+}
+
+// Where the local origin lands in canvas space, and how the local axes mirror.
+function decorationTransform(w: number, h: number, position: DecorationPosition, effScale: number): {
+  ax: number; ay: number; mx: number; my: number;
+} {
+  switch (position) {
+    case 'top-left':     return { ax: 0,   ay: 0,   mx: 1,  my: 1 };
+    case 'top-right':    return { ax: w,   ay: 0,   mx: -1, my: 1 };
+    case 'bottom-left':  return { ax: 0,   ay: h,   mx: 1,  my: -1 };
+    case 'bottom-right': return { ax: w,   ay: h,   mx: -1, my: -1 };
+    case 'center': {
+      // Approximate centering nudge — good enough for a low-opacity accent.
+      const nudge = 150 * effScale;
+      return { ax: w / 2 - nudge, ay: h / 2 - nudge, mx: 1, my: 1 };
+    }
+  }
+}
+
+// pivot is the local-space point the decoration spins around — roughly the
+// centroid of its shapes — so rotation turns it in place instead of
+// swinging the whole cluster around the far-off anchor corner.
+function applyDecorationTransform(
+  ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts, pivot: [number, number],
+): void {
+  const { ax, ay, mx, my } = decorationTransform(w, h, opts.position, opts.effScale);
+  ctx.translate(ax, ay);
+  ctx.scale(mx * opts.effScale, my * opts.effScale);
+  ctx.translate(pivot[0], pivot[1]);
+  ctx.rotate(opts.rotationRad);
+  ctx.translate(-pivot[0], -pivot[1]);
+}
+
+const BLOB_POOL: [number, number, number][] = [
+  [90, 60, 150], [10, 170, 110], [130, 150, 80], [190, 40, 60], [60, 230, 50],
+];
+const BLOB_PIVOT: [number, number] = [95, 130];
+
+function paintBlobs(ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts): void {
   ctx.save();
-  ctx.globalAlpha = 0.18;
-  ctx.filter = `blur(${Math.round(48 * u)}px)`;
-  ctx.fillStyle = color;
-  const blobs: [number, number, number][] = [
-    [w * 0.88, h * 0.08, 210 * u],
-    [w * 0.98, h * 0.32, 150 * u],
-    [w * 0.78, h * 0.28, 110 * u],
-  ];
-  for (const [cx, cy, r] of blobs) {
+  ctx.globalAlpha = opts.opacity / 100;
+  ctx.filter = `blur(${Math.round(48 * opts.effScale)}px)`;
+  ctx.fillStyle = opts.color;
+  applyDecorationTransform(ctx, w, h, opts, BLOB_PIVOT);
+  for (const [x, y, r] of BLOB_POOL.slice(0, opts.density)) {
     ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
 }
 
-function paintDots(ctx: CanvasRenderingContext2D, w: number, h: number, color: string): void {
-  const u = w / 1200;
+const DOTS_PIVOT: [number, number] = [100, 100];
+
+function paintDots(ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts): void {
   ctx.save();
-  ctx.globalAlpha = 0.22;
-  ctx.fillStyle = color;
-  const spacing = 26 * u;
-  const radius = 2.5 * u;
-  const cols = 7;
-  const rows = 7;
-  const originX = w - spacing * cols - 32 * u;
-  const originY = h - spacing * rows - 32 * u;
+  ctx.globalAlpha = opts.opacity / 100;
+  ctx.fillStyle = opts.color;
+  applyDecorationTransform(ctx, w, h, opts, DOTS_PIVOT);
+  const spacing = 26;
+  const radius = 2.5;
+  const cols = 3 + opts.density;
+  const rows = 3 + opts.density;
+  const originX = 32;
+  const originY = 32;
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
       ctx.beginPath();
@@ -353,47 +426,62 @@ function paintDots(ctx: CanvasRenderingContext2D, w: number, h: number, color: s
   ctx.restore();
 }
 
-function paintShapes(ctx: CanvasRenderingContext2D, w: number, color: string): void {
-  const u = w / 1200;
+type ShapeDesc =
+  | { kind: 'ring'; x: number; y: number; r: number }
+  | { kind: 'circle'; x: number; y: number; r: number }
+  | { kind: 'triangle'; pts: [number, number][] };
+
+const SHAPE_POOL: ShapeDesc[] = [
+  { kind: 'ring',     x: 130, y: 120, r: 70 },
+  { kind: 'circle',   x: 260, y: 220, r: 30 },
+  { kind: 'triangle', pts: [[60, 220], [20, 300], [100, 300]] },
+  { kind: 'ring',     x: 40,  y: 80,  r: 36 },
+  { kind: 'circle',   x: 180, y: 280, r: 18 },
+];
+const SHAPE_PIVOT: [number, number] = [135, 195];
+
+function paintShapes(ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts): void {
   ctx.save();
-  ctx.globalAlpha = 0.2;
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = 3 * u;
-
-  // Ring
-  ctx.beginPath();
-  ctx.arc(w - 130 * u, 120 * u, 70 * u, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Filled circle
-  ctx.beginPath();
-  ctx.arc(w - 260 * u, 220 * u, 30 * u, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Triangle outline
-  ctx.beginPath();
-  ctx.moveTo(w - 60 * u, 220 * u);
-  ctx.lineTo(w - 20 * u, 300 * u);
-  ctx.lineTo(w - 100 * u, 300 * u);
-  ctx.closePath();
-  ctx.stroke();
-
+  ctx.globalAlpha = opts.opacity / 100;
+  ctx.strokeStyle = opts.color;
+  ctx.fillStyle = opts.color;
+  ctx.lineWidth = 3;
+  applyDecorationTransform(ctx, w, h, opts, SHAPE_PIVOT);
+  for (const shape of SHAPE_POOL.slice(0, opts.density)) {
+    ctx.beginPath();
+    if (shape.kind === 'ring') {
+      ctx.arc(shape.x, shape.y, shape.r, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (shape.kind === 'circle') {
+      ctx.arc(shape.x, shape.y, shape.r, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      const [[x0, y0], [x1, y1], [x2, y2]] = shape.pts;
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
   ctx.restore();
 }
 
-function paintStripes(ctx: CanvasRenderingContext2D, w: number, h: number, color: string): void {
-  const u = w / 1200;
+const STRIPE_ANGLE_POOL = [14, 26, 38, 50, 62, 74]; // degrees, +x axis toward +y
+const STRIPE_ORIGIN: [number, number] = [-40, -40];
+
+function paintStripes(ctx: CanvasRenderingContext2D, w: number, h: number, opts: DecorationRenderOpts): void {
   ctx.save();
-  ctx.globalAlpha = 0.16;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 14 * u;
+  ctx.globalAlpha = opts.opacity / 100;
+  ctx.strokeStyle = opts.color;
+  ctx.lineWidth = 14;
   ctx.lineCap = 'round';
-  const rayLen = Math.hypot(w, h);
-  const originX = -40 * u;
-  const originY = -40 * u;
-  const angles = [22, 34, 46, 58]; // degrees from the top-left corner
-  for (const deg of angles) {
+  // Pivot on the ray origin itself, so rotation just changes ray direction in place.
+  applyDecorationTransform(ctx, w, h, opts, STRIPE_ORIGIN);
+  const rayLen = Math.hypot(w, h) / opts.effScale; // local-space length still reaches past the canvas edge
+  const [originX, originY] = STRIPE_ORIGIN;
+  const count = 1 + opts.density;
+  for (const deg of STRIPE_ANGLE_POOL.slice(0, count)) {
     const rad = (deg * Math.PI) / 180;
     ctx.beginPath();
     ctx.moveTo(originX, originY);
@@ -405,12 +493,20 @@ function paintStripes(ctx: CanvasRenderingContext2D, w: number, h: number, color
 
 function paintDecoration(ctx: CanvasRenderingContext2D, w: number, h: number, settings: OgSettings): void {
   if (settings.decoration === 'none') return;
-  const color = normalizeHex(settings.accentColor, '#f59e0b');
+  const u = w / 1200;
+  const opts: DecorationRenderOpts = {
+    color: normalizeHex(settings.decorationColor, '#f59e0b'),
+    opacity: settings.decorationOpacity,
+    position: settings.decorationPosition,
+    effScale: u * (settings.decorationScale / 100),
+    rotationRad: (settings.decorationRotation * Math.PI) / 180,
+    density: settings.decorationDensity,
+  };
   switch (settings.decoration) {
-    case 'blobs':   paintBlobs(ctx, w, h, color); break;
-    case 'dots':    paintDots(ctx, w, h, color); break;
-    case 'shapes':  paintShapes(ctx, w, color); break;
-    case 'stripes': paintStripes(ctx, w, h, color); break;
+    case 'blobs':   paintBlobs(ctx, w, h, opts); break;
+    case 'dots':    paintDots(ctx, w, h, opts); break;
+    case 'shapes':  paintShapes(ctx, w, h, opts); break;
+    case 'stripes': paintStripes(ctx, w, h, opts); break;
   }
 }
 

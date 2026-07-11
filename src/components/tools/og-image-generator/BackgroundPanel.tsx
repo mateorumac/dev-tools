@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ACCEPT_ATTR, DECORATIONS, type BackgroundMode, type LoadedImage, type OgSettings } from './logic';
+import { ACCEPT_ATTR, DECORATIONS, DECORATION_POSITIONS, type BackgroundMode, type LoadedImage, type OgSettings } from './logic';
 import { ColorField } from './ColorField';
 
 const MODES: { value: BackgroundMode; label: string }[] = [
@@ -186,6 +186,88 @@ export function BackgroundPanel({
             ))}
           </div>
         </div>
+
+        {settings.decoration !== 'none' && (
+          <>
+            <div className="og-color-grid">
+              <ColorField
+                id="og-decoration-color" label="Decoration color" fallback="#f59e0b"
+                value={settings.decorationColor}
+                onChange={v => onChange('decorationColor', v)}
+              />
+              <div className="og-field">
+                <label className="og-field__label" htmlFor="og-decoration-opacity">
+                  Opacity <span className="og-field__value">{settings.decorationOpacity}%</span>
+                </label>
+                <input
+                  type="range" id="og-decoration-opacity" className="og-range"
+                  min={5} max={100} step={1}
+                  value={settings.decorationOpacity}
+                  style={{ ['--range-val' as string]: `${((settings.decorationOpacity - 5) / 95) * 100}%` }}
+                  onChange={e => onChange('decorationOpacity', Number(e.target.value))}
+                />
+              </div>
+            </div>
+
+            <div className="og-color-grid">
+              <div className="og-field">
+                <label className="og-field__label" htmlFor="og-decoration-scale">
+                  Size <span className="og-field__value">{settings.decorationScale}%</span>
+                </label>
+                <input
+                  type="range" id="og-decoration-scale" className="og-range"
+                  min={50} max={200} step={5}
+                  value={settings.decorationScale}
+                  style={{ ['--range-val' as string]: `${((settings.decorationScale - 50) / 150) * 100}%` }}
+                  onChange={e => onChange('decorationScale', Number(e.target.value))}
+                />
+              </div>
+              <div className="og-field">
+                <label className="og-field__label" htmlFor="og-decoration-rotation">
+                  Rotation <span className="og-field__value">{settings.decorationRotation}°</span>
+                </label>
+                <input
+                  type="range" id="og-decoration-rotation" className="og-range"
+                  min={0} max={360} step={5}
+                  value={settings.decorationRotation}
+                  style={{ ['--range-val' as string]: `${(settings.decorationRotation / 360) * 100}%` }}
+                  onChange={e => onChange('decorationRotation', Number(e.target.value))}
+                />
+              </div>
+            </div>
+
+            <div className="og-field">
+              <span className="og-field__label" id="og-decoration-position-label">Position</span>
+              <div className="og-size-chips" role="radiogroup" aria-labelledby="og-decoration-position-label">
+                {DECORATION_POSITIONS.map(p => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={settings.decorationPosition === p.id}
+                    className={`og-chip${settings.decorationPosition === p.id ? ' og-chip--active' : ''}`}
+                    onClick={() => onChange('decorationPosition', p.id)}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="og-field">
+              <label className="og-field__label" htmlFor="og-decoration-density">
+                Density <span className="og-field__value">{settings.decorationDensity}/5</span>
+              </label>
+              <input
+                type="range" id="og-decoration-density" className="og-range"
+                min={1} max={5} step={1}
+                value={settings.decorationDensity}
+                style={{ ['--range-val' as string]: `${((settings.decorationDensity - 1) / 4) * 100}%` }}
+                onChange={e => onChange('decorationDensity', Number(e.target.value))}
+              />
+            </div>
+          </>
+        )}
 
         <hr className="og-divider" />
 
