@@ -48,7 +48,6 @@ export function PreviewPanel({ canvasRef, sizeId, renderState, onSizeChange }: P
           aria-label={`Open Graph image preview, ${size.width} by ${size.height} pixels`}
         />
       </div>
-      <p className="og-field__hint">{size.hint}</p>
     </section>
   );
 }

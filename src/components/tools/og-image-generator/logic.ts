@@ -28,7 +28,9 @@ export function getSize(id: SizeId): SizeDef {
 
 // ── Templates ─────────────────────────────────────────────────────
 
-export type TemplateId = 'classic' | 'centered' | 'banner' | 'strip';
+export type TemplateId =
+  | 'classic' | 'centered' | 'banner' | 'strip'
+  | 'split' | 'minimal' | 'overlay' | 'card';
 
 export interface TemplateDef {
   id: TemplateId;
@@ -41,6 +43,27 @@ export const TEMPLATES: TemplateDef[] = [
   { id: 'centered', label: 'Centered',    desc: 'Logo above a centered title and subtitle' },
   { id: 'banner',   label: 'Accent bar',  desc: 'Classic with a bold bar on the left edge' },
   { id: 'strip',    label: 'Brand strip', desc: 'Full-width accent strip along the bottom' },
+  { id: 'split',    label: 'Split',       desc: 'Accent-color panel beside the title and brand' },
+  { id: 'minimal',  label: 'Minimal',     desc: 'Big type only — no brand row or logo' },
+  { id: 'overlay',  label: 'Overlay',     desc: 'Bottom gradient scrim holds the title' },
+  { id: 'card',     label: 'Card',        desc: 'Title floats in an inset panel over the background' },
+];
+
+// ── Decorations ──────────────────────────────────────────────────────
+
+export type DecorationId = 'none' | 'blobs' | 'dots' | 'shapes' | 'stripes';
+
+export interface DecorationDef {
+  id: DecorationId;
+  label: string;
+}
+
+export const DECORATIONS: DecorationDef[] = [
+  { id: 'none',    label: 'None' },
+  { id: 'blobs',   label: 'Blobs' },
+  { id: 'dots',    label: 'Dot grid' },
+  { id: 'shapes',  label: 'Shapes' },
+  { id: 'stripes', label: 'Stripes' },
 ];
 
 // ── Settings ──────────────────────────────────────────────────────────
@@ -53,6 +76,7 @@ export interface OgSettings {
   subtitle: string;
   brand: string;
   template: TemplateId;
+  decoration: DecorationId;
   sizeId: SizeId;
   backgroundMode: BackgroundMode;
   bgColor: string;          // #rrggbb
@@ -70,6 +94,7 @@ export const DEFAULT_SETTINGS: OgSettings = {
   subtitle: 'Free, privacy-first developer tools that run entirely in your browser.',
   brand: 'yoursite.com',
   template: 'classic',
+  decoration: 'none',
   sizeId: 'og',
   backgroundMode: 'gradient',
   bgColor: '#0e0e0b',
@@ -283,6 +308,112 @@ function paintBackground(
   ctx.fillRect(0, 0, w, h);
 }
 
+// ── Decoration ────────────────────────────────────────────────────────
+// Low-opacity accent-color decoration painted after the background and
+// before any text. Positions are fixed (no randomness) so preview and
+// full-resolution export always render identically.
+
+function paintBlobs(ctx: CanvasRenderingContext2D, w: number, h: number, color: string): void {
+  const u = w / 1200;
+  ctx.save();
+  ctx.globalAlpha = 0.18;
+  ctx.filter = `blur(${Math.round(48 * u)}px)`;
+  ctx.fillStyle = color;
+  const blobs: [number, number, number][] = [
+    [w * 0.88, h * 0.08, 210 * u],
+    [w * 0.98, h * 0.32, 150 * u],
+    [w * 0.78, h * 0.28, 110 * u],
+  ];
+  for (const [cx, cy, r] of blobs) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function paintDots(ctx: CanvasRenderingContext2D, w: number, h: number, color: string): void {
+  const u = w / 1200;
+  ctx.save();
+  ctx.globalAlpha = 0.22;
+  ctx.fillStyle = color;
+  const spacing = 26 * u;
+  const radius = 2.5 * u;
+  const cols = 7;
+  const rows = 7;
+  const originX = w - spacing * cols - 32 * u;
+  const originY = h - spacing * rows - 32 * u;
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      ctx.beginPath();
+      ctx.arc(originX + col * spacing, originY + row * spacing, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function paintShapes(ctx: CanvasRenderingContext2D, w: number, color: string): void {
+  const u = w / 1200;
+  ctx.save();
+  ctx.globalAlpha = 0.2;
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 3 * u;
+
+  // Ring
+  ctx.beginPath();
+  ctx.arc(w - 130 * u, 120 * u, 70 * u, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Filled circle
+  ctx.beginPath();
+  ctx.arc(w - 260 * u, 220 * u, 30 * u, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Triangle outline
+  ctx.beginPath();
+  ctx.moveTo(w - 60 * u, 220 * u);
+  ctx.lineTo(w - 20 * u, 300 * u);
+  ctx.lineTo(w - 100 * u, 300 * u);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function paintStripes(ctx: CanvasRenderingContext2D, w: number, h: number, color: string): void {
+  const u = w / 1200;
+  ctx.save();
+  ctx.globalAlpha = 0.16;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 14 * u;
+  ctx.lineCap = 'round';
+  const rayLen = Math.hypot(w, h);
+  const originX = -40 * u;
+  const originY = -40 * u;
+  const angles = [22, 34, 46, 58]; // degrees from the top-left corner
+  for (const deg of angles) {
+    const rad = (deg * Math.PI) / 180;
+    ctx.beginPath();
+    ctx.moveTo(originX, originY);
+    ctx.lineTo(originX + Math.cos(rad) * rayLen, originY + Math.sin(rad) * rayLen);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function paintDecoration(ctx: CanvasRenderingContext2D, w: number, h: number, settings: OgSettings): void {
+  if (settings.decoration === 'none') return;
+  const color = normalizeHex(settings.accentColor, '#f59e0b');
+  switch (settings.decoration) {
+    case 'blobs':   paintBlobs(ctx, w, h, color); break;
+    case 'dots':    paintDots(ctx, w, h, color); break;
+    case 'shapes':  paintShapes(ctx, w, color); break;
+    case 'stripes': paintStripes(ctx, w, h, color); break;
+  }
+}
+
 // ── Text block (title + subtitle) measure & draw ──────────────────────
 
 interface TextBlock {
@@ -363,6 +494,7 @@ function drawArtwork(
   images: RenderImages,
 ): void {
   paintBackground(ctx, w, h, settings, images.background);
+  paintDecoration(ctx, w, h, settings);
 
   const u = w / 1200; // design unit — layouts scale with export size
   const margin = Math.round(88 * u);
@@ -447,6 +579,125 @@ function drawArtwork(
         ctx.fillStyle = '#ffffff'; // strip is accent-filled; white keeps contrast
         ctx.fillText(brand, bx, rowY + (rowH - 26 * u) / 2);
       }
+      break;
+    }
+
+    case 'split': {
+      const panelW = Math.round(w * 0.38);
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, 0, panelW, h);
+      if (logo) {
+        const maxLogoW = panelW - 64 * u;
+        const maxLogoH = h * 0.3;
+        const scale = Math.min(maxLogoH / logo.height, maxLogoW / logo.width);
+        const dw = logo.width * scale;
+        const dh = logo.height * scale;
+        ctx.drawImage(logo.img, (panelW - dw) / 2, (h - dh) / 2, dw, dh);
+      }
+      const x = panelW + margin;
+      const maxWidth = w - x - margin;
+      const block = layoutTitleSub(ctx, u, maxWidth, title, subtitle);
+      const rowH = brand ? 40 * u : 0;
+      const bottom = h - margin - (rowH > 0 ? rowH + 12 * u : 0);
+      const y = margin + Math.max(0, (bottom - margin - block.height) / 2);
+      drawTitleSub(ctx, block, x, y, textColor);
+      if (brand) {
+        setFont(ctx, 26 * u, 600);
+        ctx.fillStyle = accent;
+        ctx.fillText(brand, x, h - margin - rowH + (rowH - 26 * u) / 2);
+      }
+      break;
+    }
+
+    case 'minimal': {
+      const maxWidth = w - margin * 2;
+      const titleFit = title
+        ? fitText(ctx, title, { maxWidth, maxLines: 3, baseSize: 104 * u, minSize: 56 * u, weight: 800 })
+        : null;
+      if (titleFit) {
+        const lineH = titleFit.size * 1.12;
+        const totalH = titleFit.lines.length * lineH;
+        let y = (h - totalH) / 2;
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        setFont(ctx, titleFit.size, 800);
+        for (const line of titleFit.lines) {
+          ctx.fillText(line, w / 2, y);
+          y += lineH;
+        }
+        ctx.textAlign = 'left';
+      }
+      break;
+    }
+
+    case 'overlay': {
+      const scrimH = Math.round(h * 0.5);
+      const grad = ctx.createLinearGradient(0, h - scrimH, 0, h);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0.72)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, h - scrimH, w, scrimH);
+
+      const maxWidth = w - margin * 2;
+      const block = layoutTitleSub(ctx, u, maxWidth, title, subtitle);
+      const rowH = brand || logo ? 44 * u : 0;
+      const bottom = h - margin - (rowH > 0 ? rowH + 12 * u : 0);
+      const y = Math.max(margin, bottom - block.height);
+      drawTitleSub(ctx, block, margin, y, textColor);
+      if (rowH > 0) {
+        const rowY = h - margin - rowH;
+        let bx = margin;
+        if (logo) bx += drawLogoRow(ctx, logo, bx, rowY, rowH) + 16 * u;
+        if (brand) {
+          setFont(ctx, 26 * u, 600);
+          ctx.fillStyle = accent;
+          ctx.fillText(brand, bx, rowY + (rowH - 26 * u) / 2);
+        }
+      }
+      break;
+    }
+
+    case 'card': {
+      const inset = Math.round(64 * u);
+      const cardX = inset;
+      const cardY = inset;
+      const cardW = w - inset * 2;
+      const cardH = h - inset * 2;
+      const radius = 24 * u;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cardX + radius, cardY);
+      ctx.arcTo(cardX + cardW, cardY, cardX + cardW, cardY + cardH, radius);
+      ctx.arcTo(cardX + cardW, cardY + cardH, cardX, cardY + cardH, radius);
+      ctx.arcTo(cardX, cardY + cardH, cardX, cardY, radius);
+      ctx.arcTo(cardX, cardY, cardX + cardW, cardY, radius);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+      ctx.fill();
+      ctx.lineWidth = 2 * u;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.stroke();
+      ctx.clip();
+
+      const cardMargin = Math.round(56 * u);
+      const maxWidth = cardW - cardMargin * 2;
+      const block = layoutTitleSub(ctx, u, maxWidth, title, subtitle);
+      const rowH = brand || logo ? 44 * u : 0;
+      const innerTop = cardY + cardMargin;
+      const innerBottom = cardY + cardH - cardMargin - (rowH > 0 ? rowH + 12 * u : 0);
+      const y = innerTop + Math.max(0, (innerBottom - innerTop - block.height) / 2);
+      drawTitleSub(ctx, block, cardX + cardMargin, y, textColor);
+      if (rowH > 0) {
+        const rowY = cardY + cardH - cardMargin - rowH;
+        let bx = cardX + cardMargin;
+        if (logo) bx += drawLogoRow(ctx, logo, bx, rowY, rowH) + 16 * u;
+        if (brand) {
+          setFont(ctx, 26 * u, 600);
+          ctx.fillStyle = accent;
+          ctx.fillText(brand, bx, rowY + (rowH - 26 * u) / 2);
+        }
+      }
+      ctx.restore();
       break;
     }
   }

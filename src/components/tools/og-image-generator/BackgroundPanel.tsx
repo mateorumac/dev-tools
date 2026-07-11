@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ACCEPT_ATTR, type BackgroundMode, type LoadedImage, type OgSettings } from './logic';
+import { ACCEPT_ATTR, DECORATIONS, type BackgroundMode, type LoadedImage, type OgSettings } from './logic';
 import { ColorField } from './ColorField';
 
 const MODES: { value: BackgroundMode; label: string }[] = [
@@ -87,7 +87,7 @@ export function BackgroundPanel({
 }: BackgroundPanelProps) {
   return (
     <section className="og-panel" aria-labelledby="og-bg-title">
-      <h2 className="og-panel__title" id="og-bg-title">Background &amp; logo</h2>
+      <h2 className="og-panel__title" id="og-bg-title">Design</h2>
       <div className="og-settings">
         <div className="og-segment" role="radiogroup" aria-label="Background type">
           {MODES.map(m => (
@@ -134,6 +134,7 @@ export function BackgroundPanel({
                 type="range" id="og-grad-angle" className="og-range"
                 min={0} max={360} step={5}
                 value={settings.gradientAngle}
+                style={{ ['--range-val' as string]: `${(settings.gradientAngle / 360) * 100}%` }}
                 onChange={e => onChange('gradientAngle', Number(e.target.value))}
               />
             </div>
@@ -158,14 +159,33 @@ export function BackgroundPanel({
               </label>
               <input
                 type="range" id="og-overlay" className="og-range"
-                min={0} max={80} step={5}
+                min={0} max={80} step={1}
                 value={settings.overlayOpacity}
+                style={{ ['--range-val' as string]: `${(settings.overlayOpacity / 80) * 100}%` }}
                 onChange={e => onChange('overlayOpacity', Number(e.target.value))}
               />
               <p className="og-field__hint">Keeps text readable on busy photos.</p>
             </div>
           </>
         )}
+
+        <div className="og-field">
+          <span className="og-field__label" id="og-decoration-label">Decoration</span>
+          <div className="og-size-chips" role="radiogroup" aria-labelledby="og-decoration-label">
+            {DECORATIONS.map(d => (
+              <button
+                key={d.id}
+                type="button"
+                role="radio"
+                aria-checked={settings.decoration === d.id}
+                className={`og-chip${settings.decoration === d.id ? ' og-chip--active' : ''}`}
+                onClick={() => onChange('decoration', d.id)}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <hr className="og-divider" />
 

@@ -59,9 +59,8 @@ export function OgImageGenerator() {
             </div>
             <h1 className="og-hero__title">Open Graph Image Generator</h1>
             <p className="og-hero__desc">
-              Design a social share image with your title, brand, and logo. Pick a
-              template and size, preview it live, then download the image and copy
-              the matching meta tags.
+              Build a social share image from your title, brand, and logo, then
+              download it and copy the meta tags.
             </p>
             <p className="og-hero__privacy">
               <span className="og-hero__privacy-icon" aria-hidden="true">
@@ -80,7 +79,6 @@ export function OgImageGenerator() {
       <div className="og-layout">
         <div className="og-left">
           <TemplatePicker value={og.settings.template} onChange={id => og.setSetting('template', id)} />
-          <TextPanel settings={og.settings} warning={og.warning} onChange={og.setSetting} />
           <BackgroundPanel
             settings={og.settings}
             onChange={og.setSetting}
@@ -93,6 +91,7 @@ export function OgImageGenerator() {
             onSelectLogo={file => void og.setLogo(file)}
             onClearLogo={og.clearLogo}
           />
+          <TextPanel settings={og.settings} warning={og.warning} onChange={og.setSetting} />
         </div>
         <div className="og-right">
           <PreviewPanel
@@ -101,23 +100,25 @@ export function OgImageGenerator() {
             renderState={og.renderState}
             onSizeChange={id => og.setSetting('sizeId', id)}
           />
-          <ExportPanel
-            settings={og.settings}
-            exporting={og.exporting}
-            exportError={og.exportError}
-            onFormatChange={f => og.setSetting('format', f)}
-            onDownload={() => void og.download()}
-            onDownloadAll={() => void og.downloadAllSizes()}
-          />
-          <MetaSnippetCard
-            snippet={og.snippet}
-            copied={og.copied}
-            pageUrl={og.pageUrl}
-            imageUrl={og.imageUrl}
-            onPageUrl={og.setPageUrl}
-            onImageUrl={og.setImageUrl}
-            onCopy={() => void og.copySnippet()}
-          />
+          <div className="og-output-stack">
+            <ExportPanel
+              settings={og.settings}
+              exporting={og.exporting}
+              exportError={og.exportError}
+              onFormatChange={f => og.setSetting('format', f)}
+              onDownload={() => void og.download()}
+              onDownloadAll={() => void og.downloadAllSizes()}
+            />
+            <MetaSnippetCard
+              snippet={og.snippet}
+              copied={og.copied}
+              pageUrl={og.pageUrl}
+              imageUrl={og.imageUrl}
+              onPageUrl={og.setPageUrl}
+              onImageUrl={og.setImageUrl}
+              onCopy={() => void og.copySnippet()}
+            />
+          </div>
         </div>
       </div>
 
@@ -186,13 +187,20 @@ export function OgImageGenerator() {
         <div className="og-about">
           <h2 className="og-section-title">About this tool</h2>
           <p className="og-about__body">
-            Open Graph Image Generator composes your title, subtitle, brand, and logo
-            into a share image using the Canvas API, entirely in your browser. Text
-            wraps and scales automatically so it always fits, and every size renders
-            the same composition. Download PNG, JPEG, or WebP — or all sizes at once —
-            and paste the generated meta tags into your page head.
+            Open Graph Image Generator builds your share image from a title, subtitle,
+            brand name, and logo, rendered with the Canvas API entirely in your browser.
+            Text wraps and scales to fit automatically, so the layout holds up across
+            every size. Export PNG, JPEG, or WebP, grab all four sizes at once as a ZIP,
+            and copy the matching meta tags straight into your page head.
           </p>
-          <a href="/" className="og-learn-btn">Learn more</a>
+          <div className="og-about__perfect-for">
+            <p className="og-about__perfect-label">Perfect for</p>
+            <div className="og-about__tags">
+              {['Blog posts', 'Landing pages', 'Product launches', 'Social sharing'].map(tag => (
+                <span key={tag} className="og-about__tag">{tag}</span>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="og-related">
