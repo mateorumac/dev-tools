@@ -5,6 +5,8 @@ import { ContentSection } from './ContentSection';
 import { CategoriesSection } from './CategoriesSection';
 import { ThemeSection } from './ThemeSection';
 import { LayoutSection } from './LayoutSection';
+import { FabSection } from './FabSection';
+import { BehaviorSection } from './BehaviorSection';
 
 const RELATED_SLUGS = ['legal-pages-generator', 'seo-package-generator', 'website-launch-checklist'];
 
@@ -112,6 +114,18 @@ export function CookieConsentBuilder() {
             onField={cc.setField}
             onLayout={cc.setLayout}
             open={cc.openSections.includes('layout')}
+            onToggle={cc.toggleSection}
+          />
+          <FabSection
+            settings={cc.settings}
+            onField={cc.setField}
+            open={cc.openSections.includes('fab')}
+            onToggle={cc.toggleSection}
+          />
+          <BehaviorSection
+            settings={cc.settings}
+            onField={cc.setField}
+            open={cc.openSections.includes('behavior')}
             onToggle={cc.toggleSection}
           />
         </div>
