@@ -1,17 +1,11 @@
 ---
 import ToolLayout from "@/layouts/ToolLayout.astro";
 import { getTool } from "@/data/tools";
+import { CookieConsentBuilder as CookieConsentBuilderIsland } from "@/components/tools/cookie-consent-builder/CookieConsentBuilder";
 
 const tool = getTool("cookie-consent-builder");
 ---
 
-<ToolLayout tool={tool}>
-  <div class="coming-soon">
-    <span class="coming-soon__label">In development</span>
-    <h2 class="coming-soon__title">Coming soon</h2>
-    <p class="coming-soon__description">
-      Configure a GDPR-compliant cookie consent banner and export clean
-      HTML/CSS/JS ready for any website.
-    </p>
-  </div>
+<ToolLayout tool={tool} hideHeader={true}>
+  <CookieConsentBuilderIsland client:load />
 </ToolLayout>

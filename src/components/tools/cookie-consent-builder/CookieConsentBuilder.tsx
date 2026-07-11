@@ -1,0 +1,146 @@
+import { tools } from '@/data/tools';
+import { useCookieConsent } from './useCookieConsent';
+import { PreviewPanel } from './PreviewPanel';
+
+const RELATED_SLUGS = ['legal-pages-generator', 'seo-package-generator', 'website-launch-checklist'];
+
+const RELATED_ICONS: Record<string, React.ReactNode> = {
+  'legal-pages-generator': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"/>
+      <path d="M14 2v6h6M9 13h6M9 17h6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+    </svg>
+  ),
+  'seo-package-generator': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.75"/>
+      <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+    </svg>
+  ),
+  'website-launch-checklist': (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="1.75"/>
+      <path d="m8 12 3 3 5-6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  ),
+};
+
+export function CookieConsentBuilder() {
+  const cc = useCookieConsent();
+
+  const relatedTools = RELATED_SLUGS
+    .map(slug => tools.find(t => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => t !== undefined);
+
+  return (
+    <div className="ccb-root">
+
+      {/* ── Hero ─────────────────────────────────────────────────────── */}
+      <div className="ccb-hero">
+        <span className="ccb-hero__live" aria-label="Status: Live">Live</span>
+        <div className="ccb-hero__inner">
+          <div className="ccb-hero__icon-wrap">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21.5 12.5a9.5 9.5 0 1 1-10-9.95 3.5 3.5 0 0 0 4 3.95 3.5 3.5 0 0 0 3.5 3.5c.9 0 1.75-.34 2.4-.9.07.46.1.93.1 1.4Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"/>
+              <circle cx="9" cy="9" r="1" fill="currentColor"/>
+              <circle cx="8" cy="14.5" r="1" fill="currentColor"/>
+              <circle cx="13" cy="13" r="1" fill="currentColor"/>
+              <circle cx="14.5" cy="17" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <div className="ccb-hero__content">
+            <div className="ccb-hero__top-row">
+              <span className="ccb-hero__category">Legal</span>
+            </div>
+            <h1 className="ccb-hero__title">Cookie Consent Builder</h1>
+            <p className="ccb-hero__desc">
+              Design a branded cookie banner, preferences modal and floating settings
+              button — then export a complete, dependency-free consent solution with
+              script blocking, consent persistence and Google Consent Mode v2.
+            </p>
+            <p className="ccb-hero__privacy">
+              <span className="ccb-hero__privacy-icon" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </span>
+              Everything is generated in your browser. Nothing leaves your device.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Two-column workspace ─────────────────────────────────────── */}
+      <div className="ccb-layout">
+        <div className="ccb-left">
+          {/* Form sections are added in Tasks 4–6 */}
+        </div>
+
+        <div className="ccb-right">
+          <div className="ccb-output-stack">
+            <PreviewPanel
+              srcdoc={cc.previewSrcdoc}
+              state={cc.previewState}
+              viewport={cc.viewport}
+              fabEnabled={cc.settings.fabEnabled}
+              previewKey={cc.previewKey}
+              onState={cc.setPreviewState}
+              onViewport={cc.setViewport}
+              onRestart={cc.restartPreview}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* ── About + Related ──────────────────────────────────────────── */}
+      <div className="ccb-about-related">
+        <div className="ccb-about">
+          <h2 className="ccb-section-title">About this tool</h2>
+          <p className="ccb-about__body">
+            Most free cookie banner generators hand you static HTML and CSS and stop
+            there. This one generates the whole consent layer: a banner, a preferences
+            modal with per-category switches, a floating cookie button to change your
+            mind later, versioned consent storage with expiry, script and iframe
+            blocking, Google Consent Mode v2 signals, and a small JS API — in one
+            dependency-free file. The preview runs the exact code you download.
+            Not legal advice: review your final setup for your jurisdiction.
+          </p>
+          <div className="ccb-about__perfect-for">
+            <p className="ccb-about__perfect-label">Perfect for</p>
+            <div className="ccb-about__tags">
+              {['Landing pages', 'SaaS products', 'Blogs', 'E-commerce', 'Client sites'].map(tag => (
+                <span key={tag} className="ccb-about__tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="ccb-related">
+          <h2 className="ccb-section-title">Related tools</h2>
+          <div className="ccb-related-list">
+            {relatedTools.map(tool => (
+              <a key={tool.slug} href={`/${tool.slug}`} className="ccb-related-item">
+                <span
+                  className="ccb-related-icon"
+                  style={{ backgroundColor: tool.accent.subtle, color: tool.accent.color }}
+                  aria-hidden="true"
+                >
+                  {RELATED_ICONS[tool.slug] ?? null}
+                </span>
+                <div className="ccb-related-content">
+                  <span className="ccb-related-name">{tool.title}</span>
+                  <span className="ccb-related-desc">{tool.shortDescription}</span>
+                </div>
+                <svg className="ccb-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+}
