@@ -9,6 +9,7 @@ import { FabSection } from './FabSection';
 import { BehaviorSection } from './BehaviorSection';
 import { ComplianceCard } from './ComplianceCard';
 import { StickyBar } from './StickyBar';
+import { CodeCard } from './CodeCard';
 import type { SectionId } from './logic';
 
 const RELATED_SLUGS = ['legal-pages-generator', 'seo-package-generator', 'website-launch-checklist'];
@@ -155,6 +156,14 @@ export function CookieConsentBuilder() {
               onState={cc.setPreviewState}
               onViewport={cc.setViewport}
               onRestart={cc.restartPreview}
+            />
+            <CodeCard
+              output={cc.output}
+              activeTab={cc.codeTab}
+              copiedSection={cc.copiedSection}
+              onTab={cc.setCodeTab}
+              onCopy={cc.copy}
+              onDownloadZip={cc.downloadZip}
             />
           </div>
         </div>
