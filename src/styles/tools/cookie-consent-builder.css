@@ -98,18 +98,26 @@
 }
 
 .ccb-hero__privacy {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--space-2);
+  margin-top: var(--space-4);
   font-size: var(--text-sm);
-  color: var(--tool-color);
-  background-color: var(--tool-color-subtle);
-  border: 1px solid var(--tool-color-muted);
-  border-radius: var(--radius-full);
-  padding: 4px 12px;
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
 }
 
-.ccb-hero__privacy-icon { display: inline-flex; }
+.ccb-hero__privacy-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--gray-200);
+  color: var(--tool-color);
+  flex-shrink: 0;
+}
 
 /* ---- Two-column workspace ---------------------------------------- */
 
@@ -927,6 +935,8 @@
 @media (max-width: 768px) {
   .ccb-hero__inner { flex-direction: column; gap: var(--space-3); }
   .ccb-hero__live { top: var(--space-4); }
+  .ccb-hero__desc { font-size: var(--text-sm); }
+  .ccb-hero__privacy { font-size: var(--text-xs); }
   .ccb-grid-2 { grid-template-columns: 1fr; }
   .ccb-presets { grid-template-columns: repeat(2, 1fr); }
   .ccb-sticky-bar { display: flex; }

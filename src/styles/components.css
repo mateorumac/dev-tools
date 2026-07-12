@@ -1489,6 +1489,21 @@ body[data-tool="og-image-generator"] .site-footer__privacy-icon {
   color: #B45309;
 }
 
+body[data-tool="cookie-consent-builder"] .site-header__logo-mark,
+body[data-tool="cookie-consent-builder"] .site-header__cta,
+body[data-tool="cookie-consent-builder"] .site-footer__cta {
+  background-color: #C2410C;
+}
+
+body[data-tool="cookie-consent-builder"] .site-header__cta:hover,
+body[data-tool="cookie-consent-builder"] .site-footer__cta:hover {
+  background-color: #9A3412;
+}
+
+body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
+  color: #C2410C;
+}
+
 @media (max-width: 768px) {
   /* Mobile header CTA becomes a ghost circle — recolor its border/text too */
   body[data-tool="legal-pages-generator"] .site-header__cta {
@@ -1552,6 +1567,15 @@ body[data-tool="og-image-generator"] .site-footer__privacy-icon {
   body[data-tool="og-image-generator"] .site-header__cta:hover {
     background-color: #FFFBEB;
     border-color: #B45309;
+  }
+
+  body[data-tool="cookie-consent-builder"] .site-header__cta {
+    color: #C2410C;
+    border-color: #C2410C;
+  }
+  body[data-tool="cookie-consent-builder"] .site-header__cta:hover {
+    background-color: #FFF7ED;
+    border-color: #C2410C;
   }
 }
 

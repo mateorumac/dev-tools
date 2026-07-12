@@ -74,9 +74,8 @@ export function CookieConsentBuilder() {
             </div>
             <h1 className="ccb-hero__title">Cookie Consent Builder</h1>
             <p className="ccb-hero__desc">
-              Design a branded cookie banner, preferences modal and floating settings
-              button — then export a complete, dependency-free consent solution with
-              script blocking, consent persistence and Google Consent Mode v2.
+              Customize a cookie banner, preferences modal, and floating button, then
+              export a ready-to-ship consent script.
             </p>
             <p className="ccb-hero__privacy">
               <span className="ccb-hero__privacy-icon" aria-hidden="true">
