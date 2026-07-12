@@ -1939,30 +1939,37 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   margin-bottom: var(--space-8);
 }
 
+/* Two independent flex columns (built as separate arrays in FAQ.astro),
+   not a row-major CSS grid — a grid row sizes to its tallest item, so
+   expanding one item would still reserve that height in the sibling
+   column. Independent columns don't share row height at all. */
 .faq__list {
-  columns: 1;
-  column-gap: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   text-align: left;
 }
 
-@media (min-width: 640px) {
-  .faq__list { column-width: 380px; }
+.faq__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
-  .faq__list { columns: 2; column-width: auto; }
+  .faq__list { flex-direction: row; gap: var(--space-5); }
+  .faq__col { flex: 1; }
 }
 
 .faq__item {
-  break-inside: avoid;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  margin-bottom: var(--space-3);
 }
 
-.faq__item[open] {
+.faq__item--open {
   border-color: var(--color-border-strong);
 }
 
@@ -1970,19 +1977,19 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   gap: var(--space-4);
   min-height: 48px;
   padding: var(--space-4) var(--space-5);
+  font: inherit;
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
   color: var(--color-text);
+  background: none;
+  border: none;
   cursor: pointer;
-  list-style: none;
+  text-align: left;
   -webkit-tap-highlight-color: transparent;
-}
-
-.faq__question::-webkit-details-marker {
-  display: none;
 }
 
 .faq__question:hover {
@@ -2001,24 +2008,22 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.faq__item[open] .faq__icon {
+.faq__item--open .faq__icon {
   color: var(--color-primary);
   transform: rotate(180deg);
 }
 
+/* Animates via a JS-measured max-height (see the inline script) rather than
+   the grid-template-rows 0fr trick used elsewhere. The fr-unit collapse
+   wasn't resolving to zero height for this nesting, so this is a directly
+   measured, browser-quirk-proof equivalent with the same open/close feel. */
 .faq__answer-wrap {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.25s ease;
-}
-
-.faq__item[open] .faq__answer-wrap {
-  grid-template-rows: 1fr;
-}
-
-.faq__answer-wrap > .faq__answer {
+  max-height: 0;
   overflow: hidden;
-  min-height: 0;
+  transition: max-height 0.25s ease;
+}
+
+.faq__answer {
   margin: 0;
   padding: 0 var(--space-5) var(--space-4);
   color: var(--color-text-muted);

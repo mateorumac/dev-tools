@@ -2,37 +2,42 @@
 const items = [
   {
     q: "Are the tools free to use?",
-    a: "Yes. Every tool on this site is free, with no usage limits, sign-up walls, or paid tiers.",
+    a: "Yes. Every tool here is free, with no usage limits, no sign-up wall, and no paid tier.",
   },
   {
     q: "Do my files ever leave my browser?",
-    a: "No. All processing runs locally using Canvas, File, and Blob APIs. Nothing is uploaded to a server.",
+    a: "No. Everything runs locally with the Canvas, File, and Blob APIs, so nothing gets uploaded anywhere.",
   },
   {
     q: "Do I need to create an account?",
-    a: "No account, no login, no email required. Open a tool and start using it.",
+    a: "No account, no login, no email. Open a tool and start using it.",
   },
   {
     q: "Which browsers are supported?",
-    a: "Current versions of Chrome, Firefox, Safari, and Edge. Some tools rely on modern browser APIs, so older browsers may not support every feature.",
+    a: "Current Chrome, Firefox, Safari, or Edge. A few tools lean on newer browser APIs, so older browsers might be missing some features.",
   },
   {
     q: "Can I use the generated legal pages commercially?",
-    a: "Yes, generated pages can be used in commercial projects. They're a practical starting point, not legal advice — have a lawyer review anything customer-facing before shipping it.",
+    a: "Yes, you can use them in commercial projects. Treat them as a starting point, not legal advice, and have a lawyer look over anything customer-facing before you ship it.",
   },
   {
     q: "Will more developer tools be added?",
-    a: "Yes, new tools are added regularly based on real workflow needs.",
+    a: "Yes. New tools get added whenever a real workflow need comes up.",
   },
   {
     q: "Can I suggest a new tool?",
-    a: "Yes — email suggestions to mateo.rumac@gmail.com.",
+    a: "Yes, email your suggestion to mateo.rumac@gmail.com.",
   },
   {
     q: "Why build another developer tools site?",
-    a: "Most tool sites bury a simple conversion behind ads, uploads, and tracking. This one keeps things local, fast, and free of the noise.",
+    a: "Most tool sites bury a simple task under ads, uploads, and tracking scripts. This one just does the job, locally, without the noise.",
   },
 ];
+
+// Split into two independent columns (rather than a row-major CSS grid) so
+// expanding an item in one column never affects row height in the other.
+const half = Math.ceil(items.length / 2);
+const columns = [items.slice(0, half), items.slice(half)];
 ---
 
 <section class="faq" aria-labelledby="faq-heading">
@@ -40,18 +45,67 @@ const items = [
   <h2 class="faq__title" id="faq-heading">Common questions</h2>
 
   <div class="faq__list">
-    {items.map((item) => (
-      <details class="faq__item" name="faq-group">
-        <summary class="faq__question">
-          <span>{item.q}</span>
-          <svg class="faq__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </summary>
-        <div class="faq__answer-wrap">
-          <p class="faq__answer">{item.a}</p>
-        </div>
-      </details>
+    {columns.map((col, colIndex) => (
+      <div class="faq__col">
+        {col.map((item, i) => {
+          const id = colIndex * half + i;
+          return (
+            <div class="faq__item" data-faq-item>
+              <button
+                type="button"
+                class="faq__question"
+                id={`faq-question-${id}`}
+                aria-expanded="false"
+                aria-controls={`faq-answer-${id}`}
+              >
+                <span>{item.q}</span>
+                <svg class="faq__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div
+                class="faq__answer-wrap"
+                id={`faq-answer-${id}`}
+                role="region"
+                aria-labelledby={`faq-question-${id}`}
+                inert
+              >
+                <p class="faq__answer">{item.a}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     ))}
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-item]').forEach((item) => {
+    const button = item.querySelector<HTMLButtonElement>('.faq__question');
+    const wrap = item.querySelector<HTMLElement>('.faq__answer-wrap');
+    if (!button || !wrap) return;
+
+    button.addEventListener('click', () => {
+      const open = item.classList.toggle('faq__item--open');
+      button.setAttribute('aria-expanded', String(open));
+
+      if (open) {
+        wrap.removeAttribute('inert');
+        wrap.style.maxHeight = `${wrap.scrollHeight}px`;
+        wrap.addEventListener('transitionend', function onEnd(e) {
+          if (e.propertyName !== 'max-height') return;
+          wrap.style.maxHeight = 'none';
+          wrap.removeEventListener('transitionend', onEnd);
+        });
+      } else {
+        if (wrap.style.maxHeight === 'none' || wrap.style.maxHeight === '') {
+          wrap.style.maxHeight = `${wrap.scrollHeight}px`;
+        }
+        wrap.offsetHeight; // force reflow so the browser animates from the explicit height, not 'none'
+        wrap.style.maxHeight = '0px';
+        wrap.setAttribute('inert', '');
+      }
+    });
+  });
+</script>
