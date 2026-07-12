@@ -60,8 +60,8 @@ export function FaviconGenerator() {
             </div>
             <h1 className="fg-hero__title">Favicon &amp; App Icon Generator</h1>
             <p className="fg-hero__desc">
-              Upload one image and get every favicon size, a multi-size favicon.ico,
-              a web manifest, and copy-ready HTML — as a ZIP or individual files.
+              Upload one image and get every favicon size, a favicon.ico, a web
+              manifest, and ready-to-paste HTML, all in one ZIP.
             </p>
             <p className="fg-hero__privacy">
               <span className="fg-hero__privacy-icon" aria-hidden="true">

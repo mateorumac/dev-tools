@@ -79,9 +79,8 @@ export function ComponentPromptGenerator() {
             </div>
             <h1 className="cpg-hero__title">AI Component Prompt Generator</h1>
             <p className="cpg-hero__desc">
-              Fill in the type, framework, styling, and accessibility needs for the
-              component you want, and get a clear prompt ready to paste into
-              your AI coding tool of choice.
+              Fill in the framework, styling, and accessibility needs, then get
+              a prompt ready to paste into your AI coding tool.
             </p>
             <p className="cpg-hero__privacy">
               <span className="cpg-hero__privacy-icon" aria-hidden="true">

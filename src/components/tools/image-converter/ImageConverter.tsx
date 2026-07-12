@@ -277,7 +277,14 @@ export function ImageConverter() {
             in your browser using Web Workers and the Canvas API. It supports all modern image
             formats and gives you full control over quality, size, and optimization.
           </p>
-          <a href="/" className="ic-learn-btn">Learn more</a>
+          <div className="ic-about__perfect-for">
+            <p className="ic-about__perfect-label">Perfect for</p>
+            <div className="ic-about__tags">
+              {['Web images', 'Product photos', 'Blog posts', 'App icons', 'Social media'].map(tag => (
+                <span key={tag} className="ic-about__tag">{tag}</span>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="ic-related">

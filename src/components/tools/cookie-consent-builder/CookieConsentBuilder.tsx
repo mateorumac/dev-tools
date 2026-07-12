@@ -178,7 +178,7 @@ export function CookieConsentBuilder() {
               </svg>
             ),
             title: 'Complete consent layer',
-            desc: 'Persistence, expiry, versioning, script blocking, Consent Mode v2 and a JS API — not just HTML.',
+            desc: 'Storage, expiry, script blocking, and a JS API, not just markup.',
           },
           {
             icon: (
@@ -187,7 +187,7 @@ export function CookieConsentBuilder() {
               </svg>
             ),
             title: 'True WYSIWYG preview',
-            desc: 'The preview runs the exact generated file in a sandbox — what you see is what you ship.',
+            desc: 'The preview runs the exact file you download, not a mockup.',
           },
           {
             icon: (
@@ -197,7 +197,7 @@ export function CookieConsentBuilder() {
               </svg>
             ),
             title: 'Compliance checks',
-            desc: 'Seven live GDPR-style checks with click-to-fix, from equal buttons to consent expiry.',
+            desc: 'Seven GDPR-style checks flag problems and jump you to the fix.',
           },
           {
             icon: (
@@ -208,7 +208,7 @@ export function CookieConsentBuilder() {
               </svg>
             ),
             title: '100% private',
-            desc: 'Everything is generated in your browser. Your config never leaves this tab.',
+            desc: 'Generated entirely in your browser. Nothing leaves this tab.',
           },
         ].map(({ icon, title, desc }) => (
           <div key={title} className="ccb-feature">
@@ -226,13 +226,11 @@ export function CookieConsentBuilder() {
         <div className="ccb-about">
           <h2 className="ccb-section-title">About this tool</h2>
           <p className="ccb-about__body">
-            Most free cookie banner generators hand you static HTML and CSS and stop
-            there. This one generates the whole consent layer: a banner, a preferences
-            modal with per-category switches, a floating cookie button to change your
-            mind later, versioned consent storage with expiry, script and iframe
-            blocking, Google Consent Mode v2 signals, and a small JS API — in one
-            dependency-free file. The preview runs the exact code you download.
-            Not legal advice: review your final setup for your jurisdiction.
+            Cookie Consent Builder packages a banner, preferences modal, and floating
+            settings button into one dependency-free script. Storage is versioned and
+            expiring, blocked scripts stay blocked until opt-in, and Google Consent
+            Mode v2 fires automatically. This is guidance, not legal advice, so
+            review your own setup.
           </p>
           <div className="ccb-about__perfect-for">
             <p className="ccb-about__perfect-label">Perfect for</p>
