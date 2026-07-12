@@ -1507,6 +1507,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
 @media (max-width: 768px) {
   /* Mobile header CTA becomes a ghost circle — recolor its border/text too */
   body[data-tool="legal-pages-generator"] .site-header__cta {
+    background-color: var(--white);
     color: #1D4ED8;
     border-color: #1D4ED8;
   }
@@ -1516,6 +1517,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   }
 
   body[data-tool="seo-package-generator"] .site-header__cta {
+    background-color: var(--white);
     color: var(--green-600);
     border-color: var(--green-600);
   }
@@ -1525,6 +1527,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   }
 
   body[data-tool="component-prompt-generator"] .site-header__cta {
+    background-color: var(--white);
     color: #4338CA;
     border-color: #4338CA;
   }
@@ -1534,6 +1537,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   }
 
   body[data-tool="color-contrast-checker"] .site-header__cta {
+    background-color: var(--white);
     color: #A21CAF;
     border-color: #A21CAF;
   }
@@ -1543,6 +1547,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   }
 
   body[data-tool="website-launch-checklist"] .site-header__cta {
+    background-color: var(--white);
     color: #0E7490;
     border-color: #0E7490;
   }
@@ -1552,6 +1557,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   }
 
   body[data-tool="favicon-generator"] .site-header__cta {
+    background-color: var(--white);
     color: #7E22CE;
     border-color: #7E22CE;
   }
@@ -1561,6 +1567,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   }
 
   body[data-tool="og-image-generator"] .site-header__cta {
+    background-color: var(--white);
     color: #B45309;
     border-color: #B45309;
   }
@@ -1570,6 +1577,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   }
 
   body[data-tool="cookie-consent-builder"] .site-header__cta {
+    background-color: var(--white);
     color: #C2410C;
     border-color: #C2410C;
   }
