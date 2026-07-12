@@ -144,27 +144,31 @@ export function CookieConsentBuilder() {
         </div>
 
         <div className="ccb-right">
-          <div className="ccb-output-stack">
-            <ComplianceCard report={cc.compliance} onFocusCheck={focusCheck} />
-            <PreviewPanel
-              srcdoc={cc.previewSrcdoc}
-              state={cc.previewState}
-              viewport={cc.viewport}
-              fabEnabled={cc.settings.fabEnabled}
-              previewKey={cc.previewKey}
-              onState={cc.setPreviewState}
-              onViewport={cc.setViewport}
-              onRestart={cc.restartPreview}
-            />
-            <CodeCard
-              output={cc.output}
-              activeTab={cc.codeTab}
-              copiedSection={cc.copiedSection}
-              onTab={cc.setCodeTab}
-              onCopy={cc.copy}
-              onDownloadZip={cc.downloadZip}
-            />
+          {/* flex: 1 — its bottom edge is the sticky stack's containing block,
+              so release happens right at the code card's top, not its bottom. */}
+          <div className="ccb-sticky-region">
+            <div className="ccb-sticky-stack">
+              <ComplianceCard report={cc.compliance} onFocusCheck={focusCheck} />
+              <PreviewPanel
+                srcdoc={cc.previewSrcdoc}
+                state={cc.previewState}
+                viewport={cc.viewport}
+                fabEnabled={cc.settings.fabEnabled}
+                previewKey={cc.previewKey}
+                onState={cc.setPreviewState}
+                onViewport={cc.setViewport}
+                onRestart={cc.restartPreview}
+              />
+            </div>
           </div>
+          <CodeCard
+            output={cc.output}
+            activeTab={cc.codeTab}
+            copiedSection={cc.copiedSection}
+            onTab={cc.setCodeTab}
+            onCopy={cc.copy}
+            onDownloadZip={cc.downloadZip}
+          />
         </div>
       </div>
 

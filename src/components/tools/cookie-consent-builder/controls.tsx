@@ -34,11 +34,14 @@ export function FormSection({ id, title, subtitle, open, onToggle, children }: F
           <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
-      {open && (
+      <div
+        className={`ccb-section__body-wrap${open ? ' ccb-section__body-wrap--open' : ''}`}
+        inert={!open}
+      >
         <div className="ccb-section__body" id={`ccb-section-body-${id}`}>
           {children}
         </div>
-      )}
+      </div>
     </section>
   );
 }
@@ -262,6 +265,7 @@ interface SliderFieldProps {
 }
 
 export function SliderField({ id, label, min, max, step = 1, value, onChange, unit = '', hint }: SliderFieldProps) {
+  const rangeVal = `${((value - min) / (max - min)) * 100}%`;
   return (
     <div className="ccb-field">
       <label className="ccb-field__label" htmlFor={id}>
@@ -275,6 +279,7 @@ export function SliderField({ id, label, min, max, step = 1, value, onChange, un
         max={max}
         step={step}
         value={value}
+        style={{ ['--range-val']: rangeVal } as React.CSSProperties}
         onChange={e => onChange(Number(e.target.value))}
       />
       {hint && <p className="ccb-field__hint">{hint}</p>}

@@ -144,7 +144,9 @@ function CollapsibleSection({
           <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      {open && <div className="lp-section-body">{children}</div>}
+      <div className={`lp-section-body-wrap${open ? ' lp-section-body-wrap--open' : ''}`} inert={!open}>
+        <div className="lp-section-body">{children}</div>
+      </div>
     </section>
   );
 }

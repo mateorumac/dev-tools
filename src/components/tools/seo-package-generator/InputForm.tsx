@@ -690,7 +690,7 @@ export function InputForm({
           </svg>
         </button>
 
-        {advancedOpen && (
+        <div className={`sp-advanced-body-wrap${advancedOpen ? ' sp-advanced-body-wrap--open' : ''}`} inert={!advancedOpen}>
           <div className="sp-advanced-body">
             <div className="sp-field">
               <p className="sp-label">Robots</p>
@@ -798,7 +798,7 @@ export function InputForm({
               </div>
             </div>
           </div>
-        )}
+        </div>
       </section>
 
       <div className="sp-divider sp-divider--tight" />
@@ -822,7 +822,7 @@ export function InputForm({
           </svg>
         </button>
 
-        {schemaOpen && (
+        <div className={`sp-advanced-body-wrap${schemaOpen ? ' sp-advanced-body-wrap--open' : ''}`} inert={!schemaOpen}>
           <div className="sp-advanced-body">
             <div className="sp-field">
               <FieldLabel htmlFor="sp-schema-type" label="Schema type" />
@@ -845,7 +845,7 @@ export function InputForm({
               onRemoveBreadcrumbItem={onRemoveBreadcrumbItem}
             />
           </div>
-        )}
+        </div>
       </section>
 
       {/* ── Reset ───────────────────────────────────────────────────── */}

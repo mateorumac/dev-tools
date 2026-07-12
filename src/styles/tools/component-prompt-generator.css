@@ -236,12 +236,31 @@
   vertical-align: middle;
 }
 
-.cpg-section-body {
-  padding: var(--space-5) var(--space-4) var(--space-5);
+/* Grid-rows trick: animates from 0fr to 1fr so the panel smoothly grows/shrinks
+   to its content's height without knowing that height up front. */
+.cpg-section-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-base);
+  border-top: 1px solid transparent;
+}
+.cpg-section-body-wrap--open {
+  grid-template-rows: 1fr;
+  border-top-color: var(--color-border);
+}
+
+.cpg-section-body-wrap > .cpg-section-body {
+  padding: 0 var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  border-top: 1px solid var(--color-border);
+  overflow: hidden;
+  min-height: 0;
+  transition: padding var(--transition-base);
+}
+
+.cpg-section-body-wrap--open > .cpg-section-body {
+  padding: var(--space-5) var(--space-4);
 }
 
 .cpg-field {
@@ -385,6 +404,13 @@
 }
 
 .cpg-chevron--open { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cpg-section-body-wrap,
+  .cpg-chevron {
+    transition: none;
+  }
+}
 
 .cpg-form-footer {
   padding: 6px var(--space-4);
