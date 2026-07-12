@@ -1,6 +1,7 @@
 ---
 import GlobalSearch from "@/components/shell/GlobalSearch";
 import { tools } from "@/data/tools";
+import { withBase } from "@/lib/url";
 ---
 
 <header class="site-header" role="banner">
@@ -8,7 +9,7 @@ import { tools } from "@/data/tools";
     <div class="site-header__inner">
 
       <!-- Left: Logo -->
-      <a href="/" class="site-header__logo" aria-label="dev-tools by Mateo Rumac — home">
+      <a href={withBase("/")} class="site-header__logo" aria-label="dev-tools by Mateo Rumac — home">
         <span class="site-header__logo-mark" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 10 10" fill="none">
             <path d="M1 5h8M5 1v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>

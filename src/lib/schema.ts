@@ -27,7 +27,7 @@ export function softwareApplicationSchema(tool: Tool): Record<string, unknown> {
     "@type": "SoftwareApplication",
     name: tool.title,
     description: tool.description,
-    url: canonicalURL(`/${tool.slug}`),
+    url: canonicalURL(`/${tool.slug}/`),
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Web",
     offers: {

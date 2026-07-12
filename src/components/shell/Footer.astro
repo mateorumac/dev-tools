@@ -1,16 +1,18 @@
 ---
+import { toolHref, withBase } from "@/lib/url";
+
 const year = new Date().getFullYear();
 
 const toolLinks = [
-  { href: "/image-converter",           label: "Image Converter" },
-  { href: "/favicon-generator",         label: "Favicon Generator" },
-  { href: "/cookie-consent-builder",    label: "Cookie Consent" },
-  { href: "/legal-pages-generator",     label: "Legal Pages" },
-  { href: "/seo-package-generator",     label: "SEO Package" },
-  { href: "/color-contrast-checker",    label: "Contrast Checker" },
-  { href: "/og-image-generator",        label: "OG Image Generator" },
-  { href: "/component-prompt-generator",label: "AI Prompt Generator" },
-  { href: "/website-launch-checklist",  label: "Launch Checklist" },
+  { slug: "image-converter",            label: "Image Converter" },
+  { slug: "favicon-generator",          label: "Favicon Generator" },
+  { slug: "cookie-consent-builder",     label: "Cookie Consent" },
+  { slug: "legal-pages-generator",      label: "Legal Pages" },
+  { slug: "seo-package-generator",      label: "SEO Package" },
+  { slug: "color-contrast-checker",     label: "Contrast Checker" },
+  { slug: "og-image-generator",         label: "OG Image Generator" },
+  { slug: "component-prompt-generator", label: "AI Prompt Generator" },
+  { slug: "website-launch-checklist",   label: "Launch Checklist" },
 ];
 ---
 
@@ -20,7 +22,7 @@ const toolLinks = [
 
       <!-- Col 1: Brand + tagline + social + copyright -->
       <div class="site-footer__brand">
-        <a href="/" class="site-footer__logo" aria-label="dev-tools by Mateo Rumac — home">
+        <a href={withBase("/")} class="site-footer__logo" aria-label="dev-tools by Mateo Rumac — home">
           <span class="site-header__logo-mark" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 10 10" fill="none">
               <path d="M1 5h8M5 1v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -82,7 +84,7 @@ const toolLinks = [
         <p class="site-footer__tools-label">Tools</p>
         <nav class="site-footer__tools-grid" aria-label="Tools">
           {toolLinks.map(tool => (
-            <a href={tool.href} class="site-footer__tool-link">{tool.label}</a>
+            <a href={toolHref(tool.slug)} class="site-footer__tool-link">{tool.label}</a>
           ))}
         </nav>
       </div>

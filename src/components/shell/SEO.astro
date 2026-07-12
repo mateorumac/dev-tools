@@ -1,6 +1,6 @@
 ---
 import type { Tool } from "@/types";
-import { canonicalURL, ogImageURL, SITE_NAME } from "@/lib/seo";
+import { canonicalURL, ogImageURL, defaultOgImageURL, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { softwareApplicationSchema, breadcrumbSchema, webSiteSchema } from "@/lib/schema";
 
 interface Props {
@@ -21,8 +21,11 @@ const {
   isHome = false,
 } = Astro.props;
 
-const canonicalHref = canonical ?? canonicalURL(Astro.url.pathname);
-const resolvedOgImage = ogImage ?? (tool ? ogImageURL(tool) : `${Astro.site}og/default.png`);
+// Astro.url.pathname already includes the deployed base path, so it's
+// appended to the site origin directly rather than through canonicalURL
+// (which itself prefixes the base — using both would double it up).
+const canonicalHref = canonical ?? `${SITE_URL}${Astro.url.pathname}`;
+const resolvedOgImage = ogImage ?? (tool ? ogImageURL(tool) : defaultOgImageURL());
 
 const toolSchema = tool ? JSON.stringify(softwareApplicationSchema(tool)) : null;
 
@@ -30,7 +33,7 @@ const breadcrumbs = tool
   ? JSON.stringify(
       breadcrumbSchema([
         { name: "dev-tools", url: canonicalURL("/") },
-        { name: tool.title, url: canonicalURL(`/${tool.slug}`) },
+        { name: tool.title, url: canonicalURL(`/${tool.slug}/`) },
       ])
     )
   : null;

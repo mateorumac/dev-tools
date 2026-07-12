@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import type { Tool } from "@/types";
+import { toolHref } from "@/lib/url";
 
 interface Props {
   tools: Tool[];
@@ -114,7 +115,7 @@ export default function GlobalSearch({ tools }: Props) {
   const navigate = useCallback(
     (slug: string) => {
       close();
-      window.location.href = `/${slug}`;
+      window.location.href = toolHref(slug);
     },
     [close]
   );

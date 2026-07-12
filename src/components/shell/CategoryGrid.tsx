@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import type { Tool } from "@/types";
 import type { Category } from "@/data/categories";
+import { toolHref } from "@/lib/url";
 
 interface Props {
   tools: Tool[];
@@ -97,7 +98,7 @@ function StandardCard({
   if (isLive) {
     return (
       <a
-        href={`/${tool.slug}`}
+        href={toolHref(tool.slug)}
         className={cls}
         style={accentVars(tool)}
         aria-label={`${tool.title} — open tool`}
@@ -116,7 +117,7 @@ function StandardCard({
 function FeaturedCard({ tool, categoryLabel }: { tool: Tool; categoryLabel: string | undefined }) {
   return (
     <a
-      href={`/${tool.slug}`}
+      href={toolHref(tool.slug)}
       className="bento-card bento-card--featured"
       style={accentVars(tool)}
       aria-label={`${tool.title} — open tool`}

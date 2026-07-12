@@ -11,6 +11,7 @@ import { ComplianceCard } from './ComplianceCard';
 import { StickyBar } from './StickyBar';
 import { CodeCard } from './CodeCard';
 import type { SectionId } from './logic';
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ['legal-pages-generator', 'seo-package-generator', 'website-launch-checklist'];
 
@@ -250,7 +251,7 @@ export function CookieConsentBuilder() {
           <h2 className="ccb-section-title">Related tools</h2>
           <div className="ccb-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="ccb-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="ccb-related-item">
                 <span
                   className="ccb-related-icon related-icon"
                   style={{

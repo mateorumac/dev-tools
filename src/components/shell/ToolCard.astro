@@ -3,6 +3,7 @@ import type { Tool } from "@/types";
 import Badge from "@/components/ui/Badge.astro";
 import ToolIcon from "@/components/ui/ToolIcon.astro";
 import { getCategoryById } from "@/data/categories";
+import { toolHref } from "@/lib/url";
 
 interface Props {
   tool: Tool;
@@ -38,7 +39,7 @@ const accentVars = `--tool-color-lt: ${tool.accent.color}; --tool-color-subtle-l
 ---
 
 {isLive ? (
-  <a href={`/${tool.slug}`} class={cardClass} style={accentVars} aria-label={`${tool.title} — open tool`}>
+  <a href={toolHref(tool.slug)} class={cardClass} style={accentVars} aria-label={`${tool.title} — open tool`}>
     {featured ? (
       <>
         <div class="bento-card__icon">

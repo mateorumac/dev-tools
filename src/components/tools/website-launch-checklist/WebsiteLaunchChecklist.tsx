@@ -11,6 +11,7 @@ import { Toolbar } from "./Toolbar";
 import { ToolIconInline } from "./ToolIconInline";
 import { createConfettiPieces, type ConfettiPiece } from "./confetti";
 import { findFirstIncompleteItem } from "./logic";
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ["color-contrast-checker", "seo-package-generator", "legal-pages-generator"];
 
@@ -370,7 +371,7 @@ export function WebsiteLaunchChecklist() {
           <h2 className="wlc-section-title">Related tools</h2>
           <div className="wlc-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="wlc-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="wlc-related-item">
                 <span
                   className="wlc-related-icon related-icon"
                   style={{

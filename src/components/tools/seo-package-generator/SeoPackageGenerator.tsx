@@ -5,6 +5,7 @@ import { InputForm } from './InputForm';
 import { PreviewCard } from './PreviewCard';
 import { CodeCard } from './CodeCard';
 import { StickyBar } from './StickyBar';
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ['image-converter', 'favicon-generator', 'cookie-consent-builder'];
 
@@ -354,7 +355,7 @@ export function SeoPackageGenerator() {
           <h2 className="sp-section-title">Related tools</h2>
           <div className="sp-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="sp-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="sp-related-item">
                 <span
                   className="sp-related-icon related-icon"
                   style={{

@@ -1,18 +1,23 @@
 import type { Tool } from "@/types";
+import { withBase } from "./url";
 
 const SITE_URL = "https://mateorumac.com";
 const SITE_NAME = "dev-tools by Mateo Rumac";
 
-/** Build an absolute canonical URL for a path (no base prefix — standalone mode) */
+/** Build an absolute canonical URL for a path, including the deployed base path */
 export function canonicalURL(path: string): string {
-  const clean = path.startsWith("/") ? path : `/${path}`;
-  return `${SITE_URL}${clean}`;
+  return `${SITE_URL}${withBase(path)}`;
+}
+
+/** Absolute URL for the site's default OG image */
+export function defaultOgImageURL(): string {
+  return `${SITE_URL}${withBase("/og/default.png")}`;
 }
 
 /** Resolve the OG image URL for a tool (falls back to default) */
 export function ogImageURL(tool: Tool): string {
   if (tool.seo.ogImage) return tool.seo.ogImage;
-  return `${SITE_URL}/og/default.png`;
+  return defaultOgImageURL();
 }
 
 /** Build the full <title> for a tool page */

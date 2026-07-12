@@ -7,6 +7,7 @@ import { SettingsPanel } from './SettingsPanel';
 import { PreviewPanel } from './PreviewPanel';
 import { DragOverlay } from './DragOverlay';
 import { StickyBar } from './StickyBar';
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ['og-image-generator', 'favicon-generator', 'color-contrast-checker'];
 
@@ -291,7 +292,7 @@ export function ImageConverter() {
           <h2 className="ic-section-title">Related tools</h2>
           <div className="ic-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="ic-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="ic-related-item">
                 <span
                   className="ic-related-icon related-icon"
                   style={{

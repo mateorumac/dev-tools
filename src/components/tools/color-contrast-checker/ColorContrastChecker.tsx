@@ -4,6 +4,7 @@ import { InputForm } from './InputForm';
 import { ResultCard } from './ResultCard';
 import { WcagReferenceCard } from './WcagReferenceCard';
 import { PreviewCard } from './PreviewCard';
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ['component-prompt-generator', 'legal-pages-generator', 'seo-package-generator'];
 
@@ -162,7 +163,7 @@ export function ColorContrastChecker() {
           <h2 className="ccc-section-title">Related tools</h2>
           <div className="ccc-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="ccc-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="ccc-related-item">
                 <span
                   className="ccc-related-icon related-icon"
                   style={{

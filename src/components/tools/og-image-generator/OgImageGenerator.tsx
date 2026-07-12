@@ -8,6 +8,7 @@ import { ExportPanel } from './ExportPanel';
 import { MetaSnippetCard } from './MetaSnippetCard';
 import { StickyBar } from './StickyBar';
 import { getSize, FORMAT_EXT } from './logic';
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ['seo-package-generator', 'favicon-generator', 'image-converter'];
 
@@ -211,7 +212,7 @@ export function OgImageGenerator() {
           <h2 className="og-section-title">Related tools</h2>
           <div className="og-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="og-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="og-related-item">
                 <span
                   className="og-related-icon related-icon"
                   style={{

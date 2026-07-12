@@ -4,6 +4,7 @@ import { InputForm } from './InputForm';
 import { CompletenessCard } from './CompletenessCard';
 import { DocumentCard } from './DocumentCard';
 import { StickyBar } from './StickyBar';
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ['cookie-consent-builder', 'seo-package-generator', 'color-contrast-checker'];
 
@@ -223,7 +224,7 @@ export function LegalPagesGenerator() {
           <h2 className="lp-section-title">Related tools</h2>
           <div className="lp-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="lp-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="lp-related-item">
                 <span
                   className="lp-related-icon related-icon"
                   style={{

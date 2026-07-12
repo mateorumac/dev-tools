@@ -4,6 +4,7 @@ import { InputForm } from './InputForm';
 import { QualityCard } from './QualityCard';
 import { OutputCard } from './OutputCard';
 import { StickyBar } from './StickyBar';
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ['seo-package-generator', 'legal-pages-generator', 'color-contrast-checker'];
 
@@ -213,7 +214,7 @@ export function ComponentPromptGenerator() {
           <h2 className="cpg-section-title">Related tools</h2>
           <div className="cpg-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="cpg-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="cpg-related-item">
                 <span
                   className="cpg-related-icon related-icon"
                   style={{

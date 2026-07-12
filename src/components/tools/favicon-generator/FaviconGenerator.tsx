@@ -9,6 +9,7 @@ import { EmojiPanel } from './EmojiPanel';
 import { OutputPanel } from './OutputPanel';
 import { SnippetCard } from './SnippetCard';
 import { StickyBar } from './StickyBar';
+import { toolHref } from "@/lib/url";
 
 const RELATED_SLUGS = ['image-converter', 'og-image-generator', 'seo-package-generator'];
 
@@ -204,7 +205,7 @@ export function FaviconGenerator() {
           <h2 className="fg-section-title">Related tools</h2>
           <div className="fg-related-list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={`/${tool.slug}`} className="fg-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="fg-related-item">
                 <span
                   className="fg-related-icon related-icon"
                   style={{
