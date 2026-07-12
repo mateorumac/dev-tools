@@ -37,7 +37,11 @@ export function CategoryCard({
       >
         <span
           className="checklist-category__icon"
-          style={{ backgroundColor: category.iconBg, color: category.iconColor }}
+          style={{
+            "--cat-color-lt": category.iconColor,
+            "--cat-bg-lt": category.iconBg,
+            "--cat-color-dt": category.iconColorDark,
+          } as React.CSSProperties}
         >
           <ToolIconInline icon={category.icon} size={20} />
         </span>

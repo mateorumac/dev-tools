@@ -2,18 +2,20 @@ import type { ChecklistCategoryDef } from "./types";
 
 // Distinct icon color per category so the checklist reads as 12 separate
 // sections at a glance rather than one uniform block of teal.
+// darkColor is the same hue brightened for text/icon legibility on dark
+// surfaces — matches the darkTheme accent tones defined in data/tools.ts.
 const PALETTE = {
-  teal:   { color: "#0F766E", bg: "#F0FDFA" },
-  purple: { color: "#7E22CE", bg: "#FAF5FF" },
-  green:  { color: "#047857", bg: "#ECFDF5" },
-  orange: { color: "#C2410C", bg: "#FFF7ED" },
-  indigo: { color: "#4338CA", bg: "#EEF2FF" },
-  rose:   { color: "#BE123C", bg: "#FFF1F2" },
-  blue:   { color: "#1D4ED8", bg: "#EFF6FF" },
-  cyan:   { color: "#0E7490", bg: "#ECFEFF" },
-  amber:  { color: "#B45309", bg: "#FFFBEB" },
-  fuchsia:{ color: "#A21CAF", bg: "#FDF4FF" },
-  gray:   { color: "#44403C", bg: "#F5F4F0" },
+  teal:   { color: "#0F766E", bg: "#F0FDFA", darkColor: "#2DD4BF" },
+  purple: { color: "#7E22CE", bg: "#FAF5FF", darkColor: "#C084FC" },
+  green:  { color: "#047857", bg: "#ECFDF5", darkColor: "#34D399" },
+  orange: { color: "#C2410C", bg: "#FFF7ED", darkColor: "#FB923C" },
+  indigo: { color: "#4338CA", bg: "#EEF2FF", darkColor: "#818CF8" },
+  rose:   { color: "#BE123C", bg: "#FFF1F2", darkColor: "#FB7185" },
+  blue:   { color: "#1D4ED8", bg: "#EFF6FF", darkColor: "#60A5FA" },
+  cyan:   { color: "#0E7490", bg: "#ECFEFF", darkColor: "#22D3EE" },
+  amber:  { color: "#B45309", bg: "#FFFBEB", darkColor: "#FBBF24" },
+  fuchsia:{ color: "#A21CAF", bg: "#FDF4FF", darkColor: "#E879F9" },
+  gray:   { color: "#44403C", bg: "#F5F4F0", darkColor: "#A8A49D" },
 } as const;
 
 export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
@@ -23,6 +25,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Basic website setup and essential configuration.",
     icon: "globe",
     iconColor: PALETTE.teal.color,
+    iconColorDark: PALETTE.teal.darkColor,
     iconBg: PALETTE.teal.bg,
     items: [
       { id: "general:domain-connected", label: "Domain connected" },
@@ -45,6 +48,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Design, usability and user experience.",
     icon: "monitor",
     iconColor: PALETTE.purple.color,
+    iconColorDark: PALETTE.purple.darkColor,
     iconBg: PALETTE.purple.bg,
     items: [
       { id: "ui-ux:responsive-mobile", label: "Responsive on mobile" },
@@ -65,6 +69,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Search engine optimization essentials.",
     icon: "search",
     iconColor: PALETTE.green.color,
+    iconColorDark: PALETTE.green.darkColor,
     iconBg: PALETTE.green.bg,
     items: [
       { id: "seo:title-every-page", label: "Title on every page", critical: true },
@@ -87,6 +92,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Speed, optimization and best practices.",
     icon: "bolt",
     iconColor: PALETTE.orange.color,
+    iconColorDark: PALETTE.orange.darkColor,
     iconBg: PALETTE.orange.bg,
     items: [
       { id: "performance:lighthouse-performance", label: "Lighthouse Performance >90" },
@@ -107,6 +113,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Make your site usable for everyone.",
     icon: "person",
     iconColor: PALETTE.indigo.color,
+    iconColorDark: PALETTE.indigo.darkColor,
     iconBg: PALETTE.indigo.bg,
     items: [
       { id: "accessibility:lighthouse-accessibility", label: "Lighthouse Accessibility >90" },
@@ -126,6 +133,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Keep your website and users safe.",
     icon: "shield",
     iconColor: PALETTE.rose.color,
+    iconColorDark: PALETTE.rose.darkColor,
     iconBg: PALETTE.rose.bg,
     items: [
       { id: "security:https-everywhere", label: "HTTPS everywhere" },
@@ -147,6 +155,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Tracking, insights and measurement.",
     icon: "chart",
     iconColor: PALETTE.blue.color,
+    iconColorDark: PALETTE.blue.darkColor,
     iconBg: PALETTE.blue.bg,
     items: [
       { id: "analytics:google-analytics-installed", label: "Google Analytics installed" },
@@ -164,6 +173,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Contact forms, validation and emails.",
     icon: "mail",
     iconColor: PALETTE.cyan.color,
+    iconColorDark: PALETTE.cyan.darkColor,
     iconBg: PALETTE.cyan.bg,
     items: [
       { id: "forms:contact-form-submits", label: "Contact form submits", critical: true },
@@ -180,6 +190,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Content quality and final checks.",
     icon: "document",
     iconColor: PALETTE.amber.color,
+    iconColorDark: PALETTE.amber.darkColor,
     iconBg: PALETTE.amber.bg,
     items: [
       { id: "content:no-lorem-ipsum", label: "No Lorem Ipsum", critical: true },
@@ -200,6 +211,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Online store and payment checks.",
     icon: "cart",
     iconColor: PALETTE.fuchsia.color,
+    iconColorDark: PALETTE.fuchsia.darkColor,
     iconBg: PALETTE.fuchsia.bg,
     items: [
       { id: "ecommerce:test-payment-successful", label: "Test payment successful" },
@@ -216,6 +228,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Technical setup and backend checks.",
     icon: "code",
     iconColor: PALETTE.gray.color,
+    iconColorDark: PALETTE.gray.darkColor,
     iconBg: PALETTE.gray.bg,
     items: [
       { id: "technical:env-vars-configured", label: "Environment variables configured", critical: true },
@@ -233,6 +246,7 @@ export const CHECKLIST_CATEGORIES: ChecklistCategoryDef[] = [
     description: "Final steps before going live.",
     icon: "rocket",
     iconColor: PALETTE.green.color,
+    iconColorDark: PALETTE.green.darkColor,
     iconBg: PALETTE.green.bg,
     items: [
       { id: "final-launch:dns-propagated", label: "DNS propagated", critical: true },

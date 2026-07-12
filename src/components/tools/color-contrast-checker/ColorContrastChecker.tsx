@@ -164,8 +164,12 @@ export function ColorContrastChecker() {
             {relatedTools.map(tool => (
               <a key={tool.slug} href={`/${tool.slug}`} className="ccc-related-item">
                 <span
-                  className="ccc-related-icon"
-                  style={{ backgroundColor: tool.accent.subtle, color: tool.accent.color }}
+                  className="ccc-related-icon related-icon"
+                  style={{
+                    "--tool-color-lt": tool.accent.color,
+                    "--tool-color-subtle-lt": tool.accent.subtle,
+                    "--tool-color-dt": tool.accent.darkTheme.color,
+                  } as React.CSSProperties}
                   aria-hidden="true"
                 >
                   {RELATED_ICONS[tool.slug] ?? null}

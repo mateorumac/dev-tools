@@ -22,9 +22,14 @@ const breadcrumbItems = [
   { label: tool.title },
 ];
 
-// CSS vars for the tool accent — applied to the page wrapper so all
-// elements inside (buttons, focus rings, panels, upload zones) inherit
-const accentVars = `--tool-color: ${tool.accent.color}; --tool-color-subtle: ${tool.accent.subtle}; --tool-color-muted: ${tool.accent.muted}; --tool-color-dark: ${tool.accent.dark}; --color-primary: ${tool.accent.color}; --color-primary-hover: ${tool.accent.dark}; --color-primary-subtle: ${tool.accent.subtle}; --color-focus-ring: color-mix(in srgb, ${tool.accent.color} 55%, transparent);`;
+// Re-point the sitewide --color-primary* aliases at --tool-color* rather
+// than hardcoding the tool's light-mode hex again. --tool-color itself is
+// NOT redeclared here — BaseLayout already set it (theme-aware, via the
+// -lt/-dt split resolved in components.css) on <body data-tool>, and this
+// wrapper just inherits it. Referencing var(--tool-color) here means these
+// aliases automatically follow the current theme too, instead of being
+// frozen to whatever value was true at page load.
+const accentVars = `--color-primary: var(--tool-color); --color-primary-hover: var(--tool-color-dark); --color-primary-subtle: var(--tool-color-subtle); --color-focus-ring: color-mix(in srgb, var(--tool-color) 55%, transparent);`;
 ---
 
 <BaseLayout
@@ -82,12 +87,14 @@ const accentVars = `--tool-color: ${tool.accent.color}; --tool-color-subtle: ${t
     outline-color: var(--color-focus-ring);
   }
 
-  /* Primary buttons use tool colour */
+  /* Primary buttons use tool colour. Uses the constant light-mode -lt vars
+     (not the theme-branched --tool-color) because this is a solid fill under
+     white text — see the "TOOL ACCENT" comment in components.css for why. */
   .tool-page :global(.btn--primary) {
-    background-color: var(--tool-color);
+    background-color: var(--tool-color-lt, var(--color-primary-solid));
   }
   .tool-page :global(.btn--primary:hover) {
-    background-color: var(--tool-color-dark);
+    background-color: var(--tool-color-dark-lt, var(--color-primary-solid-hover));
   }
 
   /* Input focus border */
@@ -98,10 +105,12 @@ const accentVars = `--tool-color: ${tool.accent.color}; --tool-color-subtle: ${t
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-color) 12%, transparent);
   }
 
-  /* Alert info uses tool colour */
+  /* Alert info uses tool colour. Mixed slightly toward --color-text (not a
+     hardcoded black) so it darkens for contrast in light mode and lightens
+     correctly in dark mode instead of muddying toward black on a dark bg. */
   .tool-page :global(.alert--info) {
     background-color: var(--tool-color-subtle);
     border-color: var(--tool-color-muted);
-    color: color-mix(in srgb, var(--tool-color) 85%, black);
+    color: color-mix(in srgb, var(--tool-color) 85%, var(--color-text));
   }
 </style>

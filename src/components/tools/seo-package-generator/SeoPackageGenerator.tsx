@@ -356,8 +356,13 @@ export function SeoPackageGenerator() {
             {relatedTools.map(tool => (
               <a key={tool.slug} href={`/${tool.slug}`} className="sp-related-item">
                 <span
-                  className="sp-related-icon"
-                  style={{ backgroundColor: tool.accent.subtle, color: tool.accent.color }}
+                  className="sp-related-icon related-icon"
+                  style={{
+                    "--tool-color-lt": tool.accent.color,
+                    "--tool-color-subtle-lt": tool.accent.subtle,
+                    "--tool-color-dt": tool.accent.darkTheme.color,
+                    "--tool-color-subtle-dt": tool.accent.darkTheme.subtle,
+                  } as React.CSSProperties}
                   aria-hidden="true"
                 >
                   {RELATED_ICONS[tool.slug] ?? null}

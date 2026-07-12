@@ -11,6 +11,7 @@ export interface ChecklistCategoryDef {
   description: string;
   icon: string;
   iconColor: string;
+  iconColorDark: string;
   iconBg: string;
   items: ChecklistItemDef[];
 }

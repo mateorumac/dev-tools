@@ -54,6 +54,14 @@ export const DEFAULT_FIELDS: ContrastFields = {
   sampleText: 'The quick brown fox jumps over the lazy dog',
 };
 
+// Same pair, swapped — used as the starting state when the site loads in
+// dark mode, so the preview doesn't open on a jarring white card.
+export const DEFAULT_FIELDS_DARK: ContrastFields = {
+  foreground: DEFAULT_FIELDS.background,
+  background: DEFAULT_FIELDS.foreground,
+  sampleText: DEFAULT_FIELDS.sampleText,
+};
+
 export type CheckStatus = 'pass' | 'fail';
 
 export interface ContrastCheck {

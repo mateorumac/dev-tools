@@ -36,24 +36,34 @@ function escapeInlineScript(js: string): string {
  * Builds the srcdoc for the sandboxed preview iframe. The iframe runs with
  * sandbox="allow-scripts" only — its opaque origin makes localStorage/cookies
  * throw, which the runtime swallows, so every preview reload starts unconsented.
+ *
+ * The "Your website" mockup page is a separate HTML document with its own
+ * inline <style>, so it never inherits the parent site's CSS/dark theme —
+ * isDark re-colors this mockup page only. The actual cookie banner/widget
+ * (the `js` param) is styled entirely by the user's own settings and is
+ * intentionally left untouched — that's their product, not site chrome.
  */
-export function buildPreviewSrcdoc(js: string, state: PreviewState): string {
+export function buildPreviewSrcdoc(js: string, state: PreviewState, isDark: boolean): string {
+  const theme = isDark
+    ? { bodyBg: '#0c0c0a', bodyText: '#c9c6bf', cardBg: '#1c1c19', cardBorder: '#2e2e29', bar: '#2e2e29', title: '#f2f1ed', chip: '#2e2e29', chipOn: '#0b2a20', chipOnText: '#6ee7b7' }
+    : { bodyBg: '#f8fafc', bodyText: '#334155', cardBg: '#fff', cardBorder: '#e2e8f0', bar: '#e2e8f0', title: '#0f172a', chip: '#e2e8f0', chipOn: '#d1fae5', chipOnText: '#065f46' };
+
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #334155; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: ${theme.bodyBg}; color: ${theme.bodyText}; }
   .demo { max-width: 46rem; margin: 0 auto; padding: 1.5rem; }
-  .demo__bar { height: 14px; border-radius: 7px; background: #e2e8f0; margin-bottom: 12px; }
+  .demo__bar { height: 14px; border-radius: 7px; background: ${theme.bar}; margin-bottom: 12px; }
   .demo__bar--w60 { width: 60%; }
   .demo__bar--w80 { width: 80%; }
-  .demo__card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-  .demo__title { font-weight: 700; font-size: 15px; margin: 0 0 10px; color: #0f172a; }
+  .demo__card { background: ${theme.cardBg}; border: 1px solid ${theme.cardBorder}; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .demo__title { font-weight: 700; font-size: 15px; margin: 0 0 10px; color: ${theme.title}; }
   .demo__chips { margin-top: 4px; }
-  .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e2e8f0; margin: 2px 4px 2px 0; font-size: 12px; font-weight: 600; }
-  .chip--on { background: #d1fae5; color: #065f46; }
+  .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; background: ${theme.chip}; margin: 2px 4px 2px 0; font-size: 12px; font-weight: 600; }
+  .chip--on { background: ${theme.chipOn}; color: ${theme.chipOnText}; }
 </style>
 </head>
 <body>

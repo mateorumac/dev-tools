@@ -36,10 +36,10 @@
 .btn--lg  { padding: 0.625rem var(--space-6); font-size: var(--text-base); }
 
 .btn--primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   color: var(--white);
 }
-.btn--primary:hover { background-color: var(--color-primary-hover); }
+.btn--primary:hover { background-color: var(--color-primary-solid-hover); }
 
 .btn--secondary {
   background-color: var(--color-surface);
@@ -62,6 +62,14 @@
 
 .btn--danger { background-color: var(--color-danger); color: var(--white); }
 .btn--danger:hover { background-color: var(--color-danger-hover); }
+
+/* Solid fill + white text: --color-danger brightens to red-400 in dark mode
+   for text/icon legibility on dark surfaces (same reasoning as
+   --color-primary-solid), which fails contrast as a button fill under white
+   text — pin it to the light-mode red-600/700 pair instead, same pattern as
+   --color-primary-solid. */
+:root[data-theme="dark"] .btn--danger { background-color: var(--red-600); }
+:root[data-theme="dark"] .btn--danger:hover { background-color: var(--red-700); }
 
 /* ================================================================== */
 /* CARDS (generic)                                                     */
@@ -116,13 +124,13 @@
 }
 
 .badge--default     { background-color: var(--color-bg-subtle); color: var(--color-text-muted); border: 1px solid var(--color-border); }
-.badge--primary     { background-color: var(--teal-50); color: var(--teal-700); border: 1px solid var(--teal-100); }
+.badge--primary     { background-color: var(--color-primary-subtle); color: var(--color-primary-text); border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent); }
 .badge--success     { background-color: var(--color-success-bg); color: var(--color-success); }
 .badge--warning     { background-color: var(--color-warning-bg); color: var(--color-warning); }
 .badge--danger      { background-color: var(--color-danger-bg); color: var(--color-danger); }
-.badge--live        { background-color: var(--teal-50); color: var(--teal-700); border: 1px solid var(--teal-100); }
-.badge--beta        { background-color: var(--amber-50); color: var(--amber-600); }
-.badge--coming-soon { background-color: var(--gray-200); color: var(--gray-600); border: 1px solid var(--gray-300); }
+.badge--live        { background-color: var(--color-primary-subtle); color: var(--color-primary-text); border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent); }
+.badge--beta        { background-color: var(--color-warning-bg); color: var(--color-warning); }
+.badge--coming-soon { background-color: var(--color-bg-subtle); color: var(--color-text-muted); border: 1px solid var(--color-border); }
 
 /* ================================================================== */
 /* FORM FIELD                                                          */
@@ -171,7 +179,7 @@
   line-height: var(--leading-normal);
 }
 
-.alert--info    { background-color: var(--teal-50);             border-color: var(--teal-200);   color: var(--teal-800); }
+.alert--info    { background-color: var(--color-primary-subtle); border-color: color-mix(in srgb, var(--color-primary) 40%, transparent); color: var(--color-primary-text); }
 .alert--success { background-color: var(--color-success-bg);    border-color: var(--green-400);  color: var(--color-success); }
 .alert--warning { background-color: var(--color-warning-bg);    border-color: var(--amber-400);  color: var(--color-warning); }
 .alert--danger  { background-color: var(--color-danger-bg);     border-color: var(--red-400);    color: var(--color-danger); }
@@ -233,7 +241,7 @@
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--color-border);
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: color-mix(in srgb, var(--color-surface) 92%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   position: sticky;
@@ -247,6 +255,16 @@
   align-items: center;
   gap: var(--space-4);
   width: 100%;
+}
+
+/* Groups the theme toggle + coffee CTA into a single grid cell so the
+   3-column .site-header__inner grid (logo / search / right) doesn't gain
+   a 4th implicit track and wrap the CTA onto its own row. */
+.site-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
 }
 
 .site-header__logo {
@@ -284,13 +302,17 @@
   letter-spacing: 0.01em;
 }
 
+:root[data-theme="dark"] .site-header__logo-byline {
+  color: var(--color-text-muted);
+}
+
 .site-header__logo-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 1.625rem;
   height: 1.625rem;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   color: var(--white);
   border-radius: var(--radius-sm);
   flex-shrink: 0;
@@ -369,7 +391,7 @@
 }
 
 .site-header__search-clear:hover {
-  background-color: var(--teal-50);
+  background-color: var(--color-primary-subtle);
   color: var(--color-primary);
 }
 
@@ -400,6 +422,52 @@
   box-shadow: none;
 }
 
+/* Theme toggle — circular icon-only button, sits just before the CTA */
+.theme-toggle {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.theme-toggle__icon--sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle__icon--moon { opacity: 0; transform: rotate(-40deg) scale(0.6); }
+
+:root[data-theme="dark"] .theme-toggle__icon--sun { opacity: 0; transform: rotate(40deg) scale(0.6); }
+:root[data-theme="dark"] .theme-toggle__icon--moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle__icon { transition: none; }
+}
+
 /* Buy-Me-a-Coffee CTA — rightmost header slot */
 .site-header__cta {
   flex-shrink: 0;
@@ -407,7 +475,7 @@
   align-items: center;
   gap: var(--space-2);
   padding: 0.4375rem var(--space-4);
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   color: var(--white);
   border-radius: var(--radius-full);
   font-size: var(--text-sm);
@@ -420,7 +488,7 @@
 }
 
 .site-header__cta:hover {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-primary-solid-hover);
   box-shadow: 0 2px 6px rgba(15, 118, 110, 0.35), 0 1px 2px rgba(15, 118, 110, 0.2);
   text-decoration: none;
 }
@@ -448,14 +516,14 @@
     padding: 0;
     gap: 0;
     justify-content: center;
-    background-color: var(--white);
+    background-color: var(--color-surface);
     color: var(--color-primary);
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-full);
     box-shadow: none;
   }
   .site-header__cta:hover {
-    background-color: var(--teal-50);
+    background-color: var(--color-primary-subtle);
     border-color: var(--color-primary);
     box-shadow: none;
   }
@@ -480,6 +548,7 @@
   box-shadow: var(--shadow-lg);
   z-index: var(--z-dropdown);
   overflow: hidden;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .search-dropdown__list {
@@ -578,8 +647,8 @@
 /* ================================================================== */
 
 .site-footer {
-  background-color: var(--gray-50);
-  border-top: 1px solid var(--gray-200);
+  background-color: var(--color-bg-subtle);
+  border-top: 1px solid var(--color-border);
   padding-block: var(--space-10);
   margin-top: auto;
 }
@@ -608,7 +677,7 @@
 
 .site-footer__tagline {
   font-size: var(--text-sm);
-  color: var(--gray-500);
+  color: var(--color-text-muted);
   max-width: 32ch;
   line-height: var(--leading-relaxed);
 }
@@ -628,6 +697,9 @@
 }
 
 .site-footer__social-link:hover { color: var(--gray-900); }
+
+:root[data-theme="dark"] .site-footer__social-link { color: var(--color-text-muted); }
+:root[data-theme="dark"] .site-footer__social-link:hover { color: var(--color-text); }
 
 /* Col 2: Privacy block */
 .site-footer__privacy-block {
@@ -649,6 +721,10 @@
   margin-top: 2px;
 }
 
+/* .site-footer's own background is --color-bg-subtle — use --color-surface
+   here instead, or the circle would be invisible against its own footer. */
+:root[data-theme="dark"] .site-footer__privacy-icon { background-color: var(--color-surface); }
+
 .site-footer__privacy-title {
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
@@ -656,9 +732,11 @@
   margin-bottom: var(--space-1);
 }
 
+:root[data-theme="dark"] .site-footer__privacy-title { color: var(--color-text); }
+
 .site-footer__privacy-text {
   font-size: var(--text-sm);
-  color: var(--gray-500);
+  color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
 }
 
@@ -678,6 +756,8 @@
   margin-bottom: var(--space-1);
 }
 
+:root[data-theme="dark"] .site-footer__tools-label { color: var(--color-text); }
+
 .site-footer__tools-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -686,16 +766,18 @@
 
 .site-footer__tool-link {
   font-size: var(--text-sm);
-  color: var(--gray-500);
+  color: var(--color-text-muted);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 .site-footer__tool-link:hover { color: var(--gray-900); }
 
+:root[data-theme="dark"] .site-footer__tool-link:hover { color: var(--color-text); }
+
 .site-footer__copy {
   font-size: var(--text-xs);
-  color: var(--gray-400);
+  color: var(--color-text-subtle);
   margin-top: var(--space-3);
 }
 
@@ -706,7 +788,7 @@
   gap: var(--space-2);
   margin-top: var(--space-4);
   padding: 0.5625rem var(--space-5);
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   color: var(--white);
   border-radius: var(--radius-full);
   font-size: var(--text-sm);
@@ -717,7 +799,7 @@
 }
 
 .site-footer__cta:hover {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-primary-solid-hover);
   text-decoration: none;
 }
 
@@ -742,10 +824,10 @@
   .site-footer__mobile-copy {
     display: block;
     font-size: var(--text-xs);
-    color: var(--gray-400);
+    color: var(--color-text-subtle);
     text-align: center;
     padding-top: var(--space-6);
-    border-top: 1px solid var(--gray-200);
+    border-top: 1px solid var(--color-border);
     margin-top: var(--space-2);
   }
 
@@ -842,6 +924,26 @@
   z-index: 0;
 }
 
+/* Low-alpha teal-over-white reads as a soft mint highlight in light mode,
+   but the same low-alpha wash over near-black just looks like a flat,
+   murky smudge instead of a glow — a glow on a dark surface needs actual
+   brightness, not translucency. Swap to a brighter, more saturated teal at
+   moderate alpha so it reads as genuine light instead of a tinted rectangle. */
+:root[data-theme="dark"] .hero::after {
+  /* Tighter falloff than the light-mode version — the box bleeds off the
+     right edge of the viewport (by design, so the orb has no hard box
+     edge of its own), which html's overflow-x:clip then cuts straight
+     across. In light mode that clip line is invisible because the glow
+     is already faded to near-white by then; here the color must reach
+     full transparency well BEFORE that clip line, not exactly at it. */
+  background: radial-gradient(
+    ellipse at 60% 38%,
+    rgba(45, 212, 191, 0.24) 0%,
+    rgba(45, 212, 191, 0.08) 22%,
+    transparent 42%
+  );
+}
+
 .hero > * { position: relative; z-index: 1; }
 
 /* ---- Eyebrow ---- */
@@ -882,6 +984,8 @@
   margin-inline: auto;
 }
 
+:root[data-theme="dark"] .hero__subtitle { color: var(--color-text-muted); }
+
 /* ---- Trust / privacy line ---- */
 .hero__privacy {
   display: inline-flex;
@@ -891,6 +995,8 @@
   font-weight: var(--weight-medium);
   color: var(--gray-600);
 }
+
+:root[data-theme="dark"] .hero__privacy { color: var(--color-text-muted); }
 
 .hero__privacy-icon {
   display: inline-flex;
@@ -903,6 +1009,8 @@
   color: var(--color-primary);
   flex-shrink: 0;
 }
+
+:root[data-theme="dark"] .hero__privacy-icon { background-color: var(--color-bg-subtle); }
 
 @media (max-width: 768px) {
   .hero { padding-block: var(--space-16) var(--space-12); }
@@ -928,7 +1036,7 @@
 /* ================================================================== */
 
 .tools-section {
-  border-top: 1px solid var(--gray-200);
+  border-top: 1px solid var(--color-border);
   padding-top: var(--space-10);
 }
 
@@ -945,7 +1053,7 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--gray-500);
+  color: var(--color-text-muted);
   margin-bottom: var(--space-6);
 }
 
@@ -969,7 +1077,7 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--gray-600);
-  background-color: var(--white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   cursor: pointer;
   transition:
@@ -982,6 +1090,8 @@
   white-space: nowrap;
   box-shadow: var(--shadow-xs);
 }
+
+:root[data-theme="dark"] .category-filter__btn { color: var(--color-text-muted); }
 
 .category-filter__btn:hover {
   border-color: var(--gray-400);
@@ -1006,13 +1116,27 @@
   color: var(--white);
 }
 
+/* .category-filter__btn--active deliberately uses a fixed "dark chip"
+   (gray-900) rather than semantic tokens. On a dark page background
+   (--dark-bg ≈ gray-900) that chip would nearly vanish, so give it a
+   lighter fixed tone in dark mode instead. */
+:root[data-theme="dark"] .category-filter__btn--active {
+  background-color: var(--gray-700);
+  border-color: var(--gray-700);
+}
+
+:root[data-theme="dark"] .category-filter__btn--active:hover {
+  background-color: var(--gray-600);
+  border-color: var(--gray-600);
+}
+
 .category-filter__btn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
 
 .category-filter__btn:disabled:hover {
-  background-color: var(--white);
+  background-color: var(--color-surface);
   border-color: var(--color-border);
   color: var(--gray-600);
 }
@@ -1040,7 +1164,7 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--gray-400);
+  color: var(--color-text-subtle);
   margin-bottom: var(--space-3);
 }
 
@@ -1057,7 +1181,7 @@
 
 .bento-header__count {
   font-size: var(--text-sm);
-  color: var(--gray-400);
+  color: var(--color-text-subtle);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1136,8 +1260,8 @@
 /* ================================================================== */
 
 .bento-card {
-  background-color: var(--white);
-  border: 1px solid var(--gray-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-2xl);
   padding: var(--space-6);
   display: flex;
@@ -1150,18 +1274,18 @@
     box-shadow var(--transition-base),
     border-color var(--transition-base),
     transform var(--transition-base);
-  box-shadow: 0 1px 2px rgba(14, 14, 11, 0.04);
+  box-shadow: var(--shadow-xs);
 }
 
 /* ---- Standard (coming-soon) card ---- */
 .bento-card--standard {
-  background-color: var(--gray-50);
+  background-color: var(--color-bg-subtle);
   padding: var(--space-5);
 }
 
 .bento-card--standard:hover {
   box-shadow: var(--shadow-sm);
-  border-color: var(--gray-300);
+  border-color: var(--color-border-strong);
   transform: translateY(-1px);
 }
 
@@ -1176,8 +1300,10 @@
   color: var(--gray-800);
 }
 
+:root[data-theme="dark"] .bento-card--standard .bento-card__title { color: var(--color-text); }
+
 .bento-card--standard .bento-card__description {
-  color: var(--gray-500);
+  color: var(--color-text-muted);
 }
 
 /* Prevent the row from flex-growing so the badge sits right below the description */
@@ -1189,9 +1315,9 @@
 .bento-card--featured {
   height: 100%;
   padding: var(--space-8);
-  background: linear-gradient(145deg, var(--tool-color-subtle, var(--teal-50)) 0%, var(--white) 55%);
+  background: linear-gradient(145deg, var(--tool-color-subtle, var(--teal-50)) 0%, var(--color-surface) 55%);
   border-color: var(--tool-color, var(--color-primary));
-  box-shadow: 0 1px 3px rgba(14, 14, 11, 0.07), 0 1px 2px rgba(14, 14, 11, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 
 .bento-card--featured:hover {
@@ -1227,8 +1353,8 @@
   width: 3.25rem;
   height: 3.25rem;
   border-radius: var(--radius-xl);
-  background-color: var(--white);
-  box-shadow: 0 1px 3px rgba(14, 14, 11, 0.08);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xs);
   margin-bottom: var(--space-1);
 }
 
@@ -1276,7 +1402,7 @@
 .bento-card__title {
   font-size: var(--text-base);
   font-weight: var(--weight-bold);
-  color: var(--gray-900);
+  color: var(--color-text);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-snug);
 }
@@ -1284,7 +1410,7 @@
 .bento-card--featured .bento-card__title {
   font-size: var(--text-2xl);
   font-weight: var(--weight-bold);
-  color: var(--gray-900);
+  color: var(--color-text);
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
@@ -1297,6 +1423,8 @@
   flex: 1;
 }
 
+:root[data-theme="dark"] .bento-card__description { color: var(--color-text-muted); }
+
 .bento-card--standard .bento-card__description {
   font-size: var(--text-sm);
   color: var(--gray-600);
@@ -1306,10 +1434,14 @@
   overflow: hidden;
 }
 
+:root[data-theme="dark"] .bento-card--standard .bento-card__description { color: var(--color-text-muted); }
+
 .bento-card--featured .bento-card__description {
   font-size: var(--text-base);
   color: var(--gray-600);
 }
+
+:root[data-theme="dark"] .bento-card--featured .bento-card__description { color: var(--color-text-muted); }
 
 /* ---- Card footer ---- */
 .bento-card__footer {
@@ -1375,6 +1507,58 @@ a.bento-card {
   .bento-card--featured { padding: var(--space-6); }
   .bento-card--featured .bento-card__icon { width: 2.75rem; height: 2.75rem; }
   .bento-card--featured .bento-card__title { font-size: var(--text-xl); }
+}
+
+/* ================================================================== */
+/* TOOL ACCENT — resolves the theme-aware --tool-color* custom          */
+/* properties from the light/dark pairs BaseLayout sets inline (as      */
+/* --tool-color-lt/-dt etc). Inline styles always win over stylesheet   */
+/* rules for the SAME property, so the light/dark source values are     */
+/* kept on separate property names and only resolved into the consumed  */
+/* --tool-color* vars here, where normal cascade/specificity rules      */
+/* apply and the dark selector can win.                                 */
+/* ================================================================== */
+
+/* body[data-tool] covers tool pages (BaseLayout sets the vars on <body>).
+   .bento-card and .search-result__icon cover the homepage/search grid,
+   where each card carries its own tool's vars directly (ToolCard.astro,
+   CategoryGrid.tsx, GlobalSearch.tsx) since multiple tool colors appear
+   on one page at once. */
+body[data-tool],
+.bento-card,
+.search-result__icon {
+  --tool-color: var(--tool-color-lt);
+  --tool-color-subtle: var(--tool-color-subtle-lt);
+  --tool-color-muted: var(--tool-color-muted-lt);
+  --tool-color-dark: var(--tool-color-dark-lt);
+}
+
+:root[data-theme="dark"] body[data-tool],
+:root[data-theme="dark"] .bento-card,
+:root[data-theme="dark"] .search-result__icon {
+  --tool-color: var(--tool-color-dt);
+  --tool-color-subtle: var(--tool-color-subtle-dt);
+  --tool-color-muted: var(--tool-color-muted-dt);
+  --tool-color-dark: var(--tool-color-dark-dt);
+}
+
+/* Related-tool icon chips (the little colored squares next to each related
+   tool link at the bottom of every tool page). Light mode keeps the same
+   pale tool-tinted background as before. Dark mode deliberately does NOT
+   reuse the same saturated tint other subtle-bg elements get — a plain
+   near-white chip floating on a dark card reads as broken, but a fully
+   tool-tinted dark chip loses the "this is a distinct icon slot" cue. So
+   the base is a neutral, card-distinguishing grey (--color-border-strong)
+   with just a light wash of the tool's accent mixed in on top, mirroring
+   how the light-mode version is white with a light tool-color wash. */
+.related-icon {
+  background-color: var(--tool-color-subtle-lt);
+  color: var(--tool-color-lt);
+}
+
+:root[data-theme="dark"] .related-icon {
+  background-color: color-mix(in srgb, var(--tool-color-dt) 18%, var(--color-border-strong));
+  color: var(--tool-color-dt);
 }
 
 /* ================================================================== */
@@ -1585,6 +1769,30 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
     background-color: #FFF7ED;
     border-color: #C2410C;
   }
+
+  /* Each per-tool ghost-circle CTA above hardcodes a white base + light
+     hover tint against its fixed accent hex — correct in light mode, but
+     the white base and light hover fills need a dark-safe swap so the
+     circle doesn't look like a stray white sticker on a dark header. */
+  :root[data-theme="dark"] body[data-tool="legal-pages-generator"] .site-header__cta,
+  :root[data-theme="dark"] body[data-tool="seo-package-generator"] .site-header__cta,
+  :root[data-theme="dark"] body[data-tool="component-prompt-generator"] .site-header__cta,
+  :root[data-theme="dark"] body[data-tool="color-contrast-checker"] .site-header__cta,
+  :root[data-theme="dark"] body[data-tool="website-launch-checklist"] .site-header__cta,
+  :root[data-theme="dark"] body[data-tool="favicon-generator"] .site-header__cta,
+  :root[data-theme="dark"] body[data-tool="og-image-generator"] .site-header__cta,
+  :root[data-theme="dark"] body[data-tool="cookie-consent-builder"] .site-header__cta {
+    background-color: var(--color-surface);
+  }
+
+  :root[data-theme="dark"] body[data-tool="legal-pages-generator"] .site-header__cta:hover { background-color: color-mix(in srgb, #1D4ED8 18%, var(--color-surface)); }
+  :root[data-theme="dark"] body[data-tool="seo-package-generator"] .site-header__cta:hover { background-color: color-mix(in srgb, var(--green-600) 18%, var(--color-surface)); }
+  :root[data-theme="dark"] body[data-tool="component-prompt-generator"] .site-header__cta:hover { background-color: color-mix(in srgb, #4338CA 18%, var(--color-surface)); }
+  :root[data-theme="dark"] body[data-tool="color-contrast-checker"] .site-header__cta:hover { background-color: color-mix(in srgb, #A21CAF 18%, var(--color-surface)); }
+  :root[data-theme="dark"] body[data-tool="website-launch-checklist"] .site-header__cta:hover { background-color: color-mix(in srgb, #0E7490 18%, var(--color-surface)); }
+  :root[data-theme="dark"] body[data-tool="favicon-generator"] .site-header__cta:hover { background-color: color-mix(in srgb, #7E22CE 18%, var(--color-surface)); }
+  :root[data-theme="dark"] body[data-tool="og-image-generator"] .site-header__cta:hover { background-color: color-mix(in srgb, #B45309 18%, var(--color-surface)); }
+  :root[data-theme="dark"] body[data-tool="cookie-consent-builder"] .site-header__cta:hover { background-color: color-mix(in srgb, #C2410C 18%, var(--color-surface)); }
 }
 
 /* ================================================================== */
@@ -1607,7 +1815,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   padding: 7px 10px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background-color: var(--white);
+  background-color: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-sm);
   font-family: var(--font-sans);
@@ -1667,12 +1875,13 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   margin: 0;
   padding: 4px;
   list-style: none;
-  background-color: var(--white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   scrollbar-width: thin;
-  scrollbar-color: var(--gray-200) transparent;
+  scrollbar-color: var(--color-border) transparent;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .custom-select__menu--up {
@@ -1723,7 +1932,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   padding: 7px 10px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background-color: var(--white);
+  background-color: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-sm);
   font-family: var(--font-sans);
@@ -1770,11 +1979,12 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   z-index: 30;
   width: 264px;
   max-width: calc(100vw - var(--space-6));
-  background-color: var(--white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   padding: var(--space-3);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .custom-date-picker__popover--up {
@@ -1868,12 +2078,12 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
 }
 
 .custom-date-picker__day--selected {
-  background-color: var(--tool-color, var(--color-primary));
+  background-color: var(--tool-color-lt, var(--color-primary-solid));
   color: var(--white);
 }
 
 .custom-date-picker__day--selected:hover {
-  background-color: var(--tool-color-dark, var(--color-primary-hover));
+  background-color: var(--tool-color-dark-lt, var(--color-primary-solid-hover));
 }
 
 .custom-date-picker__day--focused {
@@ -1924,7 +2134,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
 
 .faq {
   margin-top: var(--space-12);
-  border-top: 1px solid var(--gray-200);
+  border-top: 1px solid var(--color-border);
   padding-top: var(--space-12);
   padding-bottom: var(--space-16);
   text-align: center;
@@ -2269,8 +2479,20 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   height: 2.5rem;
   flex-shrink: 0;
   border-radius: var(--radius-lg);
-  background-color: var(--tool-color-subtle, var(--teal-50));
-  color: var(--tool-color, var(--color-primary));
+  background-color: var(--cat-bg-lt);
+  color: var(--cat-color-lt);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* Each category has its own per-category color (set inline as --cat-*-lt/dt
+   by CategoryCard.tsx) rather than the page's single --tool-color, so the
+   checklist reads as distinct sections. Same neutral-grey + slight color
+   wash used by .related-icon — a fully saturated tinted chip reads as a
+   broken/washed white sticker on a dark card, this reads as a distinct
+   icon slot instead. */
+:root[data-theme="dark"] .checklist-category__icon {
+  background-color: color-mix(in srgb, var(--cat-color-dt) 18%, var(--color-border-strong));
+  color: var(--cat-color-dt);
 }
 
 .checklist-category__meta {
@@ -2392,7 +2614,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   display: inline-flex;
   height: var(--toolbar-control-h, 2.75rem);
   padding: 3px;
-  background-color: var(--gray-100);
+  background-color: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   flex-shrink: 0;
@@ -2406,6 +2628,13 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   background-color: var(--gray-900);
   border-radius: var(--radius-full);
   transition: transform var(--transition-base) ease, width var(--transition-base) ease;
+}
+
+/* Like .category-filter__btn--active, this is a fixed "dark pill" — on a
+   dark page (--dark-bg ≈ gray-900) it would blend into the track instead
+   of standing out, so lighten it for dark mode. */
+:root[data-theme="dark"] .segmented__indicator {
+  background-color: var(--gray-700);
 }
 
 .segmented__option {
@@ -2566,6 +2795,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .checklist-toolbar__export-option {
@@ -2657,7 +2887,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-full);
-  background-color: var(--gray-300);
+  background-color: var(--color-border-strong);
   flex-shrink: 0;
 }
 
@@ -2761,7 +2991,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   align-items: center;
   gap: var(--space-5);
   padding: var(--space-8);
-  background: linear-gradient(135deg, var(--tool-color-subtle, var(--teal-50)) 0%, var(--white) 70%);
+  background: linear-gradient(135deg, var(--tool-color-subtle, var(--teal-50)) 0%, var(--color-surface) 70%);
   border: 1px solid var(--tool-color-muted, var(--teal-100));
   border-radius: var(--radius-xl);
   flex-wrap: wrap;
@@ -2831,7 +3061,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
 
 .checklist-cta--success {
   justify-content: center;
-  background: linear-gradient(135deg, var(--green-50) 0%, var(--white) 70%);
+  background: linear-gradient(135deg, var(--green-50) 0%, var(--color-surface) 70%);
   border-color: var(--green-400);
 }
 
@@ -2932,13 +3162,14 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-2xl);
-  box-shadow: 0 24px 48px -12px rgba(14, 14, 11, 0.22), 0 4px 16px rgba(14, 14, 11, 0.08);
+  box-shadow: var(--shadow-xl);
   background-color: var(--color-surface);
   color: var(--color-text);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .confirm-dialog::backdrop {
-  background-color: rgba(14, 14, 11, 0.55);
+  background-color: var(--color-scrim);
   backdrop-filter: blur(3px);
 }
 
@@ -3023,6 +3254,8 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   max-width: 32ch;
   margin-inline: auto;
 }
+
+:root[data-theme="dark"] .confirm-dialog__desc { color: var(--color-text-muted); }
 
 .confirm-dialog__actions {
   display: flex;
@@ -3119,13 +3352,17 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
 }
 
 .toast--info {
-  background-color: var(--tool-color, var(--color-primary));
+  background-color: var(--tool-color-lt, var(--color-primary-solid));
   color: var(--white);
 }
 
 .toast--success { background-color: var(--green-700);  color: var(--white); }
 .toast--warning { background-color: var(--amber-600);  color: var(--white); }
 .toast--danger  { background-color: var(--color-danger); color: var(--white); }
+
+/* Same fix as .btn--danger: pin the solid fill to a fixed safe red rather
+   than the dark-theme-brightened --color-danger. */
+:root[data-theme="dark"] .toast--danger { background-color: var(--red-600); }
 
 @media (max-width: 480px) {
   .toast-stack {

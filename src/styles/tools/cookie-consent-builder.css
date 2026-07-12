@@ -33,6 +33,17 @@
   z-index: 0;
 }
 
+/* Tighter, more opaque falloff for dark mode — see the equivalent
+   :root[data-theme="dark"] .wlc-hero::after comment. */
+:root[data-theme="dark"] .ccb-hero::after {
+  background: radial-gradient(
+    ellipse 88% 90% at 52% 50%,
+    color-mix(in srgb, var(--tool-color) 18%, transparent) 0%,
+    color-mix(in srgb, var(--tool-color-muted) 6%, transparent) 26%,
+    transparent 44%
+  );
+}
+
 .ccb-hero > * { position: relative; z-index: 1; }
 
 .ccb-hero__inner {
@@ -48,11 +59,12 @@
   width: 76px;
   height: 76px;
   flex-shrink: 0;
-  background-color: var(--white);
-  border: 1px solid var(--gray-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--tool-color);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccb-hero__content { flex: 1; min-width: 0; padding-top: var(--space-1); }
@@ -114,7 +126,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--gray-200);
+  background-color: var(--color-border-strong);
   color: var(--tool-color);
   flex-shrink: 0;
 }
@@ -167,6 +179,7 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccb-card__head {
@@ -465,7 +478,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--radius-full);
-  background-color: var(--gray-300);
+  background-color: var(--color-border-strong);
   transition: background-color 0.15s ease;
   pointer-events: none;
 }
@@ -681,12 +694,13 @@
   cursor: pointer;
 }
 
-.ccb-preview__restart:hover { color: var(--color-text); border-color: var(--gray-300); }
+.ccb-preview__restart:hover { color: var(--color-text); border-color: var(--color-border-strong); }
 
 .ccb-preview__stage {
   padding: var(--space-3);
   background:
     repeating-conic-gradient(var(--gray-100) 0% 25%, var(--white) 0% 50%) 0 0 / 16px 16px;
+  transition: background-color var(--transition-base);
 }
 
 .ccb-preview__chrome {
@@ -699,6 +713,7 @@
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   max-width: 100%;
   margin-inline: auto;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccb-preview__chrome span {
@@ -706,6 +721,7 @@
   height: 8px;
   border-radius: 50%;
   background-color: var(--gray-300);
+  transition: background-color var(--transition-base);
 }
 
 .ccb-preview__frame {
@@ -716,6 +732,31 @@
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   background-color: var(--white);
   margin-inline: auto;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+/* The browser-mockup "page canvas" the banner preview sits on top of —
+   originally kept fixed-light since it's meant to look like a generic
+   browser window, but that reads as a stray white slab on a dark page.
+   Give it a dark-safe mockup treatment instead of following the site's
+   exact surface tokens, so it still reads as "a webpage", just a dark one. */
+:root[data-theme="dark"] .ccb-preview__stage {
+  background:
+    repeating-conic-gradient(var(--dark-bg-subtle) 0% 25%, var(--dark-surface-raised) 0% 50%) 0 0 / 16px 16px;
+}
+
+:root[data-theme="dark"] .ccb-preview__chrome {
+  background-color: var(--dark-surface-raised);
+  border-color: var(--dark-border-strong);
+}
+
+:root[data-theme="dark"] .ccb-preview__chrome span {
+  background-color: var(--dark-border-strong);
+}
+
+:root[data-theme="dark"] .ccb-preview__frame {
+  background-color: var(--dark-surface);
+  border-color: var(--dark-border-strong);
 }
 
 .ccb-preview__stage--mobile .ccb-preview__chrome,
@@ -887,7 +928,7 @@
   justify-content: flex-end;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  background-color: var(--gray-50);
+  background-color: var(--color-bg-subtle);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -906,17 +947,21 @@
   cursor: pointer;
 }
 
-.ccb-copy-btn:hover, .ccb-zip-btn:hover { color: var(--color-text); border-color: var(--gray-300); }
+.ccb-copy-btn:hover, .ccb-zip-btn:hover { color: var(--color-text); border-color: var(--color-border-strong); }
 
 .ccb-copy-btn--copied { color: var(--color-success); border-color: var(--color-success); }
 
 .ccb-zip-btn {
-  background-color: var(--tool-color);
-  border-color: var(--tool-color);
+  background-color: var(--tool-color-lt, var(--color-primary-solid));
+  border-color: var(--tool-color-lt, var(--color-primary-solid));
   color: var(--white);
 }
 
-.ccb-zip-btn:hover { background-color: var(--tool-color-dark); border-color: var(--tool-color-dark); color: var(--white); }
+.ccb-zip-btn:hover {
+  background-color: var(--tool-color-dark-lt, var(--color-primary-solid-hover));
+  border-color: var(--tool-color-dark-lt, var(--color-primary-solid-hover));
+  color: var(--white);
+}
 
 .ccb-code-pre {
   margin: 0;
@@ -964,14 +1009,14 @@
   padding: var(--space-2) var(--space-4);
   border: none;
   border-radius: var(--radius-md);
-  background-color: var(--tool-color);
+  background-color: var(--tool-color-lt, var(--color-primary-solid));
   color: var(--white);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 
-.ccb-sticky-bar__btn:hover { background-color: var(--tool-color-dark); }
+.ccb-sticky-bar__btn:hover { background-color: var(--tool-color-dark-lt, var(--color-primary-solid-hover)); }
 
 .ccb-sticky-bar__btn--copied { background-color: var(--color-success); }
 
@@ -984,7 +1029,7 @@
 }
 
 .ccb-feature {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
@@ -992,6 +1037,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-3);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccb-feature__icon {
@@ -1020,7 +1066,7 @@
 
 .ccb-feature__desc {
   font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
-  color: var(--gray-600);
+  color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
 }
 
@@ -1039,12 +1085,13 @@
 
 .ccb-about,
 .ccb-related {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5) var(--space-6);
   min-width: 0;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccb-related {

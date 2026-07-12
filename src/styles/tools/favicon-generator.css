@@ -34,6 +34,17 @@
   z-index: 0;
 }
 
+/* Tighter, more opaque falloff for dark mode — see the equivalent
+   :root[data-theme="dark"] .wlc-hero::after comment. */
+:root[data-theme="dark"] .fg-hero::after {
+  background: radial-gradient(
+    ellipse 88% 90% at 52% 50%,
+    color-mix(in srgb, var(--tool-color) 18%, transparent) 0%,
+    color-mix(in srgb, var(--tool-color-muted) 6%, transparent) 26%,
+    transparent 44%
+  );
+}
+
 .fg-hero > * { position: relative; z-index: 1; }
 
 .fg-hero__inner {
@@ -49,11 +60,12 @@
   width: 76px;
   height: 76px;
   flex-shrink: 0;
-  background-color: var(--white);
-  border: 1px solid var(--gray-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--tool-color);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .fg-hero__content {
@@ -127,7 +139,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--gray-200);
+  background-color: var(--color-border);
   color: var(--tool-color);
   flex-shrink: 0;
 }
@@ -232,7 +244,7 @@
 }
 
 .fg-feature {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
@@ -240,6 +252,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-3);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .fg-feature__icon {
@@ -268,7 +281,7 @@
 
 .fg-feature__desc {
   font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
-  color: var(--gray-600);
+  color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
 }
 
@@ -291,12 +304,13 @@
 
 .fg-about,
 .fg-related {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5) var(--space-6);
   min-width: 0;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .fg-related {
@@ -530,8 +544,8 @@
   outline-offset: 2px;
 }
 
-.fg-btn--primary { background: var(--tool-color); color: var(--white); }
-.fg-btn--primary:hover { background: var(--tool-color-dark); }
+.fg-btn--primary { background: var(--tool-color-lt, var(--color-primary-solid)); color: var(--white); }
+.fg-btn--primary:hover { background: var(--tool-color-dark-lt, var(--color-primary-solid-hover)); }
 .fg-btn--primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .fg-btn--ghost {
@@ -642,9 +656,9 @@
   align-items: stretch;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--white);
+  background-color: var(--color-surface);
   overflow: hidden;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-base);
 }
 
 .fg-color-control:focus-within {
@@ -808,7 +822,7 @@
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  color: var(--gray-800);         /* base.css's generic `pre` rule assumes a dark background — override both */
+  color: var(--color-text);       /* base.css's generic `pre` rule assumes a dark background — override both; use the semantic token so this inverts correctly in dark mode */
   background: var(--color-bg);
   font-family: var(--font-mono);
   font-size: var(--text-sm);

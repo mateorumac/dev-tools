@@ -248,8 +248,13 @@ export default function GlobalSearch({ tools }: Props) {
                       className="search-result__icon"
                       style={
                         {
-                          "--tool-color": tool.accent.color,
-                          "--tool-color-subtle": tool.accent.subtle,
+                          // Separate -lt/-dt property names, resolved into the
+                          // theme-aware --tool-color* vars by .search-result__icon
+                          // in components.css — see CategoryGrid.tsx for why.
+                          "--tool-color-lt": tool.accent.color,
+                          "--tool-color-subtle-lt": tool.accent.subtle,
+                          "--tool-color-dt": tool.accent.darkTheme.color,
+                          "--tool-color-subtle-dt": tool.accent.darkTheme.subtle,
                         } as React.CSSProperties
                       }
                     >

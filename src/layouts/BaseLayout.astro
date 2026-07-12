@@ -22,7 +22,7 @@ const { title, description, canonical, ogImage, tool, isHome } = Astro.props;
 // here in BaseLayout, like ToastContainer, which sits outside ToolLayout's
 // own wrapper div.
 const accentVars = tool
-  ? `--tool-color: ${tool.accent.color}; --tool-color-subtle: ${tool.accent.subtle}; --tool-color-muted: ${tool.accent.muted}; --tool-color-dark: ${tool.accent.dark};`
+  ? `--tool-color-lt: ${tool.accent.color}; --tool-color-subtle-lt: ${tool.accent.subtle}; --tool-color-muted-lt: ${tool.accent.muted}; --tool-color-dark-lt: ${tool.accent.dark}; --tool-color-dt: ${tool.accent.darkTheme.color}; --tool-color-subtle-dt: ${tool.accent.darkTheme.subtle}; --tool-color-muted-dt: ${tool.accent.darkTheme.muted}; --tool-color-dark-dt: ${tool.accent.darkTheme.dark};`
   : undefined;
 ---
 
@@ -33,6 +33,20 @@ const accentVars = tool
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#F5F4F0" />
+    <script is:inline>
+      (function () {
+        var LIGHT = "#F5F4F0";
+        var DARK = "#0C0C0A";
+        var theme = "light";
+        try {
+          if (localStorage.getItem("theme") === "dark") theme = "dark";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? DARK : LIGHT);
+      })();
+    </script>
     <SEO
       title={title}
       description={description}

@@ -215,8 +215,12 @@ export function ComponentPromptGenerator() {
             {relatedTools.map(tool => (
               <a key={tool.slug} href={`/${tool.slug}`} className="cpg-related-item">
                 <span
-                  className="cpg-related-icon"
-                  style={{ backgroundColor: tool.accent.subtle, color: tool.accent.color }}
+                  className="cpg-related-icon related-icon"
+                  style={{
+                    "--tool-color-lt": tool.accent.color,
+                    "--tool-color-subtle-lt": tool.accent.subtle,
+                    "--tool-color-dt": tool.accent.darkTheme.color,
+                  } as React.CSSProperties}
                   aria-hidden="true"
                 >
                   {RELATED_ICONS[tool.slug] ?? null}

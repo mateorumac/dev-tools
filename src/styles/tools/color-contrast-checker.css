@@ -33,6 +33,17 @@
   z-index: 0;
 }
 
+/* Tighter, more opaque falloff for dark mode — see the equivalent
+   :root[data-theme="dark"] .wlc-hero::after comment. */
+:root[data-theme="dark"] .ccc-hero::after {
+  background: radial-gradient(
+    ellipse 88% 90% at 52% 50%,
+    color-mix(in srgb, var(--tool-color) 18%, transparent) 0%,
+    color-mix(in srgb, var(--tool-color-muted) 6%, transparent) 26%,
+    transparent 44%
+  );
+}
+
 .ccc-hero > * { position: relative; z-index: 1; }
 
 .ccc-hero__inner {
@@ -48,11 +59,12 @@
   width: 76px;
   height: 76px;
   flex-shrink: 0;
-  background-color: var(--white);
-  border: 1px solid var(--gray-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--tool-color);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccc-hero__content {
@@ -126,7 +138,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--gray-200);
+  background-color: var(--color-border);
   color: var(--tool-color);
   flex-shrink: 0;
 }
@@ -157,11 +169,12 @@
 /* ---- Card -------------------------------------------------------- */
 
 .ccc-card {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccc-card__head {
@@ -170,7 +183,7 @@
   justify-content: space-between;
   padding: 0 var(--space-5);
   border-bottom: 1px solid var(--color-border);
-  background-color: var(--white);
+  background-color: var(--color-surface);
 }
 
 .ccc-preview__head-title {
@@ -212,9 +225,9 @@
   align-items: stretch;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--white);
+  background-color: var(--color-surface);
   overflow: hidden;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-base);
 }
 
 .ccc-color-control:focus-within {
@@ -331,13 +344,13 @@
 
 .ccc-input:hover {
   border-color: var(--color-border-strong);
-  background-color: var(--white);
+  background-color: var(--color-surface);
 }
 
 .ccc-input:focus {
   outline: none;
   border-color: var(--tool-color);
-  background-color: var(--white);
+  background-color: var(--color-surface);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-color) 12%, transparent);
 }
 
@@ -385,7 +398,7 @@
 
 .ccc-swap-btn:hover {
   border-color: var(--tool-color);
-  background-color: color-mix(in srgb, var(--tool-color-subtle) 60%, var(--white));
+  background-color: color-mix(in srgb, var(--tool-color-subtle) 60%, var(--color-surface));
 }
 
 /* ---- Result card --------------------------------------------------- */
@@ -540,7 +553,7 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   color: var(--white);
-  background: var(--tool-color);
+  background: var(--tool-color-lt, var(--color-primary-solid));
   border: none;
   cursor: pointer;
   transition: background-color var(--transition-fast);
@@ -548,7 +561,7 @@
   line-height: 1;
 }
 
-.ccc-copy-btn:hover { background-color: var(--tool-color-dark); }
+.ccc-copy-btn:hover { background-color: var(--tool-color-dark-lt, var(--color-primary-solid-hover)); }
 
 .ccc-copy-btn--copied {
   background-color: var(--green-50);
@@ -798,7 +811,7 @@
 }
 
 .ccc-feature {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
@@ -806,6 +819,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-3);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccc-feature__icon {
@@ -834,7 +848,7 @@
 
 .ccc-feature__desc {
   font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
-  color: var(--gray-600);
+  color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
 }
 
@@ -848,12 +862,13 @@
 
 .ccc-about,
 .ccc-related {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5) var(--space-6);
   min-width: 0;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ccc-related {

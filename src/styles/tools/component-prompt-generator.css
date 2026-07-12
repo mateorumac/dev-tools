@@ -33,6 +33,17 @@
   z-index: 0;
 }
 
+/* Tighter, more opaque falloff for dark mode — see the equivalent
+   :root[data-theme="dark"] .wlc-hero::after comment. */
+:root[data-theme="dark"] .cpg-hero::after {
+  background: radial-gradient(
+    ellipse 88% 90% at 52% 50%,
+    color-mix(in srgb, var(--tool-color) 18%, transparent) 0%,
+    color-mix(in srgb, var(--tool-color-muted) 6%, transparent) 26%,
+    transparent 44%
+  );
+}
+
 .cpg-hero > * { position: relative; z-index: 1; }
 
 .cpg-hero__inner {
@@ -48,11 +59,12 @@
   width: 76px;
   height: 76px;
   flex-shrink: 0;
-  background-color: var(--white);
-  border: 1px solid var(--gray-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--tool-color);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .cpg-hero__content {
@@ -126,7 +138,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--gray-200);
+  background-color: var(--color-border);
   color: var(--tool-color);
   flex-shrink: 0;
 }
@@ -165,11 +177,12 @@
 /* ---- Card -------------------------------------------------------- */
 
 .cpg-card {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .cpg-card__head {
@@ -177,7 +190,7 @@
   align-items: stretch;
   padding: 0 var(--space-4);
   border-bottom: 1px solid var(--color-border);
-  background-color: var(--white);
+  background-color: var(--color-surface);
 }
 
 .cpg-output__head-title {
@@ -309,13 +322,13 @@
 
 .cpg-input:hover {
   border-color: var(--color-border-strong);
-  background-color: var(--white);
+  background-color: var(--color-surface);
 }
 
 .cpg-input:focus {
   outline: none;
   border-color: var(--tool-color);
-  background-color: var(--white);
+  background-color: var(--color-surface);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-color) 12%, transparent);
 }
 
@@ -336,13 +349,13 @@
 
 .cpg-textarea:hover {
   border-color: var(--color-border-strong);
-  background-color: var(--white);
+  background-color: var(--color-surface);
 }
 
 .cpg-textarea:focus {
   outline: none;
   border-color: var(--tool-color);
-  background-color: var(--white);
+  background-color: var(--color-surface);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-color) 12%, transparent);
 }
 
@@ -589,8 +602,8 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   line-height: 1.7;
-  color: var(--gray-800);
-  background-color: var(--gray-50);
+  color: var(--color-text);       /* base.css's generic `pre` rule assumes a dark background — override both; semantic tokens so this inverts correctly in dark mode */
+  background-color: var(--color-bg-subtle);
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
@@ -639,7 +652,7 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   color: var(--white);
-  background: var(--tool-color);
+  background: var(--tool-color-lt, var(--color-primary-solid));
   border: none;
   cursor: pointer;
   transition: background-color var(--transition-fast);
@@ -647,7 +660,7 @@
   line-height: 1;
 }
 
-.cpg-copy-btn:hover { background-color: var(--tool-color-dark); }
+.cpg-copy-btn:hover { background-color: var(--tool-color-dark-lt, var(--color-primary-solid-hover)); }
 
 .cpg-copy-btn--copied {
   background-color: var(--green-50);
@@ -664,7 +677,7 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-text-muted);
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
@@ -687,7 +700,7 @@
   left: 0;
   right: 0;
   z-index: var(--z-sticky);
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: color-mix(in srgb, var(--color-surface) 95%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--color-border);
@@ -695,6 +708,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .cpg-sticky-bar__score {
@@ -707,7 +721,7 @@
   align-items: center;
   gap: var(--space-2);
   padding: 0.5rem var(--space-4);
-  background-color: var(--tool-color);
+  background-color: var(--tool-color-lt, var(--color-primary-solid));
   color: var(--white);
   border: none;
   border-radius: var(--radius-full);
@@ -718,7 +732,7 @@
   line-height: 1;
 }
 
-.cpg-sticky-bar__copy:hover { background-color: var(--tool-color-dark); }
+.cpg-sticky-bar__copy:hover { background-color: var(--tool-color-dark-lt, var(--color-primary-solid-hover)); }
 
 .cpg-sticky-bar__copy:disabled {
   opacity: 0.5;
@@ -740,7 +754,7 @@
 }
 
 .cpg-feature {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
@@ -748,6 +762,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-3);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .cpg-feature__icon {
@@ -776,7 +791,7 @@
 
 .cpg-feature__desc {
   font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
-  color: var(--gray-600);
+  color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
 }
 
@@ -790,12 +805,13 @@
 
 .cpg-about,
 .cpg-related {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5) var(--space-6);
   min-width: 0;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .cpg-related {

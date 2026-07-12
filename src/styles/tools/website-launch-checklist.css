@@ -33,6 +33,19 @@
   z-index: 0;
 }
 
+/* Tighter, more opaque falloff for dark mode so the radial fade fully
+   completes before it reaches the box edge — the same low-alpha spread
+   used in light mode leaves a faint but visible ring/edge against a
+   near-black page. */
+:root[data-theme="dark"] .wlc-hero::after {
+  background: radial-gradient(
+    ellipse 88% 90% at 52% 50%,
+    color-mix(in srgb, var(--tool-color) 18%, transparent) 0%,
+    color-mix(in srgb, var(--tool-color-muted) 6%, transparent) 26%,
+    transparent 44%
+  );
+}
+
 .wlc-hero > * { position: relative; z-index: 1; }
 
 .wlc-hero__inner {
@@ -48,11 +61,12 @@
   width: 76px;
   height: 76px;
   flex-shrink: 0;
-  background-color: var(--white);
-  border: 1px solid var(--gray-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--tool-color);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .wlc-hero__content {
@@ -126,7 +140,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--gray-200);
+  background-color: var(--color-border-strong);
   color: var(--tool-color);
   flex-shrink: 0;
 }
@@ -182,7 +196,7 @@
 }
 
 .wlc-feature {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
@@ -190,6 +204,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-3);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .wlc-feature__icon {
@@ -202,6 +217,14 @@
   background-color: var(--tool-color-subtle);
   color: var(--tool-color);
   flex-shrink: 0;
+  transition: background-color var(--transition-base);
+}
+
+/* Same neutral-grey + slight tool-color wash used by .related-icon in
+   components.css — a fully saturated tinted chip reads as a broken/washed
+   white sticker on a dark card, this reads as a distinct icon slot instead. */
+:root[data-theme="dark"] .wlc-feature__icon {
+  background-color: color-mix(in srgb, var(--tool-color) 18%, var(--color-border-strong));
 }
 
 .wlc-feature__body {
@@ -218,7 +241,7 @@
 
 .wlc-feature__desc {
   font-size: 0.75rem;
-  color: var(--gray-600);
+  color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -245,12 +268,13 @@
 
 .wlc-about,
 .wlc-related {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5) var(--space-6);
   min-width: 0;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .wlc-related {

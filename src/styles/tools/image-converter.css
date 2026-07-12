@@ -34,6 +34,20 @@
   z-index: 0;
 }
 
+/* Low-alpha teal-over-white reads as a soft tint in light mode, but the
+   same low-alpha wash over near-black just looks like a flat, murky
+   rectangle instead of a glow — needs real brightness, not translucency. */
+:root[data-theme="dark"] .ic-hero::after {
+  /* Tighter falloff than the light-mode version — see the equivalent
+     :root[data-theme="dark"] .hero::after comment in components.css. */
+  background: radial-gradient(
+    ellipse 88% 90% at 52% 50%,
+    rgba(45, 212, 191, 0.18) 0%,
+    rgba(45, 212, 191, 0.06) 26%,
+    transparent 44%
+  );
+}
+
 .ic-hero > * {
   position: relative;
   z-index: 1;
@@ -52,11 +66,12 @@
   width: 76px;
   height: 76px;
   flex-shrink: 0;
-  background-color: var(--white);
-  border: 1px solid var(--gray-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--color-primary);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ic-hero__content {
@@ -87,9 +102,9 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 10px;
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
   color: var(--color-primary);
-  border: 1px solid var(--teal-200);
+  border: 1px solid var(--tool-color-muted);
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
@@ -130,7 +145,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--gray-200);
+  background-color: var(--color-border);
   color: var(--color-primary);
   flex-shrink: 0;
 }
@@ -163,11 +178,12 @@
 /* ---- Card -------------------------------------------------------- */
 
 .ic-card {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--space-6);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ic-card__head {
@@ -197,7 +213,7 @@
   cursor: pointer;
   position: relative;
   transition: background-color var(--transition-fast);
-  background-color: var(--gray-50);
+  background-color: var(--color-bg-subtle);
 }
 
 /* SVG dashed border — full control over dash length & gap */
@@ -214,7 +230,7 @@
 
 .ic-upload-zone:hover,
 .ic-upload-zone--over {
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
 }
 
 .ic-upload-zone:hover::before,
@@ -240,13 +256,13 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
   color: var(--color-primary);
   margin-bottom: var(--space-2);
 }
 
 .ic-upload-zone--over .ic-upload-icon {
-  background-color: var(--teal-200);
+  background-color: var(--tool-color-muted);
 }
 
 .ic-upload-title {
@@ -275,7 +291,7 @@
   padding: 6px var(--space-3);
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-md);
-  background: var(--teal-50);
+  background: var(--tool-color-subtle);
   color: var(--color-primary);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -284,7 +300,7 @@
 }
 
 .ic-choose-btn:hover {
-  background-color: var(--teal-100);
+  background-color: var(--tool-color-muted);
 }
 
 .ic-choose-btn:active {
@@ -306,7 +322,7 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: var(--color-text-muted);
-  background-color: var(--gray-100);
+  background-color: var(--color-bg);
   border: none;
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -315,7 +331,7 @@
 }
 
 .ic-clear-btn:hover {
-  background-color: var(--gray-200);
+  background-color: var(--color-border);
   color: var(--color-text);
 }
 
@@ -349,11 +365,11 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: var(--gray-100);
+  background-color: var(--color-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gray-400);
+  color: var(--color-text-subtle);
   margin-bottom: var(--space-1);
 }
 
@@ -381,7 +397,7 @@
   border-radius: var(--radius-md);
   flex-shrink: 0;
   border: 1px solid var(--color-border);
-  background-color: var(--gray-100);
+  background-color: var(--color-bg);
 }
 
 .ic-file-info {
@@ -417,7 +433,7 @@
 .ic-file-badge {
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  color: var(--gray-500);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   letter-spacing: 0.03em;
   min-width: 36px;
@@ -426,7 +442,7 @@
 
 .ic-file-pct {
   font-size: var(--text-sm);
-  color: var(--gray-500);
+  color: var(--color-text-muted);
   font-weight: var(--weight-medium);
   min-width: 36px;
   text-align: right;
@@ -441,15 +457,15 @@
   border-radius: 50%;
   border: none;
   background: none;
-  color: var(--gray-400);
+  color: var(--color-text-subtle);
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .ic-file-remove:hover {
-  background-color: var(--gray-100);
-  color: var(--gray-700);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text);
 }
 
 .ic-file-remove:active {
@@ -492,10 +508,10 @@
 
 .ic-format-btn {
   padding: 11px 0;
-  border: 1.5px solid var(--gray-200);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--white);
-  color: var(--gray-600);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   cursor: pointer;
@@ -516,7 +532,7 @@
 }
 
 .ic-format-btn--active {
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
   border-color: var(--color-primary);
   color: var(--color-primary);
   font-weight: var(--weight-semibold);
@@ -576,8 +592,8 @@
     to right,
     var(--color-primary) 0%,
     var(--color-primary) var(--range-val, 80%),
-    var(--gray-200) var(--range-val, 80%),
-    var(--gray-200) 100%
+    var(--color-border) var(--range-val, 80%),
+    var(--color-border) 100%
   );
 }
 
@@ -586,7 +602,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--white);
+  background: var(--color-surface);
   border: 2px solid var(--color-primary);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   cursor: pointer;
@@ -596,7 +612,7 @@
 .ic-range::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: var(--gray-200);
+  background: var(--color-border);
 }
 
 .ic-range::-moz-range-progress {
@@ -609,7 +625,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--white);
+  background: var(--color-surface);
   border: 2px solid var(--color-primary);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   cursor: pointer;
@@ -622,8 +638,9 @@
   flex-shrink: 0;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--white);
+  background: var(--color-surface);
   overflow: hidden;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ic-quality-input {
@@ -653,7 +670,7 @@
   align-self: stretch;
   display: flex;
   align-items: center;
-  background-color: var(--gray-100);
+  background-color: var(--color-bg);
   border-left: 1.5px solid var(--color-border);
 }
 
@@ -672,7 +689,7 @@
   border-radius: var(--radius-full);
   border: none;
   cursor: pointer;
-  background-color: var(--gray-200);
+  background-color: var(--color-border);
   padding: 0;
   transition: background-color var(--transition-base);
   flex-shrink: 0;
@@ -683,11 +700,11 @@
 }
 
 .ic-toggle:hover:not(.ic-toggle--on) {
-  background-color: var(--gray-300);
+  background-color: var(--color-border-strong);
 }
 
 .ic-toggle--on:hover {
-  background-color: var(--teal-800);
+  background-color: color-mix(in srgb, var(--color-primary) 85%, black);
 }
 
 .ic-toggle__thumb {
@@ -697,7 +714,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--white);
+  background: var(--color-surface);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   transition: transform var(--transition-base);
 }
@@ -733,7 +750,7 @@
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   color: var(--color-text);
-  background: var(--white);
+  background: var(--color-surface);
   appearance: textfield;
   -moz-appearance: textfield;
 }
@@ -757,8 +774,8 @@
   height: 28px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--color-border);
-  background: var(--white);
-  color: var(--gray-400);
+  background: var(--color-surface);
+  color: var(--color-text-subtle);
   cursor: pointer;
   flex-shrink: 0;
   margin-bottom: 2px;
@@ -768,7 +785,7 @@
 .ic-link-btn--locked {
   border-color: var(--color-primary);
   color: var(--color-primary);
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
 }
 
 /* Options / Checkboxes */
@@ -796,11 +813,11 @@
   min-width: 15px;
   max-width: 15px;
   height: 15px;
-  border: 1px solid var(--gray-300);
+  border: 1px solid var(--color-border-strong);
   border-radius: 3px;
   cursor: pointer;
   flex-shrink: 0;
-  background-color: var(--white);
+  background-color: var(--color-surface);
   padding: 0;
   transition:
     background-color var(--transition-fast),
@@ -827,7 +844,7 @@
   justify-content: space-between;
   width: 100%;
   padding: var(--space-3) var(--space-4);
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   color: var(--white);
   border: none;
   border-radius: var(--radius-lg);
@@ -839,7 +856,7 @@
 }
 
 .ic-convert-btn:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-primary-solid-hover);
   box-shadow: 0 2px 8px rgba(15, 118, 110, 0.35);
 }
 
@@ -854,7 +871,7 @@
 }
 
 .ic-convert-btn--done {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
 }
 
 @keyframes ic-spin {
@@ -913,11 +930,12 @@
 .ic-preview__nav {
   display: inline-flex;
   align-items: center;
-  background: var(--white);
+  background: var(--color-surface);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-full);
   overflow: hidden;
   flex-shrink: 0;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ic-preview__nav-btn {
@@ -928,13 +946,13 @@
   height: 30px;
   border: none;
   background: transparent;
-  color: var(--gray-500);
+  color: var(--color-text-muted);
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .ic-preview__nav-btn:hover:not(:disabled) {
-  background-color: var(--gray-50);
+  background-color: var(--color-bg-subtle);
   color: var(--color-text);
 }
 
@@ -969,11 +987,11 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: var(--gray-100);
+  background-color: var(--color-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gray-300);
+  color: var(--color-text-subtle);
   margin-bottom: var(--space-1);
 }
 
@@ -1049,7 +1067,7 @@
 }
 
 .ic-sep {
-  color: var(--gray-300);
+  color: var(--color-text-subtle);
   font-size: var(--text-sm);
 }
 
@@ -1098,7 +1116,7 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  background-color: var(--gray-50);
+  background-color: var(--color-bg-subtle);
   min-height: 230px;
   /* button resets */
   appearance: none;
@@ -1109,7 +1127,7 @@
 }
 
 .ic-pane-image:hover {
-  border-color: var(--gray-300);
+  border-color: var(--color-border-strong);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--gray-400) 10%, transparent);
 }
 
@@ -1279,7 +1297,7 @@
 }
 
 .ic-feature {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
@@ -1287,6 +1305,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-3);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ic-feature__icon {
@@ -1296,7 +1315,7 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
   color: var(--color-primary);
   flex-shrink: 0;
 }
@@ -1315,7 +1334,7 @@
 
 .ic-feature__desc {
   font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
-  color: var(--gray-600);
+  color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
 }
 
@@ -1329,12 +1348,13 @@
 
 .ic-about,
 .ic-related {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5) var(--space-6);
   min-width: 0; /* prevent grid items from overflowing their track */
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .ic-related {
@@ -1381,9 +1401,9 @@
   display: inline-flex;
   align-items: center;
   padding: 3px var(--space-3);
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
   color: var(--color-primary);
-  border: 1px solid color-mix(in srgb, var(--teal-100) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tool-color-muted) 40%, transparent);
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
@@ -1425,7 +1445,7 @@
 }
 
 .ic-related-item:hover {
-  background-color: var(--gray-50);
+  background-color: var(--color-bg-subtle);
 }
 
 .ic-related-icon {
@@ -1461,7 +1481,7 @@
 }
 
 .ic-related-arrow {
-  color: var(--gray-500);
+  color: var(--color-text-muted);
   flex-shrink: 0;
   transition: color var(--transition-fast), transform var(--transition-fast);
 }
@@ -1493,10 +1513,10 @@
 
 .ic-preset-btn {
   padding: 5px 10px;
-  border: 1.5px solid var(--gray-200);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--white);
-  color: var(--gray-600);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   cursor: pointer;
@@ -1513,7 +1533,7 @@
 
 .ic-preset-btn--active {
   border-color: var(--color-primary);
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
   color: var(--color-primary);
   font-weight: var(--weight-semibold);
 }
@@ -1549,7 +1569,7 @@
 
 .ic-status--done {
   color: var(--color-primary);
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
 }
 
 .ic-status--error {
@@ -1573,9 +1593,9 @@
   align-items: center;
   gap: var(--space-1);
   padding: 3px 9px;
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
   color: var(--color-primary);
-  border: 1px solid var(--teal-200);
+  border: 1px solid var(--tool-color-muted);
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
@@ -1875,7 +1895,7 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: var(--white);
+  background: var(--color-surface);
   color: var(--color-primary);
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
   animation: ic-bounce 0.5s ease;
@@ -1906,7 +1926,7 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  background: var(--gray-100);
+  background: var(--color-bg);
   user-select: none;
   touch-action: none;
 }
@@ -2013,21 +2033,22 @@
     position: sticky;
     bottom: var(--space-4);
     z-index: 100;
-    background: var(--white);
+    background: var(--color-surface);
     border: 1.5px solid var(--color-border);
     border-radius: var(--radius-xl);
     padding: var(--space-3) var(--space-4);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.08);
+    box-shadow: var(--shadow-lg);
     margin-top: var(--space-4);
+    transition: background-color var(--transition-base), border-color var(--transition-base);
   }
 }
 
 .ic-sticky-bar__clear {
   padding: 8px 12px;
-  border: 1.5px solid var(--gray-200);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--white);
-  color: var(--gray-600);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   cursor: pointer;
@@ -2036,7 +2057,7 @@
 }
 
 .ic-sticky-bar__clear:hover:not(:disabled) {
-  background-color: var(--gray-100);
+  background-color: var(--color-bg);
 }
 
 .ic-sticky-bar__clear:disabled {
@@ -2060,7 +2081,7 @@
   justify-content: center;
   gap: var(--space-2);
   padding: 8px 16px;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   color: var(--white);
   border: none;
   border-radius: var(--radius-md);
@@ -2073,7 +2094,7 @@
 }
 
 .ic-sticky-bar__primary:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-primary-solid-hover);
 }
 
 .ic-sticky-bar__primary:disabled {
@@ -2088,7 +2109,7 @@
 /* ---- Active queue item ------------------------------------------- */
 
 .ic-file-item--active {
-  background-color: var(--teal-50);
+  background-color: var(--tool-color-subtle);
 }
 
 .ic-file-item--active .ic-file-name {
@@ -2103,7 +2124,7 @@
 }
 
 .ic-file-item:hover:not(.ic-file-item--active) {
-  background-color: var(--gray-50);
+  background-color: var(--color-bg-subtle);
 }
 
 /* ---- Toast (success notification) -------------------------------- */
@@ -2148,7 +2169,7 @@
   font-weight: var(--weight-medium);
   color: var(--color-text-muted);
   padding: 2px 7px;
-  background-color: var(--gray-100);
+  background-color: var(--color-bg);
   border-radius: var(--radius-full);
 }
 

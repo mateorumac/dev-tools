@@ -28,8 +28,13 @@ const cardClass = [
   wide && !featured ? "bento-card--wide" : "",
 ].filter(Boolean).join(" ");
 
-// Inline CSS vars so the cascade colours icons, labels, badges, and hover states
-const accentVars = `--tool-color: ${tool.accent.color}; --tool-color-subtle: ${tool.accent.subtle}; --tool-color-muted: ${tool.accent.muted}; --tool-color-dark: ${tool.accent.dark};`;
+// Inline CSS vars so the cascade colours icons, labels, badges, and hover states.
+// Light/dark values go on separate -lt/-dt property names (not --tool-color
+// itself) because inline styles always win over stylesheet rules for the SAME
+// property — the theme-aware --tool-color* vars .bento-card actually consumes
+// are resolved from these in components.css, where a :root[data-theme="dark"]
+// selector can out-specificity the light default.
+const accentVars = `--tool-color-lt: ${tool.accent.color}; --tool-color-subtle-lt: ${tool.accent.subtle}; --tool-color-muted-lt: ${tool.accent.muted}; --tool-color-dark-lt: ${tool.accent.dark}; --tool-color-dt: ${tool.accent.darkTheme.color}; --tool-color-subtle-dt: ${tool.accent.darkTheme.subtle}; --tool-color-muted-dt: ${tool.accent.darkTheme.muted}; --tool-color-dark-dt: ${tool.accent.darkTheme.dark};`;
 ---
 
 {isLive ? (

@@ -1,17 +1,50 @@
 import type { Tool, ToolAccent, ToolCategory } from "@/types";
 
 // Per-tool accent palettes — all at ~700 tone (restrained, not saturated)
+// Each hue also carries a hand-tuned `darkTheme` counterpart: brighter for
+// text/icon legibility on dark surfaces, with its own tinted-dark background
+// and border tones — not a single blanket lighten formula applied to all ten.
 const accents: Record<string, ToolAccent> = {
-  teal:   { color: "#0F766E", subtle: "#F0FDFA", muted: "#99F6E4", dark: "#115E59" },
-  purple: { color: "#7E22CE", subtle: "#FAF5FF", muted: "#E9D5FF", dark: "#6B21A8" },
-  orange: { color: "#C2410C", subtle: "#FFF7ED", muted: "#FED7AA", dark: "#9A3412" },
-  blue:   { color: "#1D4ED8", subtle: "#EFF6FF", muted: "#BFDBFE", dark: "#1E40AF" },
-  green:  { color: "#047857", subtle: "#ECFDF5", muted: "#A7F3D0", dark: "#065F46" },
-  amber:  { color: "#B45309", subtle: "#FFFBEB", muted: "#FDE68A", dark: "#92400E" },
-  rose:   { color: "#BE123C", subtle: "#FFF1F2", muted: "#FECDD3", dark: "#9F1239" },
-  indigo: { color: "#4338CA", subtle: "#EEF2FF", muted: "#C7D2FE", dark: "#3730A3" },
-  cyan:   { color: "#0E7490", subtle: "#ECFEFF", muted: "#A5F3FC", dark: "#155E75" },
-  fuchsia:{ color: "#A21CAF", subtle: "#FDF4FF", muted: "#F5D0FE", dark: "#86198F" },
+  teal: {
+    color: "#0F766E", subtle: "#F0FDFA", muted: "#99F6E4", dark: "#115E59",
+    darkTheme: { color: "#2DD4BF", subtle: "#0F2622", muted: "#0F766E", dark: "#5EEAD4" },
+  },
+  purple: {
+    color: "#7E22CE", subtle: "#FAF5FF", muted: "#E9D5FF", dark: "#6B21A8",
+    darkTheme: { color: "#C084FC", subtle: "#2B1642", muted: "#7E22CE", dark: "#D8B4FE" },
+  },
+  orange: {
+    color: "#C2410C", subtle: "#FFF7ED", muted: "#FED7AA", dark: "#9A3412",
+    darkTheme: { color: "#FB923C", subtle: "#3A1B0C", muted: "#C2410C", dark: "#FDBA74" },
+  },
+  blue: {
+    color: "#1D4ED8", subtle: "#EFF6FF", muted: "#BFDBFE", dark: "#1E40AF",
+    darkTheme: { color: "#60A5FA", subtle: "#132244", muted: "#1D4ED8", dark: "#93C5FD" },
+  },
+  green: {
+    color: "#047857", subtle: "#ECFDF5", muted: "#A7F3D0", dark: "#065F46",
+    darkTheme: { color: "#34D399", subtle: "#0B2A20", muted: "#047857", dark: "#6EE7B7" },
+  },
+  amber: {
+    color: "#B45309", subtle: "#FFFBEB", muted: "#FDE68A", dark: "#92400E",
+    darkTheme: { color: "#FBBF24", subtle: "#3A2607", muted: "#B45309", dark: "#FCD34D" },
+  },
+  rose: {
+    color: "#BE123C", subtle: "#FFF1F2", muted: "#FECDD3", dark: "#9F1239",
+    darkTheme: { color: "#FB7185", subtle: "#3A0F1A", muted: "#BE123C", dark: "#FDA4AF" },
+  },
+  indigo: {
+    color: "#4338CA", subtle: "#EEF2FF", muted: "#C7D2FE", dark: "#3730A3",
+    darkTheme: { color: "#818CF8", subtle: "#1E1B4B", muted: "#4338CA", dark: "#A5B4FC" },
+  },
+  cyan: {
+    color: "#0E7490", subtle: "#ECFEFF", muted: "#A5F3FC", dark: "#155E75",
+    darkTheme: { color: "#22D3EE", subtle: "#0B2B33", muted: "#0E7490", dark: "#67E8F9" },
+  },
+  fuchsia: {
+    color: "#A21CAF", subtle: "#FDF4FF", muted: "#F5D0FE", dark: "#86198F",
+    darkTheme: { color: "#E879F9", subtle: "#3B0F3E", muted: "#A21CAF", dark: "#F0ABFC" },
+  },
 };
 
 export const tools: Tool[] = [

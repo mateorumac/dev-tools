@@ -23,24 +23,74 @@ import { tools } from "@/data/tools";
       <!-- Centre: Search -->
       <GlobalSearch tools={tools} client:load />
 
-      <!-- Right: Buy Me a Coffee CTA -->
-      <a
-        href="https://ko-fi.com/mateorumac"
-        class="site-header__cta"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Buy me a coffee"
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-            d="M18 8h1a4 4 0 0 1 0 8h-1"/>
-          <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-            d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/>
-          <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M6 1v3M10 1v3M14 1v3"/>
-        </svg>
-        <span class="site-header__cta-label">Buy me a coffee</span>
-      </a>
+      <!-- Right: theme toggle + Buy Me a Coffee CTA -->
+      <div class="site-header__right">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark theme"
+        >
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M12 2.5v2.5M12 19v2.5M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2.5 12H5M19 12h2.5M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"
+              stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"
+              stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <a
+          href="https://ko-fi.com/mateorumac"
+          class="site-header__cta"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Buy me a coffee"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+              d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+            <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+              d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/>
+            <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M6 1v3M10 1v3M14 1v3"/>
+          </svg>
+          <span class="site-header__cta-label">Buy me a coffee</span>
+        </a>
+      </div>
 
     </div>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    var LIGHT = "#F5F4F0";
+    var DARK = "#0C0C0A";
+
+    function sync() {
+      var theme = document.documentElement.getAttribute("data-theme") || "light";
+      btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      btn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+
+    sync();
+
+    btn.addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-theme") || "light";
+      var next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", next === "dark" ? DARK : LIGHT);
+      sync();
+      window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: next } }));
+    });
+  })();
+</script>

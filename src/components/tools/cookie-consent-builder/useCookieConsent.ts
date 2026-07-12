@@ -83,11 +83,38 @@ export function useCookieConsent(): UseCookieConsentReturn {
     return () => clearTimeout(timer);
   }, [settings]);
 
+  // The preview iframe is a separate HTML document (see templates/index.ts)
+  // that doesn't inherit the parent page's CSS, so its own "Your website"
+  // mockup needs the site's current theme passed in explicitly.
+  //
+  // Starts `false` unconditionally (not read from document.documentElement)
+  // because the server always pre-renders as light — it has no way to know
+  // the visitor's theme at render time. Reading the real value in the
+  // useState initializer would make the client's first render disagree
+  // with the server-rendered HTML; React's hydration then leaves the
+  // (wrong) server-rendered iframe srcdoc in place, only correcting once
+  // some other state change forces a re-render — which is exactly the
+  // "shows light until I toggle the theme twice" bug this avoids.
+  // The effect below corrects it once, right after mount, and also
+  // listens for the navbar toggle's `themechange` event so the mockup
+  // re-colors live if the user flips the toggle while this tool is open.
+  const [siteIsDark, setSiteIsDark] = useState(false);
+
+  useEffect(() => {
+    setSiteIsDark(document.documentElement.getAttribute('data-theme') === 'dark');
+    const handleThemeChange = (e: Event) => {
+      const theme = (e as CustomEvent<{ theme: string }>).detail?.theme;
+      setSiteIsDark(theme === 'dark');
+    };
+    window.addEventListener('themechange', handleThemeChange);
+    return () => window.removeEventListener('themechange', handleThemeChange);
+  }, []);
+
   const output = useMemo(() => buildOutput(settings), [settings]);
   const compliance = useMemo(() => computeCompliance(settings), [settings]);
   const previewSrcdoc = useMemo(
-    () => buildPreviewSrcdoc(buildOutput(debouncedSettings).js, previewState),
-    [debouncedSettings, previewState],
+    () => buildPreviewSrcdoc(buildOutput(debouncedSettings).js, previewState, siteIsDark),
+    [debouncedSettings, previewState, siteIsDark],
   );
 
   const setField = useCallback(<K extends keyof CcSettings>(key: K, value: CcSettings[K]) => {

@@ -42,12 +42,21 @@ function ToolIconSvg({ icon, size }: { icon: string; size: number }) {
   );
 }
 
+// Light/dark values are set on separate custom-property names (not
+// --tool-color itself) because inline styles always win over stylesheet
+// rules for the SAME property — the theme-aware --tool-color* vars actually
+// consumed by .bento-card are resolved from these in components.css, where
+// a :root[data-theme="dark"] selector can out-specificity the light default.
 function accentVars(tool: Tool): React.CSSProperties {
   return {
-    "--tool-color": tool.accent.color,
-    "--tool-color-subtle": tool.accent.subtle,
-    "--tool-color-muted": tool.accent.muted,
-    "--tool-color-dark": tool.accent.dark,
+    "--tool-color-lt": tool.accent.color,
+    "--tool-color-subtle-lt": tool.accent.subtle,
+    "--tool-color-muted-lt": tool.accent.muted,
+    "--tool-color-dark-lt": tool.accent.dark,
+    "--tool-color-dt": tool.accent.darkTheme.color,
+    "--tool-color-subtle-dt": tool.accent.darkTheme.subtle,
+    "--tool-color-muted-dt": tool.accent.darkTheme.muted,
+    "--tool-color-dark-dt": tool.accent.darkTheme.dark,
   } as React.CSSProperties;
 }
 

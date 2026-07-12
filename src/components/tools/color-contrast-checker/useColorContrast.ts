@@ -1,5 +1,5 @@
-import { useState, useCallback, useMemo } from 'react';
-import { DEFAULT_FIELDS, evaluate, buildSummary, type ContrastFields } from './logic';
+import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
+import { DEFAULT_FIELDS, DEFAULT_FIELDS_DARK, evaluate, buildSummary, type ContrastFields } from './logic';
 
 function encodeState(fields: ContrastFields): string {
   try { return btoa(encodeURIComponent(JSON.stringify(fields))); } catch { return ''; }
@@ -17,6 +17,14 @@ function decodeState(hash: string): ContrastFields | null {
 }
 
 export function useColorContrast() {
+  // The server has no way to know the visitor's theme at render time, so it
+  // always pre-renders DEFAULT_FIELDS. Computing the dark variant here in
+  // the lazy initializer would make the client's first render disagree with
+  // the server-rendered HTML — React's hydration then keeps the (wrong)
+  // server-rendered style on plain DOM nodes like the preview stage, even
+  // though controlled `<input>` values get force-synced and look correct.
+  // Deferring the theme swap to an effect below keeps server/client's first
+  // render identical, so hydration matches and nothing gets stuck.
   const [fields, setFields] = useState<ContrastFields>(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
       const decoded = decodeState(window.location.hash);
@@ -24,6 +32,17 @@ export function useColorContrast() {
     }
     return DEFAULT_FIELDS;
   });
+
+  const hasAppliedThemeDefault = useRef(false);
+  useEffect(() => {
+    if (hasAppliedThemeDefault.current) return;
+    hasAppliedThemeDefault.current = true;
+    const hadSavedState = typeof window !== 'undefined' && !!window.location.hash;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (!hadSavedState && isDark) {
+      setFields(DEFAULT_FIELDS_DARK);
+    }
+  }, []);
 
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
 

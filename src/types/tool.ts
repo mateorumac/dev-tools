@@ -15,11 +15,18 @@ export interface ToolSEO {
   ogImage?: string;
 }
 
-export interface ToolAccent {
-  color: string;   // main accent, e.g. "#0F766E"
-  subtle: string;  // very-light tint for backgrounds, e.g. "#F0FDFA"
-  muted: string;   // light version for borders, e.g. "#99F6E4"
-  dark: string;    // darker hover tone, e.g. "#115E59"
+export interface ToolAccentTheme {
+  color: string;   // main accent — text/icon/border tone
+  subtle: string;  // tinted background for badges/chips/gradients
+  muted: string;   // border/ring tone
+  dark: string;    // hover/emphasis tone
+}
+
+export interface ToolAccent extends ToolAccentTheme {
+  // Light-theme values live on the base fields above (color/subtle/muted/dark)
+  // for backwards compatibility with every existing usage. `darkTheme` carries
+  // the hand-tuned dark-mode counterpart of the same accent hue.
+  darkTheme: ToolAccentTheme;
 }
 
 export interface Tool {

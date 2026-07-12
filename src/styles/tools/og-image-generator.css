@@ -34,6 +34,17 @@
   z-index: 0;
 }
 
+/* Tighter, more opaque falloff for dark mode — see the equivalent
+   :root[data-theme="dark"] .wlc-hero::after comment. */
+:root[data-theme="dark"] .og-hero::after {
+  background: radial-gradient(
+    ellipse 88% 90% at 52% 50%,
+    color-mix(in srgb, var(--tool-color) 18%, transparent) 0%,
+    color-mix(in srgb, var(--tool-color-muted) 6%, transparent) 26%,
+    transparent 44%
+  );
+}
+
 .og-hero > * { position: relative; z-index: 1; }
 
 .og-hero__inner {
@@ -49,11 +60,12 @@
   width: 76px;
   height: 76px;
   flex-shrink: 0;
-  background-color: var(--white);
-  border: 1px solid var(--gray-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--tool-color);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .og-hero__content {
@@ -127,7 +139,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--gray-200);
+  background-color: var(--color-border-strong);
   color: var(--tool-color);
   flex-shrink: 0;
 }
@@ -183,7 +195,7 @@
 }
 
 .og-feature {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
@@ -191,6 +203,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-3);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .og-feature__icon {
@@ -219,7 +232,7 @@
 
 .og-feature__desc {
   font-size: 0.75rem; /* 12px — between text-xs (11px) and text-sm (13px) */
-  color: var(--gray-600);
+  color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
 }
 
@@ -242,12 +255,13 @@
 
 .og-about,
 .og-related {
-  background: var(--white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5) var(--space-6);
   min-width: 0;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .og-related {
@@ -439,8 +453,8 @@
   outline-offset: 2px;
 }
 
-.og-btn--primary { background: var(--tool-color); color: var(--white); }
-.og-btn--primary:hover { background: var(--tool-color-dark); }
+.og-btn--primary { background: var(--tool-color-lt, var(--color-primary-solid)); color: var(--white); }
+.og-btn--primary:hover { background: var(--tool-color-dark-lt, var(--color-primary-solid-hover)); }
 .og-btn--primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .og-btn--ghost {
@@ -591,8 +605,8 @@
     to right,
     var(--tool-color) 0%,
     var(--tool-color) var(--range-val, 50%),
-    var(--gray-200) var(--range-val, 50%),
-    var(--gray-200) 100%
+    var(--color-border) var(--range-val, 50%),
+    var(--color-border) 100%
   );
 }
 
@@ -611,7 +625,7 @@
 .og-range::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: var(--gray-200);
+  background: var(--color-border);
 }
 
 .og-range::-moz-range-progress {
@@ -1036,7 +1050,7 @@
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  color: var(--gray-800);         /* base.css's generic `pre` rule assumes a dark background — override both */
+  color: var(--color-text);       /* base.css's generic `pre` rule assumes a dark background — use a theme-aware text color so it still inverts correctly against --color-bg in dark mode */
   background: var(--color-bg);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
