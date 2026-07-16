@@ -1,0 +1,267 @@
+---
+import { GA_MEASUREMENT_ID, ANALYTICS_CONSENT_KEY } from "@/lib/analytics";
+---
+
+<div
+  id="cookie-consent"
+  class="cookie-consent"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cookie-consent-title"
+  hidden
+>
+  <p id="cookie-consent-title" class="cookie-consent__title">Cookies</p>
+  <p class="cookie-consent__body">
+    Nothing you upload or edit here ever leaves your browser. If you're fine with it, I use Google
+    Analytics to see which tools people actually reach for. Purely optional, and you can turn it
+    off anytime with the icon in the corner.
+  </p>
+  <div class="cookie-consent__actions">
+    <button id="cookie-consent-decline" class="btn btn--secondary cookie-consent__btn" type="button">Decline</button>
+    <button id="cookie-consent-accept" class="btn btn--primary cookie-consent__btn" type="button">Accept</button>
+  </div>
+</div>
+
+<button
+  id="cookie-consent-reopen"
+  class="cookie-consent-reopen"
+  type="button"
+  aria-label="Cookie preferences"
+  hidden
+>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+    <path d="M8.5 8.5v.01" />
+    <path d="M16 15.5v.01" />
+    <path d="M12 12v.01" />
+  </svg>
+</button>
+
+<style>
+  .cookie-consent {
+    position: fixed;
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: var(--z-modal);
+    width: min(26rem, calc(100vw - var(--space-8)));
+    margin-inline: auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-6);
+    opacity: 0;
+    transform: translateY(var(--space-4));
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+    pointer-events: none;
+  }
+
+  .cookie-consent.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-consent { transition: opacity var(--transition-base); transform: none; }
+  }
+
+  .cookie-consent__title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+  }
+
+  .cookie-consent__body {
+    margin: 0 0 var(--space-5);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+  }
+
+  .cookie-consent__actions {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .cookie-consent__btn {
+    flex: 1;
+    min-height: 2.75rem;
+    padding-block: var(--space-3);
+    font-size: var(--text-base);
+  }
+
+  @media (max-width: 480px) {
+    .cookie-consent {
+      left: var(--space-3);
+      right: var(--space-3);
+      bottom: var(--space-3);
+      width: auto;
+      padding: var(--space-5);
+    }
+
+    .cookie-consent__actions {
+      flex-direction: column-reverse;
+      gap: var(--space-2);
+    }
+  }
+
+  .cookie-consent-reopen {
+    position: fixed;
+    left: var(--space-4);
+    bottom: var(--space-4);
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(var(--space-2));
+    pointer-events: none;
+    transition: opacity var(--transition-base), transform var(--transition-base), color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .cookie-consent-reopen.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .cookie-consent-reopen:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+  }
+
+  .cookie-consent-reopen:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-consent-reopen { transition: opacity var(--transition-base); transform: none; }
+  }
+</style>
+
+<script is:inline define:vars={{ GA_MEASUREMENT_ID, ANALYTICS_CONSENT_KEY }}>
+  (function () {
+    var banner = document.getElementById("cookie-consent");
+    var acceptBtn = document.getElementById("cookie-consent-accept");
+    var declineBtn = document.getElementById("cookie-consent-decline");
+    var reopenBtn = document.getElementById("cookie-consent-reopen");
+    var SHOW_DELAY_MS = 600;
+    var TRANSITION_MS = 280;
+
+    function getConsent() {
+      try {
+        return localStorage.getItem(ANALYTICS_CONSENT_KEY);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(ANALYTICS_CONSENT_KEY, value);
+      } catch (e) {}
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    if (!window.gtag) {
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+    }
+
+    function loadAnalytics() {
+      if (window._devtoolsGALoaded) return;
+      window._devtoolsGALoaded = true;
+
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
+      document.head.appendChild(script);
+
+      window.gtag("js", new Date());
+      window.gtag("config", GA_MEASUREMENT_ID);
+    }
+
+    function showBanner() {
+      if (!banner) return;
+      banner.removeAttribute("hidden");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          banner.classList.add("is-visible");
+        });
+      });
+    }
+
+    function hideBanner() {
+      if (!banner) return;
+      banner.classList.remove("is-visible");
+      setTimeout(function () {
+        banner.setAttribute("hidden", "");
+      }, TRANSITION_MS);
+    }
+
+    function showReopen() {
+      if (!reopenBtn) return;
+      reopenBtn.removeAttribute("hidden");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          reopenBtn.classList.add("is-visible");
+        });
+      });
+    }
+
+    function hideReopen() {
+      if (!reopenBtn) return;
+      reopenBtn.classList.remove("is-visible");
+      setTimeout(function () {
+        reopenBtn.setAttribute("hidden", "");
+      }, TRANSITION_MS);
+    }
+
+    var consent = getConsent();
+    if (consent === "accepted") {
+      loadAnalytics();
+      showReopen();
+    } else if (consent === "declined") {
+      showReopen();
+    } else {
+      setTimeout(showBanner, SHOW_DELAY_MS);
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", function () {
+        saveConsent("accepted");
+        loadAnalytics();
+        hideBanner();
+        setTimeout(showReopen, TRANSITION_MS + 100);
+      });
+    }
+
+    if (declineBtn) {
+      declineBtn.addEventListener("click", function () {
+        saveConsent("declined");
+        hideBanner();
+        setTimeout(showReopen, TRANSITION_MS + 100);
+      });
+    }
+
+    if (reopenBtn) {
+      reopenBtn.addEventListener("click", function () {
+        hideReopen();
+        setTimeout(showBanner, TRANSITION_MS + 50);
+      });
+    }
+  })();
+</script>

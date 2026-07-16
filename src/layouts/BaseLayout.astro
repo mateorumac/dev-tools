@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import SEO from "@/components/shell/SEO.astro";
 import Header from "@/components/shell/Header.astro";
 import Footer from "@/components/shell/Footer.astro";
+import CookieConsent from "@/components/shell/CookieConsent.astro";
 import { ToastContainer } from "@/components/ui/react/ToastContainer";
 import { withBase } from "@/lib/url";
 import type { Tool } from "@/types";
@@ -63,6 +64,7 @@ const accentVars = tool
       <slot />
     </main>
     <Footer />
+    <CookieConsent />
     <ToastContainer client:idle />
   </body>
 </html>
