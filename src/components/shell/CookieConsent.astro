@@ -230,15 +230,20 @@ import { GA_MEASUREMENT_ID, ANALYTICS_CONSENT_KEY } from "@/lib/analytics";
       }, TRANSITION_MS);
     }
 
-    var consent = getConsent();
-    if (consent === "accepted") {
-      loadAnalytics();
-      showReopen();
-    } else if (consent === "declined") {
-      showReopen();
-    } else {
-      setTimeout(showBanner, SHOW_DELAY_MS);
+    function applyConsent(consent) {
+      if (consent === "accepted") {
+        loadAnalytics();
+        hideBanner();
+        showReopen();
+      } else if (consent === "declined") {
+        hideBanner();
+        showReopen();
+      } else {
+        setTimeout(showBanner, SHOW_DELAY_MS);
+      }
     }
+
+    applyConsent(getConsent());
 
     if (acceptBtn) {
       acceptBtn.addEventListener("click", function () {
@@ -263,5 +268,10 @@ import { GA_MEASUREMENT_ID, ANALYTICS_CONSENT_KEY } from "@/lib/analytics";
         setTimeout(showBanner, TRANSITION_MS + 50);
       });
     }
+
+    window.addEventListener("storage", function (e) {
+      if (e.key !== ANALYTICS_CONSENT_KEY || !e.newValue) return;
+      applyConsent(e.newValue);
+    });
   })();
 </script>
