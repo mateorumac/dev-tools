@@ -40,7 +40,6 @@ export function ColorContrastChecker() {
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <div className="ccc-hero">
-        <span className="ccc-hero__live" aria-label="Status: Live">Live</span>
         <div className="ccc-hero__inner">
           <div className="ccc-hero__icon-wrap">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">

@@ -23,7 +23,7 @@ export function showToast(message: string, options: ToastOptions = {}): void {
     id: nextId++,
     message,
     variant: options.variant ?? "info",
-    duration: options.duration ?? 3200,
+    duration: options.duration ?? 4000,
   };
   listeners.forEach(listener => listener(toast));
 }

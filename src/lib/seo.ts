@@ -11,8 +11,14 @@ export function canonicalURL(path: string): string {
 
 /** Absolute URL for the site's default OG image */
 export function defaultOgImageURL(): string {
-  return `${SITE_URL}${withBase("/og/default.png")}`;
+  return `${SITE_URL}${withBase("/og-image.jpg")}`;
 }
+
+// Every tool currently shares this one image (no tool sets `seo.ogImage`),
+// so these dimensions/type are declared unconditionally alongside it.
+export const OG_IMAGE_WIDTH = 1618;
+export const OG_IMAGE_HEIGHT = 795;
+export const OG_IMAGE_TYPE = "image/jpeg";
 
 /** Resolve the OG image URL for a tool (falls back to default) */
 export function ogImageURL(tool: Tool): string {

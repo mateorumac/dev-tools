@@ -1,7 +1,8 @@
 ---
 import type { Tool } from "@/types";
-import { canonicalURL, ogImageURL, defaultOgImageURL, SITE_NAME, SITE_URL } from "@/lib/seo";
-import { softwareApplicationSchema, breadcrumbSchema, webSiteSchema } from "@/lib/schema";
+import type { FaqItem } from "@/data/faq";
+import { canonicalURL, ogImageURL, defaultOgImageURL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_IMAGE_TYPE, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { softwareApplicationSchema, breadcrumbSchema, webSiteSchema, faqPageSchema, toolListSchema } from "@/lib/schema";
 
 interface Props {
   title: string;
@@ -10,6 +11,8 @@ interface Props {
   ogImage?: string;
   tool?: Tool;
   isHome?: boolean;
+  faqItems?: FaqItem[];
+  toolList?: Tool[];
 }
 
 const {
@@ -19,6 +22,8 @@ const {
   ogImage,
   tool,
   isHome = false,
+  faqItems,
+  toolList,
 } = Astro.props;
 
 // Astro.url.pathname already includes the deployed base path, so it's
@@ -39,6 +44,8 @@ const breadcrumbs = tool
   : null;
 
 const siteSchema = isHome ? JSON.stringify(webSiteSchema(SITE_NAME, canonicalURL("/"))) : null;
+const faqSchema = faqItems ? JSON.stringify(faqPageSchema(faqItems)) : null;
+const listSchema = toolList ? JSON.stringify(toolListSchema(toolList)) : null;
 ---
 
 <!-- Primary -->
@@ -51,6 +58,9 @@ const siteSchema = isHome ? JSON.stringify(webSiteSchema(SITE_NAME, canonicalURL
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalHref} />
 <meta property="og:image" content={resolvedOgImage} />
+<meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+<meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+<meta property="og:image:type" content={OG_IMAGE_TYPE} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE_NAME} />
 
@@ -64,3 +74,5 @@ const siteSchema = isHome ? JSON.stringify(webSiteSchema(SITE_NAME, canonicalURL
 {toolSchema && <script is:inline type="application/ld+json" set:html={toolSchema} />}
 {breadcrumbs && <script is:inline type="application/ld+json" set:html={breadcrumbs} />}
 {siteSchema && <script is:inline type="application/ld+json" set:html={siteSchema} />}
+{faqSchema && <script is:inline type="application/ld+json" set:html={faqSchema} />}
+{listSchema && <script is:inline type="application/ld+json" set:html={listSchema} />}

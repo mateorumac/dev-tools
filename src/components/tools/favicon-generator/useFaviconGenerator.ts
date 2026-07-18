@@ -14,6 +14,8 @@ import {
 import { createZip } from '@/lib/zip';
 import { storageGet, storageSet } from '@/lib/storage';
 import { copyText } from '@/lib/clipboard';
+import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
+import { trackEvent } from '@/lib/analytics';
 
 export type GenerationState = 'idle' | 'generating' | 'done' | 'error';
 
@@ -153,6 +155,7 @@ export function useFaviconGenerator(): UseFaviconGeneratorReturn {
     a.href = asset.url;
     a.download = asset.filename;
     a.click();
+    trackEvent('tool_action', { tool: 'favicon-generator', action: 'download_asset', asset: asset.filename });
   }, []);
 
   const downloadZip = useCallback(async () => {
@@ -163,6 +166,8 @@ export function useFaviconGenerator(): UseFaviconGeneratorReturn {
     a.download = 'favicon-package.zip';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+    trackEvent('tool_action', { tool: 'favicon-generator', action: 'download_zip', count: assets.length });
+    showBookmarkPrompt();
   }, [assets]);
 
   // ── Copy snippet ──────────────────────────────────────────────────
@@ -172,6 +177,7 @@ export function useFaviconGenerator(): UseFaviconGeneratorReturn {
     if (success) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      trackEvent('tool_action', { tool: 'favicon-generator', action: 'copy_snippet' });
     }
   }, [snippet]);
 

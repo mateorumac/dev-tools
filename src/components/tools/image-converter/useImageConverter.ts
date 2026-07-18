@@ -18,6 +18,9 @@ import type { WorkerRequest, WorkerResponse } from '@/lib/workers/types';
 import { createZip } from '@/lib/zip';
 import { mimeToLabel } from '@/lib/image-codec';
 import { storageGet, storageSet } from '@/lib/storage';
+import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
+import { showToast } from '@/lib/toast';
+import { trackEvent } from '@/lib/analytics';
 
 export type ConversionState = 'idle' | 'converting' | 'done' | 'error';
 
@@ -45,7 +48,6 @@ export interface UseImageConverterReturn {
   overallProgress: OverallProgress | null;
   activePreviewIndex: number;
   isPasting: boolean;
-  showSuccess: boolean;
   addFiles: (incoming: FileList | File[]) => Promise<void>;
   removeFile: (id: string) => void;
   clearFiles: () => void;
@@ -72,7 +74,6 @@ export function useImageConverter(): UseImageConverterReturn {
   const [overallProgress, setOverallProgress] = useState<OverallProgress | null>(null);
   const [activePreviewIndex, setActivePreviewIndex] = useState(0);
   const [isPasting, setIsPasting] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
 
   // Stable refs for closures
   const filesRef = useRef<ImageFile[]>(files);
@@ -104,7 +105,6 @@ export function useImageConverter(): UseImageConverterReturn {
     setFileStatuses(new Map());
     setConversionState('idle');
     setOverallProgress(null);
-    setShowSuccess(false);
   }, []);
 
   const removeFile = useCallback((id: string) => {
@@ -135,7 +135,6 @@ export function useImageConverter(): UseImageConverterReturn {
     setConversionState('idle');
     setOverallProgress(null);
     setActivePreviewIndex(0);
-    setShowSuccess(false);
   }, []);
 
   // Reorder files — used by future drag-and-drop queue reordering
@@ -156,7 +155,6 @@ export function useImageConverter(): UseImageConverterReturn {
     setFileStatuses(new Map());
     setConversionState('idle');
     setOverallProgress(null);
-    setShowSuccess(false);
   }, []);
 
   const setQuality = useCallback((q: number) => {
@@ -294,7 +292,6 @@ export function useImageConverter(): UseImageConverterReturn {
 
     setConversionState('converting');
     setConversions(new Map());
-    setShowSuccess(false);
     setOverallProgress({ done: 0, total: files.length });
 
     const initialStatuses = new Map<string, FileState>();
@@ -327,7 +324,15 @@ export function useImageConverter(): UseImageConverterReturn {
     const finalState = hasError && accumulated.size === 0 ? 'error' : 'done';
     setConversionState(finalState);
     setOverallProgress(null);
-    if (finalState === 'done') setShowSuccess(true);
+    if (finalState === 'done') {
+      trackEvent('tool_action', { tool: 'image-converter', action: 'convert', format: settings.format, count: accumulated.size });
+      showToast(
+        accumulated.size === 1
+          ? 'Image converted successfully!'
+          : `${accumulated.size} images converted — ready to download!`,
+        { variant: 'success' },
+      );
+    }
   }, [files, settings, conversionState, convertFile]);
 
   // ── Download ──────────────────────────────────────────────────────
@@ -345,6 +350,8 @@ export function useImageConverter(): UseImageConverterReturn {
       a.href = conv.url;
       a.download = getOutputFilename(file.name, settings.format);
       a.click();
+      trackEvent('tool_action', { tool: 'image-converter', action: 'download', format: settings.format, count: 1 });
+      showBookmarkPrompt();
       return;
     }
 
@@ -359,6 +366,8 @@ export function useImageConverter(): UseImageConverterReturn {
       a.download = 'converted-images.zip';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      trackEvent('tool_action', { tool: 'image-converter', action: 'download', format: settings.format, count: converted.length });
+      showBookmarkPrompt();
     } catch (err) {
       console.error('ZIP creation failed:', err);
     }
@@ -373,7 +382,6 @@ export function useImageConverter(): UseImageConverterReturn {
     overallProgress,
     activePreviewIndex,
     isPasting,
-    showSuccess,
     addFiles,
     removeFile,
     clearFiles,

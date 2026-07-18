@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { subscribeToToasts, type ToastEntry } from "@/lib/toast";
 
+// Must match the CSS exit animation duration (toast-out) so the toast
+// unmounts right as the animation finishes, not before or after.
+const CLOSE_ANIMATION_MS = 220;
+
 const ICONS: Record<ToastEntry["variant"], React.ReactNode> = {
   info: (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -31,18 +35,32 @@ const ICONS: Record<ToastEntry["variant"], React.ReactNode> = {
 // Mounted once, globally (see BaseLayout.astro). Fire toasts from anywhere via showToast() in @/lib/toast.
 export function ToastContainer() {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
+  const [closingIds, setClosingIds] = useState<Set<number>>(new Set());
 
   useEffect(() => {
     return subscribeToToasts(toast => {
       setToasts(prev => [...prev, toast]);
-      window.setTimeout(() => {
-        setToasts(prev => prev.filter(t => t.id !== toast.id));
-      }, toast.duration);
+      window.setTimeout(() => dismiss(toast.id), toast.duration);
     });
   }, []);
 
   function dismiss(id: number) {
-    setToasts(prev => prev.filter(t => t.id !== id));
+    if (closingIds.has(id)) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setToasts(prev => prev.filter(t => t.id !== id));
+      return;
+    }
+
+    setClosingIds(prev => new Set(prev).add(id));
+    window.setTimeout(() => {
+      setToasts(prev => prev.filter(t => t.id !== id));
+      setClosingIds(prev => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }, CLOSE_ANIMATION_MS);
   }
 
   if (toasts.length === 0) return null;
@@ -50,7 +68,12 @@ export function ToastContainer() {
   return (
     <div className="toast-stack" role="region" aria-label="Notifications">
       {toasts.map(toast => (
-        <div key={toast.id} className={`toast toast--${toast.variant}`} role="status" aria-live="polite">
+        <div
+          key={toast.id}
+          className={`toast toast--${toast.variant}${closingIds.has(toast.id) ? " toast--closing" : ""}`}
+          role="status"
+          aria-live="polite"
+        >
           <span className="toast__icon" aria-hidden="true">{ICONS[toast.variant]}</span>
           <span className="toast__message">{toast.message}</span>
           <button type="button" className="toast__dismiss" onClick={() => dismiss(toast.id)} aria-label="Dismiss">

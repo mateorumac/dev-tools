@@ -2,18 +2,21 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CategoryGrid from "@/components/shell/CategoryGrid";
 import FAQ from "@/components/shell/FAQ.astro";
-import { tools } from "@/data/tools";
+import { tools, liveTools } from "@/data/tools";
 import { categories } from "@/data/categories";
+import { faqItems } from "@/data/faq";
 
-const SITE_TITLE = "dev-tools — Browser-based tools for web developers";
+const SITE_TITLE = "Free Browser-Based Tools for Web Developers — dev-tools";
 const SITE_DESCRIPTION =
-  "Eight focused browser tools for web developers. Convert images, generate favicons, build legal pages, package SEO metadata. No accounts, no uploads — everything runs locally.";
+  "Nine free browser tools for web developers: convert images, generate favicons, build a privacy policy or cookie banner, package SEO meta tags, and more. No accounts, no uploads — everything runs locally.";
 ---
 
 <BaseLayout
   title={SITE_TITLE}
   description={SITE_DESCRIPTION}
   isHome={true}
+  faqItems={faqItems}
+  toolList={liveTools()}
 >
   <div class="container">
 
@@ -47,3 +50,65 @@ const SITE_DESCRIPTION =
 
   </div>
 </BaseLayout>
+
+<script>
+  // Desktop-only: center the hero orb exactly on the cursor. Touch devices and
+  // reduced-motion users keep the orb fixed at --orb-x/--orb-y's 0,0 default.
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const container = document.querySelector<HTMLElement>(".container");
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (hero && container && canHover && !reducedMotion) {
+    let raf = 0;
+    let target = { x: 0, y: 0 };
+
+    function apply() {
+      raf = 0;
+      hero!.style.setProperty("--orb-x", `${target.x}px`);
+      hero!.style.setProperty("--orb-y", `${target.y}px`);
+    }
+
+    function queue() {
+      if (!raf) raf = requestAnimationFrame(apply);
+    }
+
+    hero.addEventListener("mousemove", (e) => {
+      const heroRect = hero.getBoundingClientRect();
+      const containerRect = container.getBoundingClientRect();
+      // Used px geometry of the ::after box, relative to .hero (its positioned
+      // ancestor) — reading it instead of duplicating the top/right/width/height
+      // math here keeps this in sync with the light/dark CSS automatically.
+      const orbStyle = getComputedStyle(hero, "::after");
+      const orbLeft = parseFloat(orbStyle.left);
+      const orbTop = parseFloat(orbStyle.top);
+      const orbWidth = parseFloat(orbStyle.width);
+      const orbHeight = parseFloat(orbStyle.height);
+
+      const cursorX = e.clientX - heroRect.left;
+      const cursorY = e.clientY - heroRect.top;
+
+      // Raw translate that puts the orb's center exactly on the cursor
+      let x = cursorX - (orbLeft + orbWidth / 2);
+      const y = cursorY - (orbTop + orbHeight / 2);
+
+      // Clamp horizontally so the orb's *center* stays within the page
+      // container's edges — the orb itself can still bleed a bit wider than
+      // that on either side, only its middle is kept on-page.
+      const containerLeft = containerRect.left - heroRect.left;
+      const containerRight = containerRect.right - heroRect.left;
+      const orbCenter = orbLeft + orbWidth / 2;
+      const minX = containerLeft - orbCenter;
+      const maxX = containerRight - orbCenter;
+      x = Math.min(Math.max(x, minX), maxX);
+
+      target = { x, y };
+      queue();
+    });
+
+    hero.addEventListener("mouseleave", () => {
+      target = { x: 0, y: 0 };
+      queue();
+    });
+  }
+</script>

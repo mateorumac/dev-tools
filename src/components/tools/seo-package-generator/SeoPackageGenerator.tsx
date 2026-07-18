@@ -188,7 +188,6 @@ export function SeoPackageGenerator() {
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <div className="sp-hero">
-        <span className="sp-hero__live" aria-label="Status: Live">Live</span>
         <div className="sp-hero__inner">
           <div className="sp-hero__icon-wrap" style={{ color: 'var(--green-700)' }}>
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -203,7 +202,7 @@ export function SeoPackageGenerator() {
             </div>
             <h1 className="sp-hero__title">SEO Package Generator</h1>
             <p className="sp-hero__desc">
-              Fill in your page details and get all your <code>&lt;head&gt;</code> tags at once: meta, Open Graph, Twitter Cards and JSON-LD. Copy, paste, done.
+              Free meta tag generator. Fill in your page details and get all your <code>&lt;head&gt;</code> tags at once: meta, Open Graph, Twitter Cards and JSON-LD. Copy, paste, done.
             </p>
             <p className="sp-hero__privacy">
               <span className="sp-hero__privacy-icon" aria-hidden="true">

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { storageGet, storageSet } from "@/lib/storage";
 import { downloadText } from "@/lib/download";
+import { showBookmarkPrompt } from "@/lib/bookmarkPrompt";
+import { trackEvent } from "@/lib/analytics";
 import { CHECKLIST_CATEGORIES } from "./checklistData";
 import {
   computeCategoryStats,
@@ -157,6 +159,8 @@ export function useLaunchChecklist() {
         "application/json",
       );
     }
+    trackEvent('tool_action', { tool: 'website-launch-checklist', action: 'export', format });
+    showBookmarkPrompt();
   }
 
   return {

@@ -45,7 +45,6 @@ export function OgImageGenerator() {
 
       {/* ── Tool Hero ──────────────────────────────────────────────── */}
       <div className="og-hero">
-        <span className="og-hero__live" aria-label="Status: Live">Live</span>
         <div className="og-hero__inner">
           <div className="og-hero__icon-wrap" aria-hidden="true">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
@@ -60,7 +59,7 @@ export function OgImageGenerator() {
             </div>
             <h1 className="og-hero__title">Open Graph Image Generator</h1>
             <p className="og-hero__desc">
-              Build a social share image from your title, brand, and logo, then
+              Free Open Graph and Twitter card image generator. Build a social share image from your title, brand, and logo, then
               download it and copy the meta tags.
             </p>
             <p className="og-hero__privacy">

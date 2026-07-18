@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { DEFAULT_FIELDS, DEFAULT_FIELDS_DARK, evaluate, buildSummary, type ContrastFields } from './logic';
+import { trackEvent } from '@/lib/analytics';
 
 function encodeState(fields: ContrastFields): string {
   try { return btoa(encodeURIComponent(JSON.stringify(fields))); } catch { return ''; }
@@ -78,6 +79,7 @@ export function useColorContrast() {
 
   const copyResult = useCallback(() => {
     copy('result', buildSummary(fields, result));
+    trackEvent('tool_action', { tool: 'color-contrast-checker', action: 'copy_result' });
   }, [copy, fields, result]);
 
   return { fields, setField, swap, copiedSection, result, copy, copyResult };

@@ -48,7 +48,6 @@ export function FaviconGenerator() {
 
       {/* ── Tool Hero ──────────────────────────────────────────────── */}
       <div className="fg-hero">
-        <span className="fg-hero__live" aria-label="Status: Live">Live</span>
         <div className="fg-hero__inner">
           <div className="fg-hero__icon-wrap" aria-hidden="true">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
@@ -61,7 +60,7 @@ export function FaviconGenerator() {
             </div>
             <h1 className="fg-hero__title">Favicon &amp; App Icon Generator</h1>
             <p className="fg-hero__desc">
-              Upload one image and get every favicon size, a favicon.ico, a web
+              Free favicon generator. Upload one image and get every favicon size, a favicon.ico, a web
               manifest, and ready-to-paste HTML, all in one ZIP.
             </p>
             <p className="fg-hero__privacy">

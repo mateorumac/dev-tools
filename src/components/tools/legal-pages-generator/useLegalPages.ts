@@ -8,6 +8,8 @@ import {
 } from './logic';
 import { generateAll, DOCUMENT_GENERATORS } from './templates/index';
 import { mdToHtml, mdToPlainText, htmlDocShell } from './templates/shared';
+import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
+import { trackEvent } from '@/lib/analytics';
 
 export type ViewMode = 'preview' | 'markdown';
 
@@ -43,6 +45,7 @@ function triggerDownload(blob: Blob, filename: string): void {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+  showBookmarkPrompt();
 }
 
 export function useLegalPages() {
@@ -119,6 +122,7 @@ export function useLegalPages() {
       await navigator.clipboard.writeText(text);
       setCopiedSection(section);
       setTimeout(() => setCopiedSection(null), 1800);
+      trackEvent('tool_action', { tool: 'legal-pages-generator', action: 'copy', section });
     } catch {
       // clipboard denied — silently ignore
     }
@@ -128,6 +132,7 @@ export function useLegalPages() {
     if (!activeDocData) return;
     const fname = downloadFilename(fields.businessName, activeGenerator.downloadSlug, 'md');
     triggerDownload(new Blob([activeDocData.markdown], { type: 'text/markdown' }), fname);
+    trackEvent('tool_action', { tool: 'legal-pages-generator', action: 'download', doc: activeGenerator.key, format: 'md' });
   }, [activeDocData, fields.businessName, activeGenerator]);
 
   const downloadHtml = useCallback(() => {
@@ -136,6 +141,7 @@ export function useLegalPages() {
     const bodyHtml = mdToHtml(activeDocData.markdown);
     const full = htmlDocShell(activeDocData.title, bodyHtml, fields.businessName);
     triggerDownload(new Blob([full], { type: 'text/html' }), fname);
+    trackEvent('tool_action', { tool: 'legal-pages-generator', action: 'download', doc: activeGenerator.key, format: 'html' });
   }, [activeDocData, fields.businessName, activeGenerator]);
 
   const hasContent = Boolean(fields.businessName || fields.websiteUrl || fields.contactEmail);

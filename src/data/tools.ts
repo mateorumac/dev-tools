@@ -62,10 +62,10 @@ export const tools: Tool[] = [
     featured: true,
     accent: accents.teal,
     seo: {
-      title: "Image Converter & Optimizer — dev-tools",
+      title: "Free Image Converter & Compressor (PNG, JPG, WebP, AVIF) — dev-tools",
       description:
-        "Free browser-based image converter. Convert between PNG, JPEG, WebP, and AVIF. Resize and optimize images without uploading files.",
-      keywords: ["image converter", "image optimizer", "webp converter", "avif converter"],
+        "Free online image converter and compressor. Convert PNG to JPG, PNG to WebP, or JPG to AVIF, resize, and reduce file size — no upload, everything stays on your device.",
+      keywords: ["free image converter", "image compressor online", "convert png to jpg", "convert png to webp", "image optimizer"],
     },
     related: ["og-image-generator", "favicon-generator"],
     addedAt: "2025-01-01",
@@ -84,10 +84,10 @@ export const tools: Tool[] = [
     featured: true,
     accent: accents.purple,
     seo: {
-      title: "Favicon & App Icon Generator — dev-tools",
+      title: "Free Favicon Generator & App Icon Maker — dev-tools",
       description:
-        "Generate a complete favicon package from one image. Includes ICO, PNG sizes, Apple Touch icons, and web manifest JSON.",
-      keywords: ["favicon generator", "app icon generator", "favicon ico", "web manifest"],
+        "Free favicon generator — upload one image and get a favicon.ico, every PNG size, Apple Touch icons, and a web manifest. No sign-up, browser-based.",
+      keywords: ["free favicon generator", "favicon maker", "app icon generator", "favicon.ico generator", "web manifest generator"],
     },
     related: ["image-converter"],
     addedAt: "2025-01-01",
@@ -106,10 +106,10 @@ export const tools: Tool[] = [
     featured: false,
     accent: accents.orange,
     seo: {
-      title: "Cookie Consent Builder — dev-tools",
+      title: "Free Cookie Consent Banner Generator (GDPR) — dev-tools",
       description:
-        "Free cookie consent banner builder with preferences modal, script blocking, consent persistence, and Google Consent Mode v2. Customize and export production-ready code.",
-      keywords: ["cookie consent", "gdpr banner", "cookie banner generator", "cookie notice"],
+        "Free cookie consent banner generator with a preferences modal, script blocking, consent persistence, and Google Consent Mode v2. Customize your GDPR cookie banner and export the code.",
+      keywords: ["free cookie consent banner generator", "gdpr cookie banner generator", "cookie banner code generator", "cookie consent script generator"],
     },
     related: ["legal-pages-generator"],
     addedAt: "2025-01-01",
@@ -128,10 +128,10 @@ export const tools: Tool[] = [
     featured: false,
     accent: accents.blue,
     seo: {
-      title: "Legal Pages Generator — dev-tools",
+      title: "Free Privacy Policy & Terms Generator — dev-tools",
       description:
-        "Generate privacy policy and terms of service pages for your website. Export as HTML or Markdown.",
-      keywords: ["privacy policy generator", "terms of service generator", "legal pages"],
+        "Free privacy policy generator, terms and conditions generator, and cookie policy generator. Answer a few questions and export ready-to-use legal pages as HTML or Markdown.",
+      keywords: ["free privacy policy generator", "terms and conditions generator", "terms of service generator", "cookie policy generator"],
     },
     related: ["cookie-consent-builder"],
     addedAt: "2025-01-01",
@@ -150,10 +150,10 @@ export const tools: Tool[] = [
     featured: false,
     accent: accents.green,
     seo: {
-      title: "SEO Package Generator — dev-tools",
+      title: "Free Meta Tag & Open Graph Generator — dev-tools",
       description:
-        "Generate complete SEO meta tags, Open Graph, Twitter Cards, and JSON-LD structured data for any webpage.",
-      keywords: ["seo generator", "meta tags generator", "open graph generator", "structured data"],
+        "Free meta tag generator covering title, description, canonical, Open Graph, Twitter Cards, and JSON-LD structured data — ready to paste into your <head>.",
+      keywords: ["free meta tag generator", "open graph tags generator", "twitter card generator", "json-ld generator"],
     },
     related: ["color-contrast-checker"],
     addedAt: "2025-01-01",
@@ -172,10 +172,10 @@ export const tools: Tool[] = [
     featured: false,
     accent: accents.fuchsia,
     seo: {
-      title: "Color Contrast Checker — dev-tools",
+      title: "Free WCAG Color Contrast Checker — dev-tools",
       description:
-        "Check any two colors against WCAG AA and AAA contrast ratio requirements. Free and browser-based, no upload needed.",
-      keywords: ["color contrast checker", "wcag contrast ratio", "accessibility contrast checker", "aa aaa contrast"],
+        "Free WCAG contrast checker for any two colors. Get the contrast ratio and pass/fail results for AA and AAA, normal and large text — no upload needed.",
+      keywords: ["wcag contrast checker", "color contrast checker", "accessibility contrast checker", "contrast ratio calculator"],
     },
     related: ["component-prompt-generator", "legal-pages-generator", "seo-package-generator"],
     addedAt: "2025-01-01",
@@ -194,10 +194,10 @@ export const tools: Tool[] = [
     featured: false,
     accent: accents.amber,
     seo: {
-      title: "Open Graph Image Generator — dev-tools",
+      title: "Free Open Graph Image Generator — dev-tools",
       description:
-        "Design a 1200×630 Open Graph image for any page. Preview the social card, then download the PNG. Free and browser-based.",
-      keywords: ["og image generator", "open graph image", "social share image", "twitter card image generator"],
+        "Free OG image generator and Twitter card image maker. Compose a 1200×630 social share image with a title, background, and logo, then download the PNG.",
+      keywords: ["free og image generator", "open graph image maker", "twitter card image generator", "social share image generator"],
     },
     related: ["seo-package-generator", "image-converter"],
     addedAt: "2025-01-01",
@@ -216,10 +216,10 @@ export const tools: Tool[] = [
     featured: false,
     accent: accents.indigo,
     seo: {
-      title: "AI Component Prompt Generator — dev-tools",
+      title: "Free AI Component Prompt Generator — dev-tools",
       description:
-        "Turn your UI component requirements into a clear, detailed prompt for Claude, ChatGPT, Cursor, and other AI coding tools.",
-      keywords: ["ai prompt generator", "component prompt", "ui prompt", "ai coding assistant"],
+        "Free AI prompt generator for UI components. Turn your framework, styling, and accessibility requirements into a clear prompt for Claude, ChatGPT, or Cursor.",
+      keywords: ["ai prompt generator", "ui component prompt generator", "claude prompt generator", "chatgpt component prompt"],
     },
     related: ["seo-package-generator", "legal-pages-generator", "color-contrast-checker"],
     addedAt: "2025-01-01",
@@ -238,10 +238,10 @@ export const tools: Tool[] = [
     featured: false,
     accent: accents.cyan,
     seo: {
-      title: "Website Launch Checklist — dev-tools",
+      title: "Free Website Launch Checklist — dev-tools",
       description:
-        "A free pre-launch checklist covering SEO, performance, accessibility, and legal basics for any website.",
-      keywords: ["launch checklist", "website launch checklist", "pre-launch checklist", "site launch checklist"],
+        "Free pre-launch checklist covering SEO, performance, accessibility, and legal basics. Track progress and export your results before you ship.",
+      keywords: ["website launch checklist", "pre-launch checklist", "site launch checklist", "seo launch checklist"],
     },
     related: ["color-contrast-checker", "seo-package-generator", "legal-pages-generator"],
     addedAt: "2025-01-01",

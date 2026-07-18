@@ -72,7 +72,6 @@ export function LegalPagesGenerator() {
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <div className="lp-hero">
-        <span className="lp-hero__live" aria-label="Status: Live">Live</span>
         <div className="lp-hero__inner">
           <div className="lp-hero__icon-wrap" aria-hidden="true">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
@@ -89,7 +88,7 @@ export function LegalPagesGenerator() {
             </div>
             <h1 className="lp-hero__title">Legal Pages Generator</h1>
             <p className="lp-hero__desc">
-              Generate privacy policy, terms &amp; conditions, cookie policy and disclaimer for your website or app. Customize, preview and export instantly.
+              Free privacy policy generator, terms &amp; conditions generator, cookie policy and disclaimer generator for your website or app. Customize, preview and export instantly.
             </p>
             <p className="lp-hero__privacy">
               <span className="lp-hero__privacy-icon" aria-hidden="true">

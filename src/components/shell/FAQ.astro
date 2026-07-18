@@ -1,43 +1,19 @@
 ---
-const items = [
-  {
-    q: "Are the tools free to use?",
-    a: "Yes. Every tool here is free, with no usage limits, no sign-up wall, and no paid tier.",
-  },
-  {
-    q: "Do my files ever leave my browser?",
-    a: "No. Everything runs locally with the Canvas, File, and Blob APIs, so nothing gets uploaded anywhere.",
-  },
-  {
-    q: "Do I need to create an account?",
-    a: "No account, no login, no email. Open a tool and start using it.",
-  },
-  {
-    q: "Which browsers are supported?",
-    a: "Current Chrome, Firefox, Safari, or Edge. A few tools lean on newer browser APIs, so older browsers might be missing some features.",
-  },
-  {
-    q: "Can I use the generated legal pages commercially?",
-    a: "Yes, you can use them in commercial projects. Treat them as a starting point, not legal advice, and have a lawyer look over anything customer-facing before you ship it.",
-  },
-  {
-    q: "Will more developer tools be added?",
-    a: "Yes. New tools get added whenever a real workflow need comes up.",
-  },
-  {
-    q: "Can I suggest a new tool?",
-    a: "Yes, email your suggestion to mateo.rumac@gmail.com.",
-  },
-  {
-    q: "Why build another developer tools site?",
-    a: "Most tool sites bury a simple task under ads, uploads, and tracking scripts. This one just does the job, locally, without the noise.",
-  },
-];
+import { faqItems as items } from "@/data/faq";
+import { toolHref } from "@/lib/url";
 
 // Split into two independent columns (rather than a row-major CSS grid) so
 // expanding an item in one column never affects row height in the other.
 const half = Math.ceil(items.length / 2);
 const columns = [items.slice(0, half), items.slice(half)];
+
+// Answers are static, author-written copy (not user input), so linking a
+// phrase in place via a raw HTML swap is safe here.
+function answerHtml(item: (typeof items)[number]): string {
+  if (!item.linkSlug || !item.linkPhrase) return item.a;
+  const link = `<a href="${toolHref(item.linkSlug)}">${item.linkPhrase}</a>`;
+  return item.a.replace(item.linkPhrase, link);
+}
 ---
 
 <section class="faq" aria-labelledby="faq-heading">
@@ -70,7 +46,7 @@ const columns = [items.slice(0, half), items.slice(half)];
                 aria-labelledby={`faq-question-${id}`}
                 inert
               >
-                <p class="faq__answer">{item.a}</p>
+                <p class="faq__answer" set:html={answerHtml(item)} />
               </div>
             </div>
           );

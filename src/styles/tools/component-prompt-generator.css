@@ -88,22 +88,6 @@
   color: var(--tool-color);
 }
 
-.cpg-hero__live {
-  position: absolute;
-  top: var(--space-6);
-  right: 0;
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 10px;
-  background-color: var(--tool-color-subtle);
-  color: var(--tool-color);
-  border: 1px solid var(--tool-color-muted);
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
 
 .cpg-hero__title {
   font-size: var(--text-4xl);
@@ -986,12 +970,6 @@
 
 @media (max-width: 600px) {
   .cpg-hero { padding-block: var(--space-4) var(--space-6); }
-
-  .cpg-hero__live {
-    position: static;
-    display: inline-flex;
-    margin-bottom: var(--space-3);
-  }
 
   .cpg-hero__inner {
     flex-direction: column;

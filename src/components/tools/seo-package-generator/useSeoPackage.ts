@@ -8,6 +8,8 @@ import {
   generateAll,
   computeScore,
 } from './logic';
+import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
+import { trackEvent } from '@/lib/analytics';
 
 export type PreviewTab = 'google' | 'social' | 'twitter';
 export type CodeTab = 'all' | 'meta' | 'og' | 'twitter' | 'jsonld';
@@ -146,6 +148,7 @@ export function useSeoPackage() {
       await navigator.clipboard.writeText(text);
       setCopiedSection(section);
       setTimeout(() => setCopiedSection(null), 1500);
+      trackEvent('tool_action', { tool: 'seo-package-generator', action: 'copy', section });
     } catch {
       // clipboard access denied — silently ignore
     }
@@ -159,6 +162,8 @@ export function useSeoPackage() {
     a.download = 'seo-tags.html';
     a.click();
     URL.revokeObjectURL(url);
+    trackEvent('tool_action', { tool: 'seo-package-generator', action: 'download' });
+    showBookmarkPrompt();
   }, [output.all]);
 
   return {

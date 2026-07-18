@@ -106,7 +106,6 @@ export function WebsiteLaunchChecklist() {
   return (
     <div className="wlc-root">
       <div className="wlc-hero">
-        <span className="wlc-hero__live" aria-label="Status: Live">Live</span>
         <div className="wlc-hero__inner">
           <div className="wlc-hero__icon-wrap">
             <ToolIconInline icon="checklist" size={40} />

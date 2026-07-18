@@ -5,8 +5,10 @@ import Header from "@/components/shell/Header.astro";
 import Footer from "@/components/shell/Footer.astro";
 import CookieConsent from "@/components/shell/CookieConsent.astro";
 import { ToastContainer } from "@/components/ui/react/ToastContainer";
+import { BookmarkPrompt } from "@/components/ui/react/BookmarkPrompt";
 import { withBase } from "@/lib/url";
 import type { Tool } from "@/types";
+import type { FaqItem } from "@/data/faq";
 
 interface Props {
   title: string;
@@ -15,9 +17,11 @@ interface Props {
   ogImage?: string;
   tool?: Tool;
   isHome?: boolean;
+  faqItems?: FaqItem[];
+  toolList?: Tool[];
 }
 
-const { title, description, canonical, ogImage, tool, isHome } = Astro.props;
+const { title, description, canonical, ogImage, tool, isHome, faqItems, toolList } = Astro.props;
 
 // Set on <body> (not just inside ToolLayout's wrapper) so the active tool's
 // accent is available to everything under body — including chrome mounted
@@ -35,14 +39,14 @@ const accentVars = tool
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#F5F4F0" />
+    <meta name="theme-color" content="#0C0C0A" />
     <script is:inline>
       (function () {
         var LIGHT = "#F5F4F0";
         var DARK = "#0C0C0A";
-        var theme = "light";
+        var theme = "dark";
         try {
-          if (localStorage.getItem("theme") === "dark") theme = "dark";
+          if (localStorage.getItem("theme") === "light") theme = "light";
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.querySelector('meta[name="theme-color"]');
@@ -56,6 +60,8 @@ const accentVars = tool
       ogImage={ogImage}
       tool={tool}
       isHome={isHome}
+      faqItems={faqItems}
+      toolList={toolList}
     />
   </head>
   <body class="page" data-tool={tool?.slug} style={accentVars}>
@@ -66,5 +72,6 @@ const accentVars = tool
     <Footer />
     <CookieConsent />
     <ToastContainer client:idle />
+    <BookmarkPrompt client:idle />
   </body>
 </html>

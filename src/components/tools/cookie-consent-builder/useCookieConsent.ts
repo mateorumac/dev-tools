@@ -16,6 +16,8 @@ import { buildOutput, buildPreviewSrcdoc, type CcOutput, type PreviewState } fro
 import { storageGet, storageSet, storageRemove } from '@/lib/storage';
 import { copyText } from '@/lib/clipboard';
 import { downloadBlob } from '@/lib/download';
+import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
+import { trackEvent } from '@/lib/analytics';
 
 export type PreviewViewport = 'desktop' | 'mobile';
 export type CodeTab = 'setup' | 'js' | 'css' | 'react';
@@ -159,6 +161,7 @@ export function useCookieConsent(): UseCookieConsentReturn {
     if (success) {
       setCopiedSection(section);
       setTimeout(() => setCopiedSection(null), 1600);
+      trackEvent('tool_action', { tool: 'cookie-consent-builder', action: 'copy', section });
     }
   }, []);
 
@@ -171,6 +174,8 @@ export function useCookieConsent(): UseCookieConsentReturn {
       { name: 'example.html', data: output.exampleHtml },
     ]);
     downloadBlob(blob, 'cookie-consent.zip');
+    trackEvent('tool_action', { tool: 'cookie-consent-builder', action: 'download_zip' });
+    showBookmarkPrompt();
   }, [output]);
 
   return {

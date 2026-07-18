@@ -24,12 +24,6 @@ const iconPaths: Record<string, string> = {
   ogimage: `<rect x="2" y="4" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="10" r="1.5" fill="currentColor" stroke="none"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="m2 15 5-4 4 3 3-2 6 4"/>`,
 };
 
-const statusLabels: Record<string, string> = {
-  live: "Live",
-  beta: "Beta",
-  "coming-soon": "Soon",
-};
-
 function ToolIconSvg({ icon, size }: { icon: string; size: number }) {
   return (
     <svg
@@ -76,23 +70,18 @@ function StandardCard({
     .join(" ");
 
   const inner = (
-    <>
-      <div className="bento-card__row">
-        <div className="bento-card__icon">
-          <ToolIconSvg icon={tool.icon} size={20} />
-        </div>
-        <div className="bento-card__meta">
-          {categoryLabel && (
-            <p className="bento-card__category bento-card__category--sm">{categoryLabel}</p>
-          )}
-          <h3 className="bento-card__title">{tool.title}</h3>
-          <p className="bento-card__description">{tool.shortDescription}</p>
-        </div>
+    <div className="bento-card__row">
+      <div className="bento-card__icon">
+        <ToolIconSvg icon={tool.icon} size={20} />
       </div>
-      <div className="bento-card__footer">
-        <span className={`badge badge--${tool.status}`}>{statusLabels[tool.status]}</span>
+      <div className="bento-card__meta">
+        {categoryLabel && (
+          <p className="bento-card__category bento-card__category--sm">{categoryLabel}</p>
+        )}
+        <h3 className="bento-card__title">{tool.title}</h3>
+        <p className="bento-card__description">{tool.shortDescription}</p>
       </div>
-    </>
+    </div>
   );
 
   if (isLive) {
@@ -131,7 +120,6 @@ function FeaturedCard({ tool, categoryLabel }: { tool: Tool; categoryLabel: stri
         <p className="bento-card__description">{tool.shortDescription}</p>
       </div>
       <div className="bento-card__footer">
-        <span className={`badge badge--${tool.status}`}>{statusLabels[tool.status]}</span>
         <span className="bento-card__cta" aria-hidden="true">
           Open tool
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none">

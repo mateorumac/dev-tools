@@ -6,6 +6,8 @@ import {
   hasContent as hasContentFn,
   type PromptFields,
 } from './logic';
+import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
+import { trackEvent } from '@/lib/analytics';
 
 function encodeState(fields: PromptFields): string {
   try {
@@ -35,6 +37,7 @@ function triggerDownload(blob: Blob, filename: string): void {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+  showBookmarkPrompt();
 }
 
 export function useComponentPrompt() {
@@ -111,6 +114,7 @@ export function useComponentPrompt() {
       await navigator.clipboard.writeText(text);
       setCopiedSection(section);
       setTimeout(() => setCopiedSection(null), 1800);
+      trackEvent('tool_action', { tool: 'component-prompt-generator', action: 'copy', section });
     } catch {
       // clipboard denied — silently ignore
     }
@@ -118,6 +122,7 @@ export function useComponentPrompt() {
 
   const download = useCallback(() => {
     triggerDownload(new Blob([output], { type: 'text/markdown' }), 'component-prompt.md');
+    trackEvent('tool_action', { tool: 'component-prompt-generator', action: 'download' });
   }, [output]);
 
   return {

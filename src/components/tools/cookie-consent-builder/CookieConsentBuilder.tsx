@@ -58,7 +58,6 @@ export function CookieConsentBuilder() {
 
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <div className="ccb-hero">
-        <span className="ccb-hero__live" aria-label="Status: Live">Live</span>
         <div className="ccb-hero__inner">
           <div className="ccb-hero__icon-wrap">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -75,8 +74,8 @@ export function CookieConsentBuilder() {
             </div>
             <h1 className="ccb-hero__title">Cookie Consent Builder</h1>
             <p className="ccb-hero__desc">
-              Customize a cookie banner, preferences modal, and floating button, then
-              export a ready-to-ship consent script.
+              Free GDPR cookie consent banner generator. Customize a cookie banner, preferences modal,
+              and floating button, then export a ready-to-ship consent script.
             </p>
             <p className="ccb-hero__privacy">
               <span className="ccb-hero__privacy-icon" aria-hidden="true">

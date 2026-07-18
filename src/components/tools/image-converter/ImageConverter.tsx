@@ -42,7 +42,6 @@ export function ImageConverter() {
     overallProgress,
     activePreviewIndex,
     isPasting,
-    showSuccess,
     addFiles,
     removeFile,
     clearFiles,
@@ -109,21 +108,8 @@ export function ImageConverter() {
       {/* ── Full-page drag overlay ─────────────────────────────────── */}
       <DragOverlay visible={isDragging} />
 
-      {/* ── Success toast ──────────────────────────────────────────── */}
-      {showSuccess && (
-        <div className="ic-toast" role="status" aria-live="polite">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          {conversions.size === 1
-            ? 'Image converted successfully'
-            : `${conversions.size} images converted — ready to download`}
-        </div>
-      )}
-
       {/* ── Tool Hero ──────────────────────────────────────────────── */}
       <div className="ic-hero">
-        <span className="ic-hero__live" aria-label="Status: Live">Live</span>
         <div className="ic-hero__inner">
           <div className="ic-hero__icon-wrap" style={{ color: 'var(--teal-700)' }}>
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -138,7 +124,7 @@ export function ImageConverter() {
             </div>
             <h1 className="ic-hero__title">Image Converter &amp; Optimizer</h1>
             <p className="ic-hero__desc">
-              Convert between PNG, JPEG, WebP, AVIF, and ICO. Resize, adjust quality, and strip metadata — all in your browser.
+              Free image converter and compressor. Convert PNG, JPEG, WebP, AVIF, and ICO, resize, and reduce file size — all in your browser.
             </p>
             <p className="ic-hero__privacy">
               <span className="ic-hero__privacy-icon" aria-hidden="true">

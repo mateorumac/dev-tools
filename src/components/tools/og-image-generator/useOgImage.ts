@@ -14,9 +14,11 @@ import {
   type LoadedImage,
 } from './logic';
 import { downloadBlob } from '@/lib/download';
+import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
 import { copyText } from '@/lib/clipboard';
 import { createZip } from '@/lib/zip';
 import { storageGet, storageSet } from '@/lib/storage';
+import { trackEvent } from '@/lib/analytics';
 
 export type RenderState = 'idle' | 'rendering' | 'done' | 'error';
 
@@ -183,6 +185,8 @@ export function useOgImage(): UseOgImageReturn {
     try {
       const blob = await exportImage(settings, { logo, background }, settings.sizeId, settings.format);
       downloadBlob(blob, exportFilename(settings.sizeId, settings.format));
+      trackEvent('tool_action', { tool: 'og-image-generator', action: 'download', format: settings.format });
+      showBookmarkPrompt();
     } catch (e) {
       setExportError(e instanceof Error ? e.message : 'Export failed.');
     } finally {
@@ -203,6 +207,8 @@ export function useOgImage(): UseOgImageReturn {
       }
       const zipBlob = await createZip(entries);
       downloadBlob(zipBlob, 'og-images.zip');
+      trackEvent('tool_action', { tool: 'og-image-generator', action: 'download_all_sizes', count: SIZES.length });
+      showBookmarkPrompt();
     } catch (e) {
       setExportError(e instanceof Error ? e.message : 'ZIP export failed.');
     } finally {
@@ -220,6 +226,7 @@ export function useOgImage(): UseOgImageReturn {
     if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      trackEvent('tool_action', { tool: 'og-image-generator', action: 'copy_snippet' });
     }
   }, [snippet]);
 
