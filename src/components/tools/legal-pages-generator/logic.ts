@@ -323,7 +323,11 @@ export function completenessLabel(percentage: number): string {
 }
 
 export function computeCompleteness(f: LegalFields): CompletenessScore {
-  const gdprJurisdiction = isGdprJurisdiction(f.jurisdiction);
+  // Matches the templates' own gating (see e.g. templates/terms.ts), which treat
+  // GDPR content as required whenever the jurisdiction implies it OR the manual
+  // "GDPR" toggle is on — the score would otherwise miss GDPR-required fields
+  // whenever a non-EU jurisdiction has the toggle manually enabled.
+  const gdprJurisdiction = isGdprJurisdiction(f.jurisdiction) || f.gdprEnabled;
   const ccpaJurisdiction = isCcpaJurisdiction(f.jurisdiction);
   const dataReviewed =
     f.collectsPersonalData ||

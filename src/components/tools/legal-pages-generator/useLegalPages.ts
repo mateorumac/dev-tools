@@ -10,6 +10,7 @@ import { generateAll, DOCUMENT_GENERATORS } from './templates/index';
 import { mdToHtml, mdToPlainText, htmlDocShell } from './templates/shared';
 import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
 import { trackEvent } from '@/lib/analytics';
+import { useHydrationSafeState } from '@/lib/useHydrationSafeState';
 
 export type ViewMode = 'preview' | 'markdown';
 
@@ -48,14 +49,22 @@ function triggerDownload(blob: Blob, filename: string): void {
   showBookmarkPrompt();
 }
 
+// Resolves the hash-shared state (if any) or today's date for effectiveDate.
+// Deferred to a post-mount effect (via useHydrationSafeState) rather than read
+// during the initial render: `window.location.hash` isn't visible to SSR at all,
+// and even `todayIso()` alone would mismatch on this statically-generated site,
+// since the server-rendered HTML reflects the *build* date, not the visitor's
+// actual local date.
+function loadFields(): LegalFields | null {
+  if (typeof window !== 'undefined' && window.location.hash) {
+    const decoded = decodeState(window.location.hash);
+    if (decoded) return decoded;
+  }
+  return { ...DEFAULT_FIELDS, effectiveDate: todayIso() };
+}
+
 export function useLegalPages() {
-  const [fields, setFields] = useState<LegalFields>(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
-      const decoded = decodeState(window.location.hash);
-      if (decoded) return decoded;
-    }
-    return { ...DEFAULT_FIELDS, effectiveDate: todayIso() };
-  });
+  const [fields, setFields] = useHydrationSafeState<LegalFields>(DEFAULT_FIELDS, loadFields);
 
   const [activeDoc, setActiveDoc] = useState<string>(DOCUMENT_GENERATORS[0].key);
   const [viewMode, setViewMode] = useState<ViewMode>('preview');

@@ -1057,7 +1057,7 @@ function escapeAttr(value: string): string {
 export function buildMetaSnippet(settings: OgSettings, pageUrl: string, imageUrl: string): string {
   const size = getSize(settings.sizeId);
   const page = escapeAttr(pageUrl.trim() || 'https://example.com/page');
-  const image = escapeAttr(imageUrl.trim() || `https://example.com/${exportFilename(settings.sizeId, 'png')}`);
+  const image = escapeAttr(imageUrl.trim() || `https://example.com/${exportFilename(settings.sizeId, settings.format)}`);
   const title = escapeAttr(settings.title.trim() || 'Page title');
   const description = escapeAttr(settings.subtitle.trim());
   const brand = escapeAttr(settings.brand.trim());

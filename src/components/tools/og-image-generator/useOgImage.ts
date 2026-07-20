@@ -19,6 +19,7 @@ import { copyText } from '@/lib/clipboard';
 import { createZip } from '@/lib/zip';
 import { storageGet, storageSet } from '@/lib/storage';
 import { trackEvent } from '@/lib/analytics';
+import { useHydrationSafeState } from '@/lib/useHydrationSafeState';
 
 export type RenderState = 'idle' | 'rendering' | 'done' | 'error';
 
@@ -68,7 +69,7 @@ export interface UseOgImageReturn {
 }
 
 export function useOgImage(): UseOgImageReturn {
-  const [settings, setSettings] = useState<OgSettings>(loadSettings);
+  const [settings, setSettings] = useHydrationSafeState<OgSettings>(DEFAULT_SETTINGS, loadSettings);
   const [logo, setLogoState] = useState<LoadedImage | null>(null);
   const [background, setBackgroundState] = useState<LoadedImage | null>(null);
   const [logoError, setLogoError] = useState<string | null>(null);
@@ -76,7 +77,7 @@ export function useOgImage(): UseOgImageReturn {
   const [renderState, setRenderState] = useState<RenderState>('idle');
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
-  const [urls, setUrls] = useState<MetaUrls>(loadUrls);
+  const [urls, setUrls] = useHydrationSafeState<MetaUrls>({ pageUrl: '', imageUrl: '' }, loadUrls);
   const [copied, setCopied] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

@@ -2,7 +2,7 @@
 // Input: LegalFields. Output: GeneratedDoc with full markdown + section list.
 
 import type { LegalFields } from '../logic';
-import { isGdprJurisdiction } from '../logic';
+import { isGdprJurisdiction, getJurisdiction } from '../logic';
 import type { DocSection, GeneratedDoc } from './shared';
 import { buildMarkdown, computeStats, ph, mdEsc } from './shared';
 
@@ -15,14 +15,23 @@ function processorName(processor: string): string {
   }
 }
 
+// Resolves a jurisdiction code (e.g. "DE") to prose-friendly text (e.g. "Germany")
+// for use in "governed by the laws of ..." clauses. The dropdown label is used as
+// the source of truth, with its parenthetical framework annotation (e.g. "(GDPR)")
+// stripped since it reads awkwardly inline in a legal sentence.
+function jurisdictionProseName(value: string): string {
+  if (value === 'US-CA') return 'the State of California, USA';
+  const label = getJurisdiction(value)?.label;
+  if (!label) return value;
+  return label.replace(/\s*\(.*?\)\s*$/, '').replace(/\s*—.*$/, '').trim();
+}
+
 export function generateTerms(f: LegalFields): GeneratedDoc {
   const gdpr = isGdprJurisdiction(f.jurisdiction) || f.gdprEnabled;
   const name = ph(f.businessName, '[Your Business Name]');
   const url = ph(f.websiteUrl, '[your-website.com]');
   const email = ph(f.contactEmail, '[contact@example.com]');
-  const jurisdictionLabel = f.jurisdiction
-    ? (f.jurisdiction === 'US-CA' ? 'the State of California, USA' : f.jurisdiction)
-    : '[your jurisdiction]';
+  const jurisdictionLabel = f.jurisdiction ? jurisdictionProseName(f.jurisdiction) : '[your jurisdiction]';
 
   const sections: DocSection[] = [];
 

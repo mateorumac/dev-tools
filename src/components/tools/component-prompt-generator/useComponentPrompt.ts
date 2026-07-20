@@ -8,6 +8,7 @@ import {
 } from './logic';
 import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
 import { trackEvent } from '@/lib/analytics';
+import { useHydrationSafeState } from '@/lib/useHydrationSafeState';
 
 function encodeState(fields: PromptFields): string {
   try {
@@ -40,14 +41,13 @@ function triggerDownload(blob: Blob, filename: string): void {
   showBookmarkPrompt();
 }
 
+function loadHashState(): PromptFields | null {
+  if (typeof window === 'undefined' || !window.location.hash) return null;
+  return decodeState(window.location.hash);
+}
+
 export function useComponentPrompt() {
-  const [fields, setFields] = useState<PromptFields>(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
-      const decoded = decodeState(window.location.hash);
-      if (decoded) return decoded;
-    }
-    return DEFAULT_FIELDS;
-  });
+  const [fields, setFields] = useHydrationSafeState<PromptFields>(DEFAULT_FIELDS, loadHashState);
 
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [openSections, setOpenSections] = useState<Record<number, boolean>>({

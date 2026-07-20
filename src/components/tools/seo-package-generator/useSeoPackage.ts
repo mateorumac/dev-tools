@@ -10,6 +10,7 @@ import {
 } from './logic';
 import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
 import { trackEvent } from '@/lib/analytics';
+import { useHydrationSafeState } from '@/lib/useHydrationSafeState';
 
 export type PreviewTab = 'google' | 'social' | 'twitter';
 export type CodeTab = 'all' | 'meta' | 'og' | 'twitter' | 'jsonld';
@@ -77,14 +78,13 @@ function decodeState(hash: string): SeoFields | null {
   }
 }
 
+function loadHashState(): SeoFields | null {
+  if (typeof window === 'undefined' || !window.location.hash) return null;
+  return decodeState(window.location.hash);
+}
+
 export function useSeoPackage() {
-  const [fields, setFields] = useState<SeoFields>(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
-      const decoded = decodeState(window.location.hash);
-      if (decoded) return decoded;
-    }
-    return DEFAULT_FIELDS;
-  });
+  const [fields, setFields] = useHydrationSafeState<SeoFields>(DEFAULT_FIELDS, loadHashState);
 
   const [previewTab, setPreviewTab] = useState<PreviewTab>('google');
   const [codeTab, setCodeTab] = useState<CodeTab>('all');

@@ -1,5 +1,5 @@
 import type { SeoFields } from './logic';
-import { serpTitle, serpDesc, serpUrl } from './logic';
+import { serpTitle, serpDesc, serpUrl, isAbsoluteUrl } from './logic';
 import type { PreviewTab } from './useSeoPackage';
 
 interface Props {
@@ -66,7 +66,7 @@ function SocialPreview({ fields, hasContent }: { fields: SeoFields; hasContent: 
     try { return new URL(fields.url).hostname; } catch { return fields.url; }
   })() : 'yourdomain.com';
   const isEmpty = !hasContent;
-  const hasImage = fields.ogImage && fields.ogImage.startsWith('http');
+  const hasImage = isAbsoluteUrl(fields.ogImage);
 
   return (
     <div className={`sp-og-card${isEmpty ? ' sp-og-card--empty' : ''}`} aria-label="Social / Open Graph preview">
@@ -107,7 +107,7 @@ function TwitterPreview({ fields, hasContent }: { fields: SeoFields; hasContent:
     try { return new URL(fields.url).hostname; } catch { return fields.url; }
   })() : 'yourdomain.com';
   const isEmpty = !hasContent;
-  const hasImage = fields.ogImage && fields.ogImage.startsWith('http');
+  const hasImage = isAbsoluteUrl(fields.ogImage);
   const isLarge = fields.twitterCard === 'summary_large_image';
 
   return (

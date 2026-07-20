@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { storageGet, storageSet } from "@/lib/storage";
+import { useHydrationSafeState } from "@/lib/useHydrationSafeState";
 import { downloadText } from "@/lib/download";
 import { showBookmarkPrompt } from "@/lib/bookmarkPrompt";
 import { trackEvent } from "@/lib/analytics";
@@ -19,22 +20,30 @@ import type { ExportFormat, PersistedChecklistState } from "./types";
 
 const STORAGE_KEY = "website-launch-checklist";
 
+// Used by the explicit "reset" action — clears everything, including which
+// categories are collapsed (so all end up expanded, since an empty map means
+// nothing is marked collapsed). Distinct from DEFAULT_STATE below, which only
+// pre-collapses categories for a first-time visitor.
 const EMPTY_STATE: PersistedChecklistState = {
   checked: {},
   pinned: {},
   collapsed: {},
 };
 
-function loadInitialState(): PersistedChecklistState {
+// First visit / SSR default: only the first category (General) starts expanded.
+// Computed from static CHECKLIST_CATEGORIES data, so it's identical on server and
+// client — safe to use as the initial render value.
+const DEFAULT_STATE: PersistedChecklistState = (() => {
+  const collapsed: Record<string, boolean> = {};
+  CHECKLIST_CATEGORIES.forEach((category, index) => {
+    collapsed[category.id] = index !== 0;
+  });
+  return { checked: {}, pinned: {}, collapsed };
+})();
+
+function loadPersistedState(): PersistedChecklistState | null {
   const stored = storageGet<PersistedChecklistState>(STORAGE_KEY);
-  if (!stored) {
-    // First visit: only the first category (General) starts expanded.
-    const collapsed: Record<string, boolean> = {};
-    CHECKLIST_CATEGORIES.forEach((category, index) => {
-      collapsed[category.id] = index !== 0;
-    });
-    return { checked: {}, pinned: {}, collapsed };
-  }
+  if (!stored) return null;
   return {
     checked: stored.checked ?? {},
     pinned: stored.pinned ?? {},
@@ -43,7 +52,7 @@ function loadInitialState(): PersistedChecklistState {
 }
 
 export function useLaunchChecklist() {
-  const [state, setState] = useState<PersistedChecklistState>(loadInitialState);
+  const [state, setState] = useHydrationSafeState<PersistedChecklistState>(DEFAULT_STATE, loadPersistedState);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [showIncompleteOnly, setShowIncompleteOnly] = useState(false);

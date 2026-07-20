@@ -13,6 +13,7 @@ import {
 } from './logic';
 import { createZip } from '@/lib/zip';
 import { storageGet, storageSet } from '@/lib/storage';
+import { useHydrationSafeState } from '@/lib/useHydrationSafeState';
 import { copyText } from '@/lib/clipboard';
 import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
 import { trackEvent } from '@/lib/analytics';
@@ -47,7 +48,7 @@ export interface UseFaviconGeneratorReturn {
 
 export function useFaviconGenerator(): UseFaviconGeneratorReturn {
   const [source, setSourceState] = useState<SourceImage | null>(null);
-  const [settings, setSettings] = useState<FaviconSettings>(loadSettings);
+  const [settings, setSettings] = useHydrationSafeState<FaviconSettings>(DEFAULT_SETTINGS, loadSettings);
   const [assets, setAssets] = useState<GeneratedAsset[]>([]);
   const [generationState, setGenerationState] = useState<GenerationState>('idle');
   const [error, setError] = useState<string | null>(null);

@@ -151,8 +151,8 @@ export function OgImageGenerator() {
                 <path d="M3 10h18" stroke="currentColor" strokeWidth="1.75"/>
               </svg>
             ),
-            title: 'Four Templates',
-            desc: 'Classic, centered, accent bar, and brand strip.',
+            title: '10 Templates',
+            desc: 'Classic, centered, split, card, overlay, and more.',
           },
           {
             icon: (

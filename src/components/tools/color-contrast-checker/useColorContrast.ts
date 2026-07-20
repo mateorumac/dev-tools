@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { DEFAULT_FIELDS, DEFAULT_FIELDS_DARK, evaluate, buildSummary, type ContrastFields } from './logic';
 import { trackEvent } from '@/lib/analytics';
+import { useHydrationSafeState } from '@/lib/useHydrationSafeState';
 
 function encodeState(fields: ContrastFields): string {
   try { return btoa(encodeURIComponent(JSON.stringify(fields))); } catch { return ''; }
@@ -17,22 +18,21 @@ function decodeState(hash: string): ContrastFields | null {
   } catch { return null; }
 }
 
+// The server has no way to know the visitor's URL hash or theme at render time,
+// so it always pre-renders DEFAULT_FIELDS. Reading either here in a lazy useState
+// initializer would make the client's first render disagree with the
+// server-rendered HTML — React's hydration then keeps the (wrong) server-rendered
+// style on plain DOM nodes like the preview stage, even though controlled
+// `<input>` values get force-synced and look correct. useHydrationSafeState
+// defers this to a post-mount effect, same as the dark-theme swap below, so
+// hydration always matches and nothing gets stuck.
+function loadHashState(): ContrastFields | null {
+  if (typeof window === 'undefined' || !window.location.hash) return null;
+  return decodeState(window.location.hash);
+}
+
 export function useColorContrast() {
-  // The server has no way to know the visitor's theme at render time, so it
-  // always pre-renders DEFAULT_FIELDS. Computing the dark variant here in
-  // the lazy initializer would make the client's first render disagree with
-  // the server-rendered HTML — React's hydration then keeps the (wrong)
-  // server-rendered style on plain DOM nodes like the preview stage, even
-  // though controlled `<input>` values get force-synced and look correct.
-  // Deferring the theme swap to an effect below keeps server/client's first
-  // render identical, so hydration matches and nothing gets stuck.
-  const [fields, setFields] = useState<ContrastFields>(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
-      const decoded = decodeState(window.location.hash);
-      if (decoded) return decoded;
-    }
-    return DEFAULT_FIELDS;
-  });
+  const [fields, setFields] = useHydrationSafeState<ContrastFields>(DEFAULT_FIELDS, loadHashState);
 
   const hasAppliedThemeDefault = useRef(false);
   useEffect(() => {

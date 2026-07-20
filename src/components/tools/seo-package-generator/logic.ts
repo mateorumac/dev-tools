@@ -293,7 +293,13 @@ function buildSchema(f: SeoFields): Record<string, unknown> {
 
 export function generateJsonLd(f: SeoFields): string {
   const schema = buildSchema(f);
-  const json = JSON.stringify(schema, null, 2).replace(/\n/g, '\n  ');
+  // Escape '<' as its JSON unicode-escape so user input like `</script><script>...`
+  // can't terminate the ld+json block early and inject a live <script> tag when this
+  // snippet gets pasted into a real page. < round-trips to '<' for any JSON
+  // parser, so the schema's meaning is unchanged — only its raw HTML text is safe.
+  const json = JSON.stringify(schema, null, 2)
+    .replace(/</g, '\\u003c')
+    .replace(/\n/g, '\n  ');
   return `  <script type="application/ld+json">\n  ${json}\n  </script>`;
 }
 

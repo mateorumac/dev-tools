@@ -14,6 +14,7 @@ import {
 } from './logic';
 import { buildOutput, buildPreviewSrcdoc, type CcOutput, type PreviewState } from './templates';
 import { storageGet, storageSet, storageRemove } from '@/lib/storage';
+import { useHydrationSafeState } from '@/lib/useHydrationSafeState';
 import { copyText } from '@/lib/clipboard';
 import { downloadBlob } from '@/lib/download';
 import { showBookmarkPrompt } from '@/lib/bookmarkPrompt';
@@ -64,7 +65,7 @@ export interface UseCookieConsentReturn {
 }
 
 export function useCookieConsent(): UseCookieConsentReturn {
-  const [settings, setSettings] = useState<CcSettings>(loadSettings);
+  const [settings, setSettings] = useHydrationSafeState<CcSettings>(DEFAULT_SETTINGS, loadSettings);
   const [debouncedSettings, setDebouncedSettings] = useState<CcSettings>(settings);
   const [previewState, setPreviewState] = useState<PreviewState>('banner');
   const [viewport, setViewport] = useState<PreviewViewport>('desktop');
