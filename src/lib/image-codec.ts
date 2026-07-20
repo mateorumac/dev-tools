@@ -16,7 +16,7 @@ const FORMAT_TO_MIME: Record<string, string> = {
 const MIME_TO_LABEL: Record<string, string> = {
   'image/jpeg': 'JPEG',
   'image/png': 'PNG',
-  'image/webp': 'WebP',
+  'image/webp': 'WEBP',
   'image/avif': 'AVIF',
   'image/x-icon': 'ICO',
   'image/gif': 'GIF',

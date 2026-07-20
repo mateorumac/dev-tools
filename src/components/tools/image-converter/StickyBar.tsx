@@ -22,7 +22,7 @@ export function StickyBar({
   if (!hasFiles) return null;
 
   const progressLabel = progress
-    ? `Converting ${progress.done} of ${progress.total}…`
+    ? `Exporting ${progress.done} of ${progress.total}…`
     : null;
 
   return (
@@ -52,12 +52,12 @@ export function StickyBar({
           className="ic-sticky-bar__primary ic-sticky-bar__primary--done"
           onClick={onDownload}
         >
+          <span>Download again</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             <polyline points="7 10 12 15 17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
           </svg>
-          Download
         </button>
       ) : (
         <button
@@ -65,17 +65,17 @@ export function StickyBar({
           className="ic-sticky-bar__primary"
           onClick={onConvert}
           disabled={isConverting}
-          aria-label={isConverting ? progressLabel ?? 'Converting…' : 'Convert images (Ctrl+Enter)'}
+          aria-label={isConverting ? progressLabel ?? 'Exporting…' : 'Export images (Ctrl+Enter)'}
         >
           {isConverting ? (
             <>
               <svg className="ic-spin" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M21 12a9 9 0 1 1-6.219-8.56" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
               </svg>
-              {progressLabel ?? 'Converting…'}
+              {progressLabel ?? 'Exporting…'}
             </>
           ) : (
-            'Convert'
+            'Export'
           )}
         </button>
       )}

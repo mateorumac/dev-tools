@@ -125,11 +125,18 @@ export function buildWorkerSettings(
     height: settings.height,
     allowUpscale: settings.allowUpscale,
   };
-  const { width: targetWidth, height: targetHeight } = resolveTargetDimensions(
+  let { width: targetWidth, height: targetHeight } = resolveTargetDimensions(
     imageFile.width,
     imageFile.height,
     resizeOpts,
   );
+
+  // ICO caps at 256×256 regardless of the resize toggle — otherwise the encoded
+  // ICO header (which always clamps to 256) would mismatch the embedded image data.
+  if (settings.format === 'ico') {
+    targetWidth = Math.min(256, targetWidth);
+    targetHeight = Math.min(256, targetHeight);
+  }
 
   return {
     outputMime,
@@ -143,31 +150,66 @@ export function buildWorkerSettings(
 
 // ── Output size estimation ────────────────────────────────────────────
 
-// Rough pre-conversion size estimate. Based on empirical compression ratios;
-// accuracy varies widely with image content. Always shown with "~" prefix in the UI.
-// Returns null when no estimate is meaningful (e.g. 'original' format).
-export function estimateOutputSize(
+// Downsampling before measuring compression doesn't work: how well an image
+// compresses depends on its detail *at the resolution it's encoded at*, and that
+// ratio isn't scale-invariant — shrinking first systematically over- or
+// under-states it depending on content. So this does a real encode at the actual
+// target dimensions and quality (same pipeline as the real conversion, minus EXIF/ICO
+// packaging, which barely move the needle on size) and reports the real byte count.
+// Always shown with a "~" prefix in the UI as a reminder that resize math / format
+// quirks can still shift the final number slightly. Returns null when no estimate
+// is meaningful (e.g. 'original' format, or the canvas can't encode).
+export async function estimateOutputSize(
   imageFile: ImageFile,
   settings: ConversionSettings,
-): number | null {
+): Promise<number | null> {
   if (settings.format === 'original') return imageFile.size;
 
-  const { width, height } = imageFile;
-  const pixels = width * height;
-  const q = settings.quality / 100;
+  const resizeOpts: ResizeOptions = {
+    resize: settings.resize,
+    resizePreset: settings.resizePreset,
+    width: settings.width,
+    height: settings.height,
+    allowUpscale: settings.allowUpscale,
+  };
+  let { width: targetWidth, height: targetHeight } = resolveTargetDimensions(
+    imageFile.width,
+    imageFile.height,
+    resizeOpts,
+  );
 
-  switch (settings.format) {
-    case 'jpeg': return Math.round(pixels * q * 0.12);
-    case 'webp': return Math.round(pixels * q * 0.08);
-    case 'avif': return Math.round(pixels * q * 0.05);
-    case 'png':  return Math.round(pixels * 0.5);
-    case 'ico': {
-      const w = Math.min(256, width);
-      const h = Math.min(256, height);
-      return Math.round(w * h * 4 + 22);
-    }
-    default: return null;
+  const isIco = settings.format === 'ico';
+  if (isIco) {
+    targetWidth = Math.min(256, targetWidth);
+    targetHeight = Math.min(256, targetHeight);
   }
+
+  const outputMime = getMimeType(settings.format, imageFile.file.type);
+  const encodeMime = isIco ? 'image/png' : outputMime;
+  const isLossy =
+    encodeMime === 'image/jpeg' || encodeMime === 'image/webp' || encodeMime === 'image/avif';
+  const quality = isLossy ? Math.max(0.01, Math.min(1, settings.quality / 100)) : undefined;
+
+  const img = new Image();
+  img.src = imageFile.previewUrl;
+  await img.decode().catch(() => {});
+
+  const canvas = document.createElement('canvas');
+  canvas.width = targetWidth;
+  canvas.height = targetHeight;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  if (encodeMime === 'image/jpeg') {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, targetWidth, targetHeight);
+  }
+  ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+  const blob: Blob | null = await new Promise(resolve => canvas.toBlob(resolve, encodeMime, quality));
+  if (!blob) return null;
+
+  return isIco ? blob.size + 22 : blob.size; // +22 for the ICO container header
 }
 
 // ── File loading ──────────────────────────────────────────────────────
@@ -216,7 +258,7 @@ export async function convertImageFallback(
     height: settings.height,
     allowUpscale: settings.allowUpscale,
   };
-  const { width: targetW, height: targetH } = resolveTargetDimensions(
+  let { width: targetW, height: targetH } = resolveTargetDimensions(
     imageFile.width,
     imageFile.height,
     resizeOpts,
@@ -224,6 +266,13 @@ export async function convertImageFallback(
 
   const outputMime = getMimeType(settings.format, imageFile.file.type);
   const isIco = outputMime === 'image/x-icon';
+
+  // ICO caps at 256×256 regardless of the resize toggle — otherwise the encoded
+  // ICO header (which always clamps to 256) would mismatch the embedded image data.
+  if (isIco) {
+    targetW = Math.min(256, targetW);
+    targetH = Math.min(256, targetH);
+  }
   const encodeMime = isIco ? 'image/png' : outputMime;
 
   const canvas = document.createElement('canvas');

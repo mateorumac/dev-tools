@@ -8,8 +8,8 @@ import {
   formatFileSize,
   formatSupportsQuality,
   formatIsLossless,
-  estimateOutputSize,
 } from './logic';
+import { useEstimatedSize } from './useEstimatedSize';
 import type { ConversionState, OverallProgress } from './useImageConverter';
 
 interface Props {
@@ -34,7 +34,7 @@ interface Props {
 const FORMATS: { id: OutputFormat; label: string }[] = [
   { id: 'jpeg', label: 'JPEG' },
   { id: 'png',  label: 'PNG' },
-  { id: 'webp', label: 'WebP' },
+  { id: 'webp', label: 'WEBP' },
   { id: 'avif', label: 'AVIF' },
   { id: 'ico',  label: 'ICO' },
 ];
@@ -72,12 +72,12 @@ export function SettingsPanel({
 
   // Estimated output size based on the first file (shown as a hint)
   const firstFile = files[0] ?? null;
-  const estimatedSize = firstFile ? estimateOutputSize(firstFile, settings) : null;
+  const estimatedSize = useEstimatedSize(firstFile, settings);
   const showEstimate = estimatedSize !== null && files.length > 0 && !done;
 
   const convertBtnLabel = overallProgress
-    ? `Converting ${overallProgress.done} of ${overallProgress.total}…`
-    : 'Convert images';
+    ? `Exporting ${overallProgress.done} of ${overallProgress.total}…`
+    : 'Export images';
 
   return (
     <div className="ic-card ic-settings">
@@ -297,12 +297,12 @@ export function SettingsPanel({
             onClick={onDownload}
             disabled={!hasFiles}
           >
+            <span>Download again</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               <polyline points="7 10 12 15 17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
             </svg>
-            Download
           </button>
         ) : (
           <button
@@ -319,11 +319,11 @@ export function SettingsPanel({
                 </svg>
                 {overallProgress
                   ? `${overallProgress.done} / ${overallProgress.total}`
-                  : 'Converting…'}
+                  : 'Exporting…'}
               </>
             ) : (
               <>
-                <span>Convert images</span>
+                <span>Export images</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" fill="currentColor" fillOpacity="0.2"/>
                   <path d="M19 15l.75 2.25L22 18l-2.25.75L19 21l-.75-2.25L16 18l2.25-.75L19 15z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" fill="currentColor" fillOpacity="0.2"/>

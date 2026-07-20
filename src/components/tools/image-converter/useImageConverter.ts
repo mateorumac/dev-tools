@@ -67,7 +67,17 @@ export interface UseImageConverterReturn {
 
 export function useImageConverter(): UseImageConverterReturn {
   const [files, setFiles] = useState<ImageFile[]>([]);
-  const [settings, setSettings] = useState<ConversionSettings>(loadSettings);
+  // Start from DEFAULT_SETTINGS (matching the server-rendered markup exactly) and
+  // apply anything persisted in localStorage only after mount. Reading localStorage
+  // in the initializer would make the first client render diverge from the SSR
+  // output whenever a returning visitor has non-default settings saved, causing a
+  // React hydration mismatch — which silently leaves some elements (e.g. format
+  // buttons) with the wrong event handlers attached until a full reload.
+  const [settings, setSettings] = useState<ConversionSettings>(DEFAULT_SETTINGS);
+
+  useEffect(() => {
+    setSettings(loadSettings());
+  }, []);
   const [conversions, setConversions] = useState<Map<string, ConvertedImage>>(new Map());
   const [fileStatuses, setFileStatuses] = useState<Map<string, FileState>>(new Map());
   const [conversionState, setConversionState] = useState<ConversionState>('idle');
@@ -287,6 +297,56 @@ export function useImageConverter(): UseImageConverterReturn {
     [workerRef],
   );
 
+  // ── Download ──────────────────────────────────────────────────────
+
+  // Shared by the automatic post-export download and the manual re-download button.
+  const downloadConverted = useCallback(async (
+    targetFiles: ImageFile[],
+    convertedMap: Map<string, ConvertedImage>,
+    format: OutputFormat,
+  ) => {
+    const converted = targetFiles
+      .map(f => ({ file: f, conv: convertedMap.get(f.id) }))
+      .filter((pair): pair is { file: ImageFile; conv: ConvertedImage } => pair.conv !== undefined);
+
+    if (converted.length === 0) return;
+
+    if (converted.length === 1) {
+      const { file, conv } = converted[0];
+      const a = document.createElement('a');
+      a.href = conv.url;
+      a.download = getOutputFilename(file.name, format);
+      a.click();
+      trackEvent('tool_action', { tool: 'image-converter', action: 'download', format, count: 1 });
+      showBookmarkPrompt();
+      return;
+    }
+
+    try {
+      const entries = converted.map(({ file, conv }) => ({
+        name: getOutputFilename(file.name, format),
+        data: conv.blob,
+      }));
+      const zipBlob = await createZip(entries);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = 'converted-images.zip';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      trackEvent('tool_action', { tool: 'image-converter', action: 'download', format, count: converted.length });
+      showBookmarkPrompt();
+    } catch (err) {
+      console.error('ZIP creation failed:', err);
+    }
+  }, []);
+
+  const downloadAll = useCallback(
+    () => downloadConverted(files, conversions, settings.format),
+    [files, conversions, settings.format, downloadConverted],
+  );
+
+  // ── Export (convert + auto-download) ────────────────────────────────
+
   const convert = useCallback(async () => {
     if (files.length === 0 || conversionState === 'converting') return;
 
@@ -328,50 +388,13 @@ export function useImageConverter(): UseImageConverterReturn {
       trackEvent('tool_action', { tool: 'image-converter', action: 'convert', format: settings.format, count: accumulated.size });
       showToast(
         accumulated.size === 1
-          ? 'Image converted successfully!'
-          : `${accumulated.size} images converted — ready to download!`,
+          ? 'Image exported successfully!'
+          : `${accumulated.size} images exported!`,
         { variant: 'success' },
       );
+      await downloadConverted(files, accumulated, settings.format);
     }
-  }, [files, settings, conversionState, convertFile]);
-
-  // ── Download ──────────────────────────────────────────────────────
-
-  const downloadAll = useCallback(async () => {
-    const converted = files
-      .map(f => ({ file: f, conv: conversions.get(f.id) }))
-      .filter((pair): pair is { file: ImageFile; conv: ConvertedImage } => pair.conv !== undefined);
-
-    if (converted.length === 0) return;
-
-    if (converted.length === 1) {
-      const { file, conv } = converted[0];
-      const a = document.createElement('a');
-      a.href = conv.url;
-      a.download = getOutputFilename(file.name, settings.format);
-      a.click();
-      trackEvent('tool_action', { tool: 'image-converter', action: 'download', format: settings.format, count: 1 });
-      showBookmarkPrompt();
-      return;
-    }
-
-    try {
-      const entries = converted.map(({ file, conv }) => ({
-        name: getOutputFilename(file.name, settings.format),
-        data: conv.blob,
-      }));
-      const zipBlob = await createZip(entries);
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(zipBlob);
-      a.download = 'converted-images.zip';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-      trackEvent('tool_action', { tool: 'image-converter', action: 'download', format: settings.format, count: converted.length });
-      showBookmarkPrompt();
-    } catch (err) {
-      console.error('ZIP creation failed:', err);
-    }
-  }, [files, conversions, settings.format]);
+  }, [files, settings, conversionState, convertFile, downloadConverted]);
 
   return {
     files,

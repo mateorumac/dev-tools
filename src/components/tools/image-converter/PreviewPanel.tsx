@@ -1,12 +1,12 @@
 import { useState, useRef, useCallback } from 'react';
 import {
   formatFileSize,
-  estimateOutputSize,
   type ImageFile,
   type ConversionSettings,
   type ConvertedImage,
   type FileState,
 } from './logic';
+import { useEstimatedSize } from './useEstimatedSize';
 import type { ConversionState } from './useImageConverter';
 
 interface Props {
@@ -24,6 +24,10 @@ function getEstDimensions(
   file: ImageFile,
   settings: ConversionSettings,
 ): { w: number; h: number } {
+  if (settings.format === 'ico' && !settings.resize) {
+    return { w: Math.min(256, file.width), h: Math.min(256, file.height) };
+  }
+
   if (!settings.resize) return { w: file.width, h: file.height };
 
   if (settings.format === 'ico') {
@@ -75,7 +79,7 @@ export function PreviewPanel({
     ? Math.round((1 - conv.size / file.size) * 100)
     : null;
 
-  const estimatedBytes = file && !conv ? estimateOutputSize(file, settings) : null;
+  const estimatedBytes = useEstimatedSize(!conv ? file : null, settings);
   const estDims = file && !conv ? getEstDimensions(file, settings) : null;
   const estSavingsPct = file && estimatedBytes !== null
     ? Math.round((1 - estimatedBytes / file.size) * 100)
@@ -168,13 +172,11 @@ export function PreviewPanel({
           {/* ── Original pane ───────────────────────────────────────── */}
           <div className="ic-preview__pane">
             <div className="ic-preview__pane-hd">
-              <span className="ic-preview__pane-label">Original</span>
+              <span className="ic-preview__pane-label">Original ({file.format})</span>
               <div className="ic-preview__pane-meta">
                 <span>{formatFileSize(file.size)}</span>
                 <span className="ic-sep" aria-hidden="true">·</span>
                 <span>{file.width}&thinsp;×&thinsp;{file.height}</span>
-                <span className="ic-sep" aria-hidden="true">·</span>
-                <span>{file.format}</span>
               </div>
             </div>
             <button
