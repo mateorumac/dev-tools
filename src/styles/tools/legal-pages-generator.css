@@ -1358,7 +1358,7 @@
 
 @media (max-width: 768px) {
   .lp-hero__title { font-size: var(--text-3xl); }
-  .lp-hero__icon-wrap { width: 56px; height: 56px; }
+  .lp-hero__icon-wrap { width: 64px; height: 64px; }
 
   .lp-layout {
     grid-template-columns: 1fr;
@@ -1394,7 +1394,6 @@
 
 @media (max-width: 480px) {
   .lp-hero__inner { flex-direction: column; gap: var(--space-3); }
-  .lp-hero__icon-wrap { display: none; }
   .lp-hero__title { font-size: var(--text-2xl); }
 
   .lp-features { grid-template-columns: 1fr; }
@@ -1407,4 +1406,9 @@
   .lp-export-copy-btns { flex-direction: column; }
 
   .lp-doc-tab { flex: 0 0 auto; }
+}
+
+/* Hero icon box ≤600px — matches image-converter (64px ≤768px set above) */
+@media (max-width: 600px) {
+  .lp-hero__icon-wrap { width: 52px; height: 52px; }
 }

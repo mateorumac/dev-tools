@@ -246,6 +246,28 @@ export const tools: Tool[] = [
     related: ["color-contrast-checker", "seo-package-generator", "legal-pages-generator"],
     addedAt: "2025-01-01",
   },
+  {
+    id: "mockup-generator",
+    slug: "mockup-generator",
+    title: "Mockup Generator",
+    shortDescription: "Frame any screenshot in a macOS-style window and download it as PNG, WebP, or SVG.",
+    description:
+      "Drop in a screenshot and get it framed in a white or black macOS window with traffic lights and a soft shadow. Download a transparent PNG or WebP at the width you need, or an editable SVG.",
+    category: "images",
+    status: "live",
+    tags: ["mockup", "screenshot", "mac window", "browser frame", "images"],
+    icon: "mockup",
+    featured: false,
+    accent: accents.rose,
+    seo: {
+      title: "Free Screenshot Mockup Generator — dev-tools",
+      description:
+        "Free screenshot mockup generator. Frame your screenshot in a macOS window (white or black) and download a transparent PNG, WebP, or editable SVG — no upload, runs in your browser.",
+      keywords: ["screenshot mockup generator", "mac window mockup", "macos window frame screenshot", "screenshot frame generator", "browser mockup generator"],
+    },
+    related: ["image-converter", "og-image-generator"],
+    addedAt: "2026-09-24",
+  },
 ];
 
 export const getTool = (id: string): Tool => {

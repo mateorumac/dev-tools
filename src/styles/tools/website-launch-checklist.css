@@ -69,6 +69,11 @@
   transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
+/* Hero icon box on mobile — matches image-converter: 64px ≤768px, 52px ≤600px, never smaller */
+@media (max-width: 768px) {
+  .wlc-hero__icon-wrap { width: 64px; height: 64px; }
+}
+
 .wlc-hero__content {
   flex: 1;
   min-width: 0;
@@ -162,7 +167,6 @@
 @media (max-width: 400px) {
   .wlc-hero { padding-block: var(--space-3) var(--space-5); }
   .wlc-hero__title { font-size: var(--text-xl); }
-  .wlc-hero__icon-wrap { width: 44px; height: 44px; }
 }
 
 /* ---- Features grid ------------------------------------------------ */

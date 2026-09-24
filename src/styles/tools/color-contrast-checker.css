@@ -67,6 +67,11 @@
   transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
+/* Hero icon box on mobile — matches image-converter: 64px ≤768px, 52px ≤600px, never smaller */
+@media (max-width: 768px) {
+  .ccc-hero__icon-wrap { width: 64px; height: 64px; }
+}
+
 .ccc-hero__content {
   flex: 1;
   min-width: 0;
@@ -1060,7 +1065,6 @@
 @media (max-width: 400px) {
   .ccc-hero { padding-block: var(--space-3) var(--space-5); }
   .ccc-hero__title { font-size: var(--text-xl); }
-  .ccc-hero__icon-wrap { width: 44px; height: 44px; }
 
   .ccc-features { grid-template-columns: 1fr; }
 }

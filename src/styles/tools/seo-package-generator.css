@@ -81,6 +81,11 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* Hero icon box on mobile — matches image-converter: 64px ≤768px, 52px ≤600px, never smaller */
+@media (max-width: 768px) {
+  .sp-hero__icon-wrap { width: 64px; height: 64px; }
+}
+
 .sp-hero__content {
   flex: 1;
   min-width: 0;
@@ -1570,7 +1575,6 @@
 @media (max-width: 400px) {
   .sp-hero { padding-block: var(--space-3) var(--space-5); }
   .sp-hero__title { font-size: var(--text-xl); }
-  .sp-hero__icon-wrap { width: 44px; height: 44px; }
 
   /* Tightest padding at smallest widths */
   .sp-form { padding: var(--space-3) var(--space-3) 0; }

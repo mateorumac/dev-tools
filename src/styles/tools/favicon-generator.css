@@ -68,6 +68,11 @@
   transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
+/* Hero icon box on mobile — matches image-converter: 64px ≤768px, 52px ≤600px, never smaller */
+@media (max-width: 768px) {
+  .fg-hero__icon-wrap { width: 64px; height: 64px; }
+}
+
 .fg-hero__content {
   flex: 1;
   min-width: 0;
@@ -165,7 +170,6 @@
 @media (max-width: 400px) {
   .fg-hero { padding-block: var(--space-3) var(--space-5); }
   .fg-hero__title { font-size: var(--text-xl); }
-  .fg-hero__icon-wrap { width: 44px; height: 44px; }
 }
 
 /* ---- Two-column layout -------------------------------------------- */

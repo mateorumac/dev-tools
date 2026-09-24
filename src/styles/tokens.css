@@ -95,6 +95,12 @@
   --color-primary-solid:       var(--teal-700);
   --color-primary-solid-hover: var(--teal-800);
 
+  /* Fixed preview stages for image tools — a "light" or "dark" backdrop
+     must look the same regardless of site theme, so, like the solid
+     accent above, these are intentionally NOT redefined in dark mode. */
+  --color-stage-light: var(--gray-200);
+  --color-stage-dark:  var(--gray-900);
+
   /* States */
   --color-success:      var(--green-600);
   --color-success-bg:   var(--green-50);

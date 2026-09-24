@@ -1704,6 +1704,21 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   color: #C2410C;
 }
 
+body[data-tool="mockup-generator"] .site-header__logo-mark,
+body[data-tool="mockup-generator"] .site-header__cta,
+body[data-tool="mockup-generator"] .site-footer__cta {
+  background-color: #BE123C;
+}
+
+body[data-tool="mockup-generator"] .site-header__cta:hover,
+body[data-tool="mockup-generator"] .site-footer__cta:hover {
+  background-color: #9F1239;
+}
+
+body[data-tool="mockup-generator"] .site-footer__privacy-icon {
+  color: #BE123C;
+}
+
 @media (max-width: 768px) {
   /* Mobile header CTA becomes a ghost circle — recolor its border/text too */
   body[data-tool="legal-pages-generator"] .site-header__cta {
@@ -1786,6 +1801,16 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
     border-color: #C2410C;
   }
 
+  body[data-tool="mockup-generator"] .site-header__cta {
+    background-color: var(--white);
+    color: #BE123C;
+    border-color: #BE123C;
+  }
+  body[data-tool="mockup-generator"] .site-header__cta:hover {
+    background-color: #FFF1F2;
+    border-color: #BE123C;
+  }
+
   /* Each per-tool ghost-circle CTA above hardcodes a white base + light
      hover tint against its fixed accent hex — correct in light mode, but
      the white base and light hover fills need a dark-safe swap so the
@@ -1797,7 +1822,8 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   :root[data-theme="dark"] body[data-tool="website-launch-checklist"] .site-header__cta,
   :root[data-theme="dark"] body[data-tool="favicon-generator"] .site-header__cta,
   :root[data-theme="dark"] body[data-tool="og-image-generator"] .site-header__cta,
-  :root[data-theme="dark"] body[data-tool="cookie-consent-builder"] .site-header__cta {
+  :root[data-theme="dark"] body[data-tool="cookie-consent-builder"] .site-header__cta,
+  :root[data-theme="dark"] body[data-tool="mockup-generator"] .site-header__cta {
     background-color: var(--color-surface);
   }
 
@@ -1809,6 +1835,7 @@ body[data-tool="cookie-consent-builder"] .site-footer__privacy-icon {
   :root[data-theme="dark"] body[data-tool="favicon-generator"] .site-header__cta:hover { background-color: color-mix(in srgb, #7E22CE 18%, var(--color-surface)); }
   :root[data-theme="dark"] body[data-tool="og-image-generator"] .site-header__cta:hover { background-color: color-mix(in srgb, #B45309 18%, var(--color-surface)); }
   :root[data-theme="dark"] body[data-tool="cookie-consent-builder"] .site-header__cta:hover { background-color: color-mix(in srgb, #C2410C 18%, var(--color-surface)); }
+  :root[data-theme="dark"] body[data-tool="mockup-generator"] .site-header__cta:hover { background-color: color-mix(in srgb, #BE123C 18%, var(--color-surface)); }
 }
 
 /* ================================================================== */

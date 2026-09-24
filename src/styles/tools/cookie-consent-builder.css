@@ -67,6 +67,15 @@
   transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
+/* Hero icon box on mobile — matches image-converter: 64px ≤768px, 52px ≤600px, never smaller */
+@media (max-width: 768px) {
+  .ccb-hero__icon-wrap { width: 64px; height: 64px; }
+}
+
+@media (max-width: 600px) {
+  .ccb-hero__icon-wrap { width: 52px; height: 52px; }
+}
+
 .ccb-hero__content { flex: 1; min-width: 0; padding-top: var(--space-1); }
 
 .ccb-hero__top-row {

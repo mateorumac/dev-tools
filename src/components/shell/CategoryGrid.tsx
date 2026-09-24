@@ -22,6 +22,7 @@ const iconPaths: Record<string, string> = {
   checklist: `<path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9.5 1.5h5v3h-5z"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="m8.5 11 1.2 1.2L11.5 10M8.5 16l1.2 1.2 1.8-2"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M13.5 11.5h3M13.5 16.5h3"/>`,
   contrast: `<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/>`,
   ogimage: `<rect x="2" y="4" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="10" r="1.5" fill="currentColor" stroke="none"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="m2 15 5-4 4 3 3-2 6 4"/>`,
+  mockup: `<rect x="2.5" y="4" width="19" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" d="M2.5 8.5h19"/><circle cx="5.5" cy="6.25" r="0.9" fill="currentColor" stroke="none"/><circle cx="8" cy="6.25" r="0.9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="6.25" r="0.9" fill="currentColor" stroke="none"/>`,
 };
 
 function ToolIconSvg({ icon, size }: { icon: string; size: number }) {

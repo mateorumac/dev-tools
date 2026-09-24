@@ -1,0 +1,11 @@
+---
+import ToolLayout from "@/layouts/ToolLayout.astro";
+import { getTool } from "@/data/tools";
+import { MockupGenerator as MockupGeneratorIsland } from "@/components/tools/mockup-generator/MockupGenerator";
+
+const tool = getTool("mockup-generator");
+---
+
+<ToolLayout tool={tool} hideHeader={true}>
+  <MockupGeneratorIsland client:load />
+</ToolLayout>

@@ -114,7 +114,7 @@ When deploying under `mateorumac.com/tools`, set `base: '/tools'` in `astro.conf
 
 ## Adding a New Tool
 
-Three steps:
+Four steps:
 
 ### 1. Add to the registry
 
@@ -171,7 +171,13 @@ ControlsPanel.tsx   # Settings/input UI (optional)
 ResultPanel.tsx     # Output/preview UI (optional)
 ```
 
-The landing grid, SEO, breadcrumbs, and sitemap update automatically from the registry. Nothing else needs to change.
+### 4. Styles and site chrome
+
+- Add `src/styles/tools/my-tool.css` and `@import` it in `src/styles/global.css` under `layer(components)`.
+- **Color the header and footer in the tool's accent.** In `src/styles/components.css`, under "PER-TOOL CHROME ACCENT", copy an existing tool's `body[data-tool="…"]` rules. There are three parts: the base rules, the mobile ghost-circle CTA, and the dark-theme overrides. Change them to your slug and accent. See the "Adding a New Tool" section in `CLAUDE.md` for the full checklist.
+- Add the tool to `toolLinks` in `src/components/shell/Footer.astro`. A new icon id also needs its SVG in `ToolIcon.astro` and `CategoryGrid.tsx`.
+
+The landing grid, SEO, breadcrumbs, and sitemap update automatically from the registry.
 
 ---
 

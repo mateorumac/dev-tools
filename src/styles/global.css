@@ -16,4 +16,5 @@
 @import "./tools/favicon-generator.css"       layer(components);
 @import "./tools/cookie-consent-builder.css"  layer(components);
 @import "./tools/og-image-generator.css"      layer(components);
+@import "./tools/mockup-generator.css"        layer(components);
 @import "./utilities.css"              layer(utilities);
