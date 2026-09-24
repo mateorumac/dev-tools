@@ -65,7 +65,7 @@ const accentVars = tool
     />
   </head>
   <body class="page" data-tool={tool?.slug} style={accentVars}>
-    <Header />
+    <Header overHero={isHome} />
     <main class="page__main" id="main-content">
       <slot />
     </main>

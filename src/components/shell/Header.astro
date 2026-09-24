@@ -2,9 +2,20 @@
 import GlobalSearch from "@/components/shell/GlobalSearch";
 import { tools } from "@/data/tools";
 import { withBase } from "@/lib/url";
+
+interface Props {
+  /** Start transparent, for pages whose first section is the landing hero.
+   *  The page's own script takes over on scroll. */
+  overHero?: boolean;
+}
+
+const { overHero = false } = Astro.props;
 ---
 
-<header class="site-header" role="banner">
+<header
+  class:list={["site-header", { "site-header--transparent": overHero }]}
+  role="banner"
+>
   <div class="container">
     <div class="site-header__inner">
 

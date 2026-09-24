@@ -101,6 +101,23 @@
   --color-stage-light: var(--gray-200);
   --color-stage-dark:  var(--gray-900);
 
+  /* Landing hero stage. The horizon/wave/crest values feed the WebGL waves
+     and must stay plain hex primitives (no color-mix) so JS can resolve them;
+     the canvas re-reads them when the theme changes. */
+  --color-hero-bg:          var(--gray-100);
+  --color-hero-horizon:     var(--teal-200);
+  --color-hero-wave:        var(--teal-400);
+  --color-hero-crest:       var(--teal-700);
+  /* Canvas alpha multiplier: the shader's haze reads rich on near-black but
+     washed out on off-white, so light mode pushes it more opaque. */
+  --hero-waves-opacity:     2;
+  --color-hero-text:        var(--gray-900);
+  --color-hero-text-muted:  var(--gray-800);
+  --color-hero-icon-bg:     color-mix(in srgb, var(--teal-700) 14%, transparent);
+  --color-hero-accent:      var(--teal-700);  /* eyebrow, icons */
+  --color-hero-accent-from: var(--teal-800);  /* title accent gradient */
+  --color-hero-accent-to:   var(--teal-600);
+
   /* States */
   --color-success:      var(--green-600);
   --color-success-bg:   var(--green-50);
@@ -255,6 +272,19 @@
   --color-primary-subtle: color-mix(in srgb, var(--teal-400) 16%, var(--dark-surface));
   --color-primary-text:   var(--teal-400);
   --color-focus-ring:     var(--teal-400);
+
+  /* Landing hero stage — night version */
+  --color-hero-bg:          var(--gray-950);
+  --color-hero-horizon:     var(--teal-600);
+  --color-hero-wave:        var(--teal-400);
+  --color-hero-crest:       var(--teal-100);
+  --hero-waves-opacity:     1;
+  --color-hero-text:        var(--white);
+  --color-hero-text-muted:  color-mix(in srgb, var(--white) 72%, transparent);
+  --color-hero-icon-bg:     color-mix(in srgb, var(--white) 10%, transparent);
+  --color-hero-accent:      var(--teal-400);
+  --color-hero-accent-from: var(--teal-100);
+  --color-hero-accent-to:   var(--teal-400);
 
   /* States */
   --color-success:      var(--green-400);
