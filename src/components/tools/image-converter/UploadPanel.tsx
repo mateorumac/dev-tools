@@ -110,7 +110,6 @@ export function UploadPanel({
               </svg>
               Choose files
             </button>
-            <span className="ic-upload-or">or drag &amp; drop</span>
           </div>
 
           <input

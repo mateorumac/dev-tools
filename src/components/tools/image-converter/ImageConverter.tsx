@@ -109,25 +109,25 @@ export function ImageConverter() {
       <DragOverlay visible={isDragging} />
 
       {/* ── Tool Hero ──────────────────────────────────────────────── */}
-      <div className="ic-hero">
-        <div className="ic-hero__inner">
-          <div className="ic-hero__icon-wrap" style={{ color: 'var(--teal-700)' }}>
+      <div className="tool-hero">
+        <div className="tool-hero__inner">
+          <div className="tool-hero__icon-wrap" style={{ color: 'var(--teal-700)' }}>
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="1.75"/>
               <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/>
               <path d="m3 15 5-5 4 4 3-3 6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
-          <div className="ic-hero__content">
-            <div className="ic-hero__top-row">
-              <span className="ic-hero__category">Images</span>
+          <div className="tool-hero__content">
+            <div className="tool-hero__top-row">
+              <span className="tool-hero__category">Images</span>
             </div>
-            <h1 className="ic-hero__title">Image Converter &amp; Optimizer</h1>
-            <p className="ic-hero__desc">
+            <h1 className="tool-hero__title">Image Converter &amp; Optimizer</h1>
+            <p className="tool-hero__desc">
               Free image converter and compressor. Convert PNG, JPEG, WebP, AVIF, and ICO, resize, and reduce file size — all in your browser.
             </p>
-            <p className="ic-hero__privacy">
-              <span className="ic-hero__privacy-icon" aria-hidden="true">
+            <p className="tool-hero__privacy">
+              <span className="tool-hero__privacy-icon" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -202,7 +202,7 @@ export function ImageConverter() {
       />
 
       {/* ── Feature cards ─────────────────────────────────────────── */}
-      <div className="ic-features" aria-label="Tool features">
+      <div className="tool-features" aria-label="Tool features">
         {[
           {
             icon: (
@@ -245,42 +245,42 @@ export function ImageConverter() {
             desc: 'Convert multiple images at once with ease.',
           },
         ].map(({ icon, title, desc }) => (
-          <div key={title} className="ic-feature">
-            <div className="ic-feature__icon" aria-hidden="true">{icon}</div>
-            <div className="ic-feature__body">
-              <p className="ic-feature__title">{title}</p>
-              <p className="ic-feature__desc">{desc}</p>
+          <div key={title} className="tool-feature">
+            <div className="tool-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="tool-feature__body">
+              <p className="tool-feature__title">{title}</p>
+              <p className="tool-feature__desc">{desc}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* ── About + Related ───────────────────────────────────────── */}
-      <div className="ic-about-related">
-        <div className="ic-about">
-          <h2 className="ic-section-title">About this tool</h2>
-          <p className="ic-about__body">
+      <div className="tool-extras">
+        <div className="tool-about">
+          <h2 className="tool-section-title">About this tool</h2>
+          <p className="tool-about__body">
             Image Converter &amp; Optimizer is a fast, private, and free tool that runs entirely
             in your browser using Web Workers and the Canvas API. It supports all modern image
             formats and gives you full control over quality, size, and optimization.
           </p>
-          <div className="ic-about__perfect-for">
-            <p className="ic-about__perfect-label">Perfect for</p>
-            <div className="ic-about__tags">
+          <div className="tool-about__perfect-for">
+            <p className="tool-about__perfect-label">Perfect for</p>
+            <div className="tool-about__tags">
               {['Web images', 'Product photos', 'Blog posts', 'App icons', 'Social media'].map(tag => (
-                <span key={tag} className="ic-about__tag">{tag}</span>
+                <span key={tag} className="tool-about__tag">{tag}</span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="ic-related">
-          <h2 className="ic-section-title">Related tools</h2>
-          <div className="ic-related-list">
+        <div className="tool-related">
+          <h2 className="tool-section-title">Related tools</h2>
+          <div className="tool-related__list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={toolHref(tool.slug)} className="ic-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="tool-related__item">
                 <span
-                  className="ic-related-icon related-icon"
+                  className="tool-related__icon related-icon"
                   style={{
                     "--tool-color-lt": tool.accent.color,
                     "--tool-color-subtle-lt": tool.accent.subtle,
@@ -291,11 +291,11 @@ export function ImageConverter() {
                 >
                   {RELATED_ICONS[tool.slug] ?? null}
                 </span>
-                <div className="ic-related-content">
-                  <span className="ic-related-name">{tool.title}</span>
-                  <span className="ic-related-desc">{tool.shortDescription}</span>
+                <div className="tool-related__content">
+                  <span className="tool-related__name">{tool.title}</span>
+                  <span className="tool-related__desc">{tool.shortDescription}</span>
                 </div>
-                <svg className="ic-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg className="tool-related__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>

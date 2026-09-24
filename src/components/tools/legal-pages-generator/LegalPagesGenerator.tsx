@@ -71,9 +71,9 @@ export function LegalPagesGenerator() {
     <div className="lp-root">
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
-      <div className="lp-hero">
-        <div className="lp-hero__inner">
-          <div className="lp-hero__icon-wrap" aria-hidden="true">
+      <div className="tool-hero">
+        <div className="tool-hero__inner">
+          <div className="tool-hero__icon-wrap" aria-hidden="true">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               <polyline points="14 2 14 8 20 8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
@@ -82,16 +82,16 @@ export function LegalPagesGenerator() {
               <polyline points="10 9 9 9 8 9" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
             </svg>
           </div>
-          <div className="lp-hero__content">
-            <div className="lp-hero__top-row">
-              <span className="lp-hero__category">Legal</span>
+          <div className="tool-hero__content">
+            <div className="tool-hero__top-row">
+              <span className="tool-hero__category">Legal</span>
             </div>
-            <h1 className="lp-hero__title">Legal Pages Generator</h1>
-            <p className="lp-hero__desc">
+            <h1 className="tool-hero__title">Legal Pages Generator</h1>
+            <p className="tool-hero__desc">
               Free privacy policy generator, terms &amp; conditions generator, cookie policy and disclaimer generator for your website or app. Customize, preview and export instantly.
             </p>
-            <p className="lp-hero__privacy">
-              <span className="lp-hero__privacy-icon" aria-hidden="true">
+            <p className="tool-hero__privacy">
+              <span className="tool-hero__privacy-icon" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -150,7 +150,7 @@ export function LegalPagesGenerator() {
       />
 
       {/* ── Feature cards ─────────────────────────────────────────────── */}
-      <div className="lp-features" aria-label="Tool features">
+      <div className="tool-features" aria-label="Tool features">
         {[
           {
             icon: (
@@ -192,40 +192,40 @@ export function LegalPagesGenerator() {
             desc: 'Download as .md or .html and use anywhere.',
           },
         ].map(({ icon, title, desc }) => (
-          <div key={title} className="lp-feature">
-            <div className="lp-feature__icon" aria-hidden="true">{icon}</div>
-            <div className="lp-feature__body">
-              <p className="lp-feature__title">{title}</p>
-              <p className="lp-feature__desc">{desc}</p>
+          <div key={title} className="tool-feature">
+            <div className="tool-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="tool-feature__body">
+              <p className="tool-feature__title">{title}</p>
+              <p className="tool-feature__desc">{desc}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* ── About + Related ───────────────────────────────────────────── */}
-      <div className="lp-about-related">
-        <div className="lp-about">
-          <h2 className="lp-section-title">About this tool</h2>
-          <p className="lp-about__body">
+      <div className="tool-extras">
+        <div className="tool-about">
+          <h2 className="tool-section-title">About this tool</h2>
+          <p className="tool-about__body">
             Legal Pages Generator helps you create essential legal documents for your website or app in minutes. Choose your options, review the live preview, and export clean, ready-to-use Markdown or HTML files.
           </p>
-          <div className="lp-about__perfect-for">
-            <p className="lp-about__perfect-label">Perfect for</p>
-            <div className="lp-about__tags">
+          <div className="tool-about__perfect-for">
+            <p className="tool-about__perfect-label">Perfect for</p>
+            <div className="tool-about__tags">
               {['SaaS products', 'Blogs', 'Agencies', 'Ecommerce', 'Developer tools', 'Portfolios'].map(tag => (
-                <span key={tag} className="lp-about__tag">{tag}</span>
+                <span key={tag} className="tool-about__tag">{tag}</span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="lp-related">
-          <h2 className="lp-section-title">Related tools</h2>
-          <div className="lp-related-list">
+        <div className="tool-related">
+          <h2 className="tool-section-title">Related tools</h2>
+          <div className="tool-related__list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={toolHref(tool.slug)} className="lp-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="tool-related__item">
                 <span
-                  className="lp-related-icon related-icon"
+                  className="tool-related__icon related-icon"
                   style={{
                     "--tool-color-lt": tool.accent.color,
                     "--tool-color-subtle-lt": tool.accent.subtle,
@@ -236,11 +236,11 @@ export function LegalPagesGenerator() {
                 >
                   {RELATED_ICONS[tool.slug] ?? null}
                 </span>
-                <div className="lp-related-content">
-                  <span className="lp-related-name">{tool.title}</span>
-                  <span className="lp-related-desc">{tool.shortDescription}</span>
+                <div className="tool-related__content">
+                  <span className="tool-related__name">{tool.title}</span>
+                  <span className="tool-related__desc">{tool.shortDescription}</span>
                 </div>
-                <svg className="lp-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg className="tool-related__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>

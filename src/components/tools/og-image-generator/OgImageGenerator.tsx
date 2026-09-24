@@ -44,26 +44,26 @@ export function OgImageGenerator() {
     <div className="og-root">
 
       {/* ── Tool Hero ──────────────────────────────────────────────── */}
-      <div className="og-hero">
-        <div className="og-hero__inner">
-          <div className="og-hero__icon-wrap" aria-hidden="true">
+      <div className="tool-hero">
+        <div className="tool-hero__inner">
+          <div className="tool-hero__icon-wrap" aria-hidden="true">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
               <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.75"/>
               <circle cx="8" cy="11" r="1.5" fill="currentColor" stroke="none"/>
               <path d="m2 16 5-4 4 3 3-2 6 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
-          <div className="og-hero__content">
-            <div className="og-hero__top-row">
-              <span className="og-hero__category">SEO</span>
+          <div className="tool-hero__content">
+            <div className="tool-hero__top-row">
+              <span className="tool-hero__category">SEO</span>
             </div>
-            <h1 className="og-hero__title">Open Graph Image Generator</h1>
-            <p className="og-hero__desc">
+            <h1 className="tool-hero__title">Open Graph Image Generator</h1>
+            <p className="tool-hero__desc">
               Free Open Graph and Twitter card image generator. Build a social share image from your title, brand, and logo, then
               download it and copy the meta tags.
             </p>
-            <p className="og-hero__privacy">
-              <span className="og-hero__privacy-icon" aria-hidden="true">
+            <p className="tool-hero__privacy">
+              <span className="tool-hero__privacy-icon" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -133,7 +133,7 @@ export function OgImageGenerator() {
       />
 
       {/* ── Feature cards ─────────────────────────────────────────── */}
-      <div className="og-features" aria-label="Tool features">
+      <div className="tool-features" aria-label="Tool features">
         {[
           {
             icon: (
@@ -176,44 +176,44 @@ export function OgImageGenerator() {
             desc: 'OG and Twitter meta tags built for you.',
           },
         ].map(({ icon, title, desc }) => (
-          <div key={title} className="og-feature">
-            <div className="og-feature__icon" aria-hidden="true">{icon}</div>
-            <div className="og-feature__body">
-              <p className="og-feature__title">{title}</p>
-              <p className="og-feature__desc">{desc}</p>
+          <div key={title} className="tool-feature">
+            <div className="tool-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="tool-feature__body">
+              <p className="tool-feature__title">{title}</p>
+              <p className="tool-feature__desc">{desc}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* ── About + Related ───────────────────────────────────────── */}
-      <div className="og-about-related">
-        <div className="og-about">
-          <h2 className="og-section-title">About this tool</h2>
-          <p className="og-about__body">
+      <div className="tool-extras">
+        <div className="tool-about">
+          <h2 className="tool-section-title">About this tool</h2>
+          <p className="tool-about__body">
             Open Graph Image Generator builds your share image from a title, subtitle,
             brand name, and logo, rendered with the Canvas API entirely in your browser.
             Text wraps and scales to fit automatically, so the layout holds up across
             every size. Export PNG, JPEG, or WebP, grab all four sizes at once as a ZIP,
             and copy the matching meta tags straight into your page head.
           </p>
-          <div className="og-about__perfect-for">
-            <p className="og-about__perfect-label">Perfect for</p>
-            <div className="og-about__tags">
+          <div className="tool-about__perfect-for">
+            <p className="tool-about__perfect-label">Perfect for</p>
+            <div className="tool-about__tags">
               {['Blog posts', 'Landing pages', 'Product launches', 'Social sharing'].map(tag => (
-                <span key={tag} className="og-about__tag">{tag}</span>
+                <span key={tag} className="tool-about__tag">{tag}</span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="og-related">
-          <h2 className="og-section-title">Related tools</h2>
-          <div className="og-related-list">
+        <div className="tool-related">
+          <h2 className="tool-section-title">Related tools</h2>
+          <div className="tool-related__list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={toolHref(tool.slug)} className="og-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="tool-related__item">
                 <span
-                  className="og-related-icon related-icon"
+                  className="tool-related__icon related-icon"
                   style={{
                     "--tool-color-lt": tool.accent.color,
                     "--tool-color-subtle-lt": tool.accent.subtle,
@@ -224,11 +224,11 @@ export function OgImageGenerator() {
                 >
                   {RELATED_ICONS[tool.slug] ?? null}
                 </span>
-                <div className="og-related-content">
-                  <span className="og-related-name">{tool.title}</span>
-                  <span className="og-related-desc">{tool.shortDescription}</span>
+                <div className="tool-related__content">
+                  <span className="tool-related__name">{tool.title}</span>
+                  <span className="tool-related__desc">{tool.shortDescription}</span>
                 </div>
-                <svg className="og-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg className="tool-related__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>

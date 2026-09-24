@@ -45,9 +45,9 @@ export function MockupGenerator() {
     <div className="mk-root">
 
       {/* ── Tool Hero ──────────────────────────────────────────────── */}
-      <div className="mk-hero">
-        <div className="mk-hero__inner">
-          <div className="mk-hero__icon-wrap" aria-hidden="true">
+      <div className="tool-hero">
+        <div className="tool-hero__inner">
+          <div className="tool-hero__icon-wrap" aria-hidden="true">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
               <rect x="2.5" y="4" width="19" height="16" rx="2" stroke="currentColor" strokeWidth="1.75"/>
               <path d="M2.5 8.5h19" stroke="currentColor" strokeWidth="1.75"/>
@@ -56,17 +56,17 @@ export function MockupGenerator() {
               <circle cx="10.5" cy="6.25" r="0.9" fill="currentColor"/>
             </svg>
           </div>
-          <div className="mk-hero__content">
-            <div className="mk-hero__top-row">
-              <span className="mk-hero__category">Images</span>
+          <div className="tool-hero__content">
+            <div className="tool-hero__top-row">
+              <span className="tool-hero__category">Images</span>
             </div>
-            <h1 className="mk-hero__title">Mockup Generator</h1>
-            <p className="mk-hero__desc">
+            <h1 className="tool-hero__title">Mockup Generator</h1>
+            <p className="tool-hero__desc">
               Free screenshot mockup generator. Put any screenshot in a macOS-style window frame, in white
               or black, and download it as a PNG, WebP, or editable SVG.
             </p>
-            <p className="mk-hero__privacy">
-              <span className="mk-hero__privacy-icon" aria-hidden="true">
+            <p className="tool-hero__privacy">
+              <span className="tool-hero__privacy-icon" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -129,7 +129,7 @@ export function MockupGenerator() {
 
 
       {/* ── Feature cards ─────────────────────────────────────────── */}
-      <div className="mk-features" aria-label="Tool features">
+      <div className="tool-features" aria-label="Tool features">
         {[
           {
             icon: (
@@ -170,44 +170,44 @@ export function MockupGenerator() {
             desc: 'Editable vector frame with your original image embedded.',
           },
         ].map(({ icon, title, desc }) => (
-          <div key={title} className="mk-feature">
-            <div className="mk-feature__icon" aria-hidden="true">{icon}</div>
-            <div className="mk-feature__body">
-              <p className="mk-feature__title">{title}</p>
-              <p className="mk-feature__desc">{desc}</p>
+          <div key={title} className="tool-feature">
+            <div className="tool-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="tool-feature__body">
+              <p className="tool-feature__title">{title}</p>
+              <p className="tool-feature__desc">{desc}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* ── About + Related ───────────────────────────────────────── */}
-      <div className="mk-about-related">
-        <div className="mk-about">
-          <h2 className="mk-section-title">About this tool</h2>
-          <p className="mk-about__body">
+      <div className="tool-extras">
+        <div className="tool-about">
+          <h2 className="tool-section-title">About this tool</h2>
+          <p className="tool-about__body">
             Mockup Generator puts your screenshot in a clean macOS-style window
             with a title bar, traffic-light buttons, rounded corners, and a soft drop shadow.
             The frame scales with your image. Export a transparent PNG or WebP at full
             resolution or a smaller preset width, or an SVG that keeps the frame as editable
             vectors with your original image embedded unchanged.
           </p>
-          <div className="mk-about__perfect-for">
-            <p className="mk-about__perfect-label">Perfect for</p>
-            <div className="mk-about__tags">
+          <div className="tool-about__perfect-for">
+            <p className="tool-about__perfect-label">Perfect for</p>
+            <div className="tool-about__tags">
               {['Portfolios', 'Landing pages', 'Case studies', 'Social posts'].map(tag => (
-                <span key={tag} className="mk-about__tag">{tag}</span>
+                <span key={tag} className="tool-about__tag">{tag}</span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="mk-related">
-          <h2 className="mk-section-title">Related tools</h2>
-          <div className="mk-related-list">
+        <div className="tool-related">
+          <h2 className="tool-section-title">Related tools</h2>
+          <div className="tool-related__list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={toolHref(tool.slug)} className="mk-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="tool-related__item">
                 <span
-                  className="mk-related-icon related-icon"
+                  className="tool-related__icon related-icon"
                   style={{
                     "--tool-color-lt": tool.accent.color,
                     "--tool-color-subtle-lt": tool.accent.subtle,
@@ -218,11 +218,11 @@ export function MockupGenerator() {
                 >
                   {RELATED_ICONS[tool.slug] ?? null}
                 </span>
-                <div className="mk-related-content">
-                  <span className="mk-related-name">{tool.title}</span>
-                  <span className="mk-related-desc">{tool.shortDescription}</span>
+                <div className="tool-related__content">
+                  <span className="tool-related__name">{tool.title}</span>
+                  <span className="tool-related__desc">{tool.shortDescription}</span>
                 </div>
-                <svg className="mk-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg className="tool-related__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>

@@ -105,22 +105,22 @@ export function WebsiteLaunchChecklist() {
 
   return (
     <div className="wlc-root">
-      <div className="wlc-hero">
-        <div className="wlc-hero__inner">
-          <div className="wlc-hero__icon-wrap">
+      <div className="tool-hero">
+        <div className="tool-hero__inner">
+          <div className="tool-hero__icon-wrap">
             <ToolIconInline icon="checklist" size={40} />
           </div>
-          <div className="wlc-hero__content">
-            <div className="wlc-hero__top-row">
-              <span className="wlc-hero__category">Audit</span>
+          <div className="tool-hero__content">
+            <div className="tool-hero__top-row">
+              <span className="tool-hero__category">Audit</span>
             </div>
-            <h1 className="wlc-hero__title">Website Launch Checklist</h1>
-            <p className="wlc-hero__desc">
+            <h1 className="tool-hero__title">Website Launch Checklist</h1>
+            <p className="tool-hero__desc">
               Check SEO, performance, accessibility, and legal basics before launch.
               Track progress and export your results.
             </p>
-            <p className="wlc-hero__privacy">
-              <span className="wlc-hero__privacy-icon" aria-hidden="true">
+            <p className="tool-hero__privacy">
+              <span className="tool-hero__privacy-icon" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -293,7 +293,7 @@ export function WebsiteLaunchChecklist() {
       )}
 
       {/* ── Feature cards ─────────────────────────────────────────────── */}
-      <div className="wlc-features" aria-label="Tool features">
+      <div className="tool-features" aria-label="Tool features">
         {[
           {
             icon: (
@@ -337,42 +337,42 @@ export function WebsiteLaunchChecklist() {
             desc: "Download your results as Markdown, plain text, or JSON.",
           },
         ].map(({ icon, title, desc }) => (
-          <div key={title} className="wlc-feature">
-            <div className="wlc-feature__icon" aria-hidden="true">{icon}</div>
-            <div className="wlc-feature__body">
-              <p className="wlc-feature__title">{title}</p>
-              <p className="wlc-feature__desc">{desc}</p>
+          <div key={title} className="tool-feature">
+            <div className="tool-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="tool-feature__body">
+              <p className="tool-feature__title">{title}</p>
+              <p className="tool-feature__desc">{desc}</p>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="wlc-about-related">
-        <div className="wlc-about">
-          <h2 className="wlc-section-title">About this tool</h2>
-          <p className="wlc-about__body">
+      <div className="tool-extras">
+        <div className="tool-about">
+          <h2 className="tool-section-title">About this tool</h2>
+          <p className="tool-about__body">
             Work through 108 checks across 12 categories, including SEO, performance,
             accessibility, and security, before you launch. Mark launch-blocking items as
             Critical, pin the ones you reference often, and export your results. Everything is
             saved locally in your browser.
           </p>
-          <div className="wlc-about__perfect-for">
-            <p className="wlc-about__perfect-label">Perfect for</p>
-            <div className="wlc-about__tags">
+          <div className="tool-about__perfect-for">
+            <p className="tool-about__perfect-label">Perfect for</p>
+            <div className="tool-about__tags">
               {["Pre-launch QA", "Agencies", "Freelancers", "Client handoffs"].map(tag => (
-                <span key={tag} className="wlc-about__tag">{tag}</span>
+                <span key={tag} className="tool-about__tag">{tag}</span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="wlc-related">
-          <h2 className="wlc-section-title">Related tools</h2>
-          <div className="wlc-related-list">
+        <div className="tool-related">
+          <h2 className="tool-section-title">Related tools</h2>
+          <div className="tool-related__list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={toolHref(tool.slug)} className="wlc-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="tool-related__item">
                 <span
-                  className="wlc-related-icon related-icon"
+                  className="tool-related__icon related-icon"
                   style={{
                     "--tool-color-lt": tool.accent.color,
                     "--tool-color-subtle-lt": tool.accent.subtle,
@@ -383,11 +383,11 @@ export function WebsiteLaunchChecklist() {
                 >
                   {RELATED_ICONS[tool.slug] ?? null}
                 </span>
-                <div className="wlc-related-content">
-                  <span className="wlc-related-name">{tool.title}</span>
-                  <span className="wlc-related-desc">{tool.shortDescription}</span>
+                <div className="tool-related__content">
+                  <span className="tool-related__name">{tool.title}</span>
+                  <span className="tool-related__desc">{tool.shortDescription}</span>
                 </div>
-                <svg className="wlc-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg className="tool-related__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>

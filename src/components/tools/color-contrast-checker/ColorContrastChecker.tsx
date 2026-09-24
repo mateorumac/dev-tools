@@ -39,25 +39,25 @@ export function ColorContrastChecker() {
     <div className="ccc-root">
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
-      <div className="ccc-hero">
-        <div className="ccc-hero__inner">
-          <div className="ccc-hero__icon-wrap">
+      <div className="tool-hero">
+        <div className="tool-hero__inner">
+          <div className="tool-hero__icon-wrap">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75"/>
               <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>
             </svg>
           </div>
-          <div className="ccc-hero__content">
-            <div className="ccc-hero__top-row">
-              <span className="ccc-hero__category">Audit</span>
+          <div className="tool-hero__content">
+            <div className="tool-hero__top-row">
+              <span className="tool-hero__category">Audit</span>
             </div>
-            <h1 className="ccc-hero__title">Color Contrast Checker</h1>
-            <p className="ccc-hero__desc">
+            <h1 className="tool-hero__title">Color Contrast Checker</h1>
+            <p className="tool-hero__desc">
               Enter a foreground and background color to see the WCAG contrast ratio,
               with pass/fail for normal text, large text, and UI components.
             </p>
-            <p className="ccc-hero__privacy">
-              <span className="ccc-hero__privacy-icon" aria-hidden="true">
+            <p className="tool-hero__privacy">
+              <span className="tool-hero__privacy-icon" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -88,7 +88,7 @@ export function ColorContrastChecker() {
       </div>
 
       {/* ── Feature cards ─────────────────────────────────────────────── */}
-      <div className="ccc-features" aria-label="Tool features">
+      <div className="tool-features" aria-label="Tool features">
         {[
           {
             icon: (
@@ -129,42 +129,42 @@ export function ColorContrastChecker() {
             desc: 'Your colors are saved in the URL so you can bookmark or share them.',
           },
         ].map(({ icon, title, desc }) => (
-          <div key={title} className="ccc-feature">
-            <div className="ccc-feature__icon" aria-hidden="true">{icon}</div>
-            <div className="ccc-feature__body">
-              <p className="ccc-feature__title">{title}</p>
-              <p className="ccc-feature__desc">{desc}</p>
+          <div key={title} className="tool-feature">
+            <div className="tool-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="tool-feature__body">
+              <p className="tool-feature__title">{title}</p>
+              <p className="tool-feature__desc">{desc}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* ── About + Related ───────────────────────────────────────────── */}
-      <div className="ccc-about-related">
-        <div className="ccc-about">
-          <h2 className="ccc-section-title">About this tool</h2>
-          <p className="ccc-about__body">
+      <div className="tool-extras">
+        <div className="tool-about">
+          <h2 className="tool-section-title">About this tool</h2>
+          <p className="tool-about__body">
             Pick two colors and check them against the WCAG 2 contrast ratio thresholds:
             4.5:1 for normal text, 3:1 for large text and UI components, and the stricter
             AAA levels. Everything is computed locally in your browser.
           </p>
-          <div className="ccc-about__perfect-for">
-            <p className="ccc-about__perfect-label">Perfect for</p>
-            <div className="ccc-about__tags">
+          <div className="tool-about__perfect-for">
+            <p className="tool-about__perfect-label">Perfect for</p>
+            <div className="tool-about__tags">
               {['Design systems', 'Landing pages', 'Dashboards', 'Accessibility audits'].map(tag => (
-                <span key={tag} className="ccc-about__tag">{tag}</span>
+                <span key={tag} className="tool-about__tag">{tag}</span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="ccc-related">
-          <h2 className="ccc-section-title">Related tools</h2>
-          <div className="ccc-related-list">
+        <div className="tool-related">
+          <h2 className="tool-section-title">Related tools</h2>
+          <div className="tool-related__list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={toolHref(tool.slug)} className="ccc-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="tool-related__item">
                 <span
-                  className="ccc-related-icon related-icon"
+                  className="tool-related__icon related-icon"
                   style={{
                     "--tool-color-lt": tool.accent.color,
                     "--tool-color-subtle-lt": tool.accent.subtle,
@@ -174,11 +174,11 @@ export function ColorContrastChecker() {
                 >
                   {RELATED_ICONS[tool.slug] ?? null}
                 </span>
-                <div className="ccc-related-content">
-                  <span className="ccc-related-name">{tool.title}</span>
-                  <span className="ccc-related-desc">{tool.shortDescription}</span>
+                <div className="tool-related__content">
+                  <span className="tool-related__name">{tool.title}</span>
+                  <span className="tool-related__desc">{tool.shortDescription}</span>
                 </div>
-                <svg className="ccc-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg className="tool-related__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>

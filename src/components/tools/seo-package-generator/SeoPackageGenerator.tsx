@@ -187,25 +187,25 @@ export function SeoPackageGenerator() {
     <div className="sp-root">
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
-      <div className="sp-hero">
-        <div className="sp-hero__inner">
-          <div className="sp-hero__icon-wrap" style={{ color: 'var(--green-700)' }}>
+      <div className="tool-hero">
+        <div className="tool-hero__inner">
+          <div className="tool-hero__icon-wrap" style={{ color: 'var(--green-700)' }}>
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.75"/>
               <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
               <path d="M11 8v6M8 11h6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
             </svg>
           </div>
-          <div className="sp-hero__content">
-            <div className="sp-hero__top-row">
-              <span className="sp-hero__category">SEO</span>
+          <div className="tool-hero__content">
+            <div className="tool-hero__top-row">
+              <span className="tool-hero__category">SEO</span>
             </div>
-            <h1 className="sp-hero__title">SEO Package Generator</h1>
-            <p className="sp-hero__desc">
+            <h1 className="tool-hero__title">SEO Package Generator</h1>
+            <p className="tool-hero__desc">
               Free meta tag generator. Fill in your page details and get all your <code>&lt;head&gt;</code> tags at once: meta, Open Graph, Twitter Cards and JSON-LD. Copy, paste, done.
             </p>
-            <p className="sp-hero__privacy">
-              <span className="sp-hero__privacy-icon" aria-hidden="true">
+            <p className="tool-hero__privacy">
+              <span className="tool-hero__privacy-icon" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -278,7 +278,7 @@ export function SeoPackageGenerator() {
       />
 
       {/* ── Feature cards ─────────────────────────────────────────────── */}
-      <div className="sp-features" aria-label="Tool features">
+      <div className="tool-features" aria-label="Tool features">
         {[
           {
             icon: (
@@ -319,44 +319,44 @@ export function SeoPackageGenerator() {
             desc: 'Your settings are saved in the URL so you can bookmark or share them.',
           },
         ].map(({ icon, title, desc }) => (
-          <div key={title} className="sp-feature">
-            <div className="sp-feature__icon" aria-hidden="true">{icon}</div>
-            <div className="sp-feature__body">
-              <p className="sp-feature__title">{title}</p>
-              <p className="sp-feature__desc">{desc}</p>
+          <div key={title} className="tool-feature">
+            <div className="tool-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="tool-feature__body">
+              <p className="tool-feature__title">{title}</p>
+              <p className="tool-feature__desc">{desc}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* ── About + Related ───────────────────────────────────────────── */}
-      <div className="sp-about-related">
-        <div className="sp-about">
-          <h2 className="sp-section-title">About this tool</h2>
-          <p className="sp-about__body">
+      <div className="tool-extras">
+        <div className="tool-about">
+          <h2 className="tool-section-title">About this tool</h2>
+          <p className="tool-about__body">
             Fill in your page details and get all the <code>&lt;head&gt;</code>{' '}
             tags back: meta title and description, canonical URL, Open Graph for
             social sharing, Twitter Cards and a JSON-LD WebPage schema. Everything
             runs in the browser. Your settings are saved in the URL, so you can
             bookmark the page and come back to the same config later.
           </p>
-          <div className="sp-about__perfect-for">
-            <p className="sp-about__perfect-label">Perfect for</p>
-            <div className="sp-about__tags">
+          <div className="tool-about__perfect-for">
+            <p className="tool-about__perfect-label">Perfect for</p>
+            <div className="tool-about__tags">
               {['Landing pages', 'SaaS products', 'Blogs', 'E-commerce', 'Portfolios'].map(tag => (
-                <span key={tag} className="sp-about__tag">{tag}</span>
+                <span key={tag} className="tool-about__tag">{tag}</span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="sp-related">
-          <h2 className="sp-section-title">Related tools</h2>
-          <div className="sp-related-list">
+        <div className="tool-related">
+          <h2 className="tool-section-title">Related tools</h2>
+          <div className="tool-related__list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={toolHref(tool.slug)} className="sp-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="tool-related__item">
                 <span
-                  className="sp-related-icon related-icon"
+                  className="tool-related__icon related-icon"
                   style={{
                     "--tool-color-lt": tool.accent.color,
                     "--tool-color-subtle-lt": tool.accent.subtle,
@@ -367,11 +367,11 @@ export function SeoPackageGenerator() {
                 >
                   {RELATED_ICONS[tool.slug] ?? null}
                 </span>
-                <div className="sp-related-content">
-                  <span className="sp-related-name">{tool.title}</span>
-                  <span className="sp-related-desc">{tool.shortDescription}</span>
+                <div className="tool-related__content">
+                  <span className="tool-related__name">{tool.title}</span>
+                  <span className="tool-related__desc">{tool.shortDescription}</span>
                 </div>
-                <svg className="sp-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg className="tool-related__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>

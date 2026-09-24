@@ -66,24 +66,24 @@ export function ComponentPromptGenerator() {
     <div className="cpg-root">
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
-      <div className="cpg-hero">
-        <div className="cpg-hero__inner">
-          <div className="cpg-hero__icon-wrap">
+      <div className="tool-hero">
+        <div className="tool-hero__inner">
+          <div className="tool-hero__icon-wrap">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"/>
             </svg>
           </div>
-          <div className="cpg-hero__content">
-            <div className="cpg-hero__top-row">
-              <span className="cpg-hero__category">AI</span>
+          <div className="tool-hero__content">
+            <div className="tool-hero__top-row">
+              <span className="tool-hero__category">AI</span>
             </div>
-            <h1 className="cpg-hero__title">AI Component Prompt Generator</h1>
-            <p className="cpg-hero__desc">
+            <h1 className="tool-hero__title">AI Component Prompt Generator</h1>
+            <p className="tool-hero__desc">
               Fill in the framework, styling, and accessibility needs, then get
               a prompt ready to paste into your AI coding tool.
             </p>
-            <p className="cpg-hero__privacy">
-              <span className="cpg-hero__privacy-icon" aria-hidden="true">
+            <p className="tool-hero__privacy">
+              <span className="tool-hero__privacy-icon" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L2 3.5v5C2 12 5 14.5 8 15c3-.5 6-3 6-6.5v-5L8 1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
                   <path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -137,7 +137,7 @@ export function ComponentPromptGenerator() {
       />
 
       {/* ── Feature cards ─────────────────────────────────────────────── */}
-      <div className="cpg-features" aria-label="Tool features">
+      <div className="tool-features" aria-label="Tool features">
         {[
           {
             icon: (
@@ -178,44 +178,44 @@ export function ComponentPromptGenerator() {
             desc: 'Your answers live in the URL, so you can bookmark or share your setup.',
           },
         ].map(({ icon, title, desc }) => (
-          <div key={title} className="cpg-feature">
-            <div className="cpg-feature__icon" aria-hidden="true">{icon}</div>
-            <div className="cpg-feature__body">
-              <p className="cpg-feature__title">{title}</p>
-              <p className="cpg-feature__desc">{desc}</p>
+          <div key={title} className="tool-feature">
+            <div className="tool-feature__icon" aria-hidden="true">{icon}</div>
+            <div className="tool-feature__body">
+              <p className="tool-feature__title">{title}</p>
+              <p className="tool-feature__desc">{desc}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* ── About + Related ───────────────────────────────────────────── */}
-      <div className="cpg-about-related">
-        <div className="cpg-about">
-          <h2 className="cpg-section-title">About this tool</h2>
-          <p className="cpg-about__body">
+      <div className="tool-extras">
+        <div className="tool-about">
+          <h2 className="tool-section-title">About this tool</h2>
+          <p className="tool-about__body">
             Fill in what you know about the component you want built: its type,
             framework, styling approach, states, and accessibility needs. You'll
             get one clear prompt to paste into your AI coding assistant. The tool
             never calls an AI model itself. It only turns your answers into
             organized instructions.
           </p>
-          <div className="cpg-about__perfect-for">
-            <p className="cpg-about__perfect-label">Perfect for</p>
-            <div className="cpg-about__tags">
+          <div className="tool-about__perfect-for">
+            <p className="tool-about__perfect-label">Perfect for</p>
+            <div className="tool-about__tags">
               {['Claude', 'ChatGPT', 'Cursor', 'Windsurf', 'GitHub Copilot'].map(tag => (
-                <span key={tag} className="cpg-about__tag">{tag}</span>
+                <span key={tag} className="tool-about__tag">{tag}</span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="cpg-related">
-          <h2 className="cpg-section-title">Related tools</h2>
-          <div className="cpg-related-list">
+        <div className="tool-related">
+          <h2 className="tool-section-title">Related tools</h2>
+          <div className="tool-related__list">
             {relatedTools.map(tool => (
-              <a key={tool.slug} href={toolHref(tool.slug)} className="cpg-related-item">
+              <a key={tool.slug} href={toolHref(tool.slug)} className="tool-related__item">
                 <span
-                  className="cpg-related-icon related-icon"
+                  className="tool-related__icon related-icon"
                   style={{
                     "--tool-color-lt": tool.accent.color,
                     "--tool-color-subtle-lt": tool.accent.subtle,
@@ -225,11 +225,11 @@ export function ComponentPromptGenerator() {
                 >
                   {RELATED_ICONS[tool.slug] ?? null}
                 </span>
-                <div className="cpg-related-content">
-                  <span className="cpg-related-name">{tool.title}</span>
-                  <span className="cpg-related-desc">{tool.shortDescription}</span>
+                <div className="tool-related__content">
+                  <span className="tool-related__name">{tool.title}</span>
+                  <span className="tool-related__desc">{tool.shortDescription}</span>
                 </div>
-                <svg className="cpg-related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg className="tool-related__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>

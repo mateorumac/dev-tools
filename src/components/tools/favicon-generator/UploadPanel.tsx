@@ -38,13 +38,14 @@ export function UploadPanel({ source, error, warning, onSelect, onClear }: Uploa
           onDrop={handleDrop}
         >
           <span className="fg-dropzone__icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               <path d="M12 16V4m0 0-4 4m4-4 4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
               <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
             </svg>
           </span>
-          <span className="fg-dropzone__label">Drop an image here or <span className="fg-dropzone__browse">browse</span></span>
+          <span className="fg-dropzone__label">Drop an image here</span>
           <span className="fg-dropzone__hint">PNG, JPEG, WebP, or SVG · square, 512×512 or larger works best</span>
+          <span className="fg-dropzone__cta" aria-hidden="true">Choose image</span>
         </button>
       ) : (
         <div className="fg-source">

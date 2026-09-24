@@ -1,13 +1,20 @@
-import { type GeneratedAsset } from './logic';
+import { type GeneratedAsset, type SourceMode } from './logic';
 import type { GenerationState } from './useFaviconGenerator';
 
 interface PreviewGridProps {
   assets: GeneratedAsset[];
   generationState: GenerationState;
   hasSource: boolean;
+  mode: SourceMode;
 }
 
-export function PreviewGrid({ assets, generationState, hasSource }: PreviewGridProps) {
+const EMPTY_MESSAGE: Record<SourceMode, string> = {
+  upload: 'Upload an image to see your favicon at every size.',
+  letters: 'Type one or two letters to see your favicon at every size.',
+  emoji: 'Pick an emoji to see your favicon at every size.',
+};
+
+export function PreviewGrid({ assets, generationState, hasSource, mode }: PreviewGridProps) {
   const pngs = assets.filter(a => a.kind === 'png');
 
   return (
@@ -28,7 +35,7 @@ export function PreviewGrid({ assets, generationState, hasSource }: PreviewGridP
               <polygon points="12 7 13.5 10.2 17 10.7 14.5 13.1 15.1 16.5 12 14.9 8.9 16.5 9.5 13.1 7 10.7 10.5 10.2 12 7" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
             </svg>
           </span>
-          <p>Upload an image to see your favicon at every size.</p>
+          <p>{EMPTY_MESSAGE[mode]}</p>
         </div>
       ) : (
         <ul className="fg-preview-grid" aria-busy={generationState === 'generating'}>
