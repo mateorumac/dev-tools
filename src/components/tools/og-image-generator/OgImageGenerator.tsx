@@ -48,9 +48,9 @@ export function OgImageGenerator() {
         <div className="og-hero__inner">
           <div className="og-hero__icon-wrap" aria-hidden="true">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-              <rect x="2" y="4" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.75"/>
-              <circle cx="8" cy="10" r="1.5" fill="currentColor" stroke="none"/>
-              <path d="m2 15 5-4 4 3 3-2 6 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.75"/>
+              <circle cx="8" cy="11" r="1.5" fill="currentColor" stroke="none"/>
+              <path d="m2 16 5-4 4 3 3-2 6 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
           <div className="og-hero__content">

@@ -23,9 +23,9 @@ const RELATED_ICONS: Record<string, React.ReactNode> = {
   ),
   'og-image-generator': (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="2" y="4" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.75"/>
-      <circle cx="8" cy="10" r="1.5" fill="currentColor" stroke="none"/>
-      <path d="m2 15 5-4 4 3 3-2 6 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+      <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.75"/>
+      <circle cx="8" cy="11" r="1.5" fill="currentColor" stroke="none"/>
+      <path d="m2 16 5-4 4 3 3-2 6 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   ),
   'seo-package-generator': (

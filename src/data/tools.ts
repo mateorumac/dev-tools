@@ -102,7 +102,7 @@ export const tools: Tool[] = [
     category: "legal",
     status: "live",
     tags: ["cookie", "gdpr", "consent", "privacy", "banner"],
-    icon: "shield",
+    icon: "cookie",
     featured: false,
     accent: accents.orange,
     seo: {

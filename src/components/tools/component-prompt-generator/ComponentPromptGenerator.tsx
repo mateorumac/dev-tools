@@ -70,7 +70,7 @@ export function ComponentPromptGenerator() {
         <div className="cpg-hero__inner">
           <div className="cpg-hero__icon-wrap">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"/>
+              <path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"/>
             </svg>
           </div>
           <div className="cpg-hero__content">
