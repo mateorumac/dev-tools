@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import type { Tool } from "@/types";
 import { toolHref } from "@/lib/url";
+import { useHydrationSafeState } from "@/lib/useHydrationSafeState";
 
 interface Props {
   tools: Tool[];
@@ -94,6 +95,11 @@ function searchTools(tools: Tool[], query: string): Tool[] {
 export default function GlobalSearch({ tools }: Props) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  // The shortcut listens for Ctrl+K and ⌘K; show the modifier this visitor
+  // actually has. Server renders "Ctrl", Apple devices switch after mount.
+  const [modKey] = useHydrationSafeState("Ctrl", () =>
+    /Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? "⌘" : null
+  );
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
@@ -211,7 +217,7 @@ export default function GlobalSearch({ tools }: Props) {
         </button>
       ) : (
         <div className="site-header__search-kbd" aria-hidden="true">
-          <kbd>⌘</kbd>
+          <kbd>{modKey}</kbd>
           <kbd>K</kbd>
         </div>
       )}

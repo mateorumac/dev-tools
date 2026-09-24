@@ -2,11 +2,6 @@
 import { faqItems as items } from "@/data/faq";
 import { toolHref } from "@/lib/url";
 
-// Split into two independent columns (rather than a row-major CSS grid) so
-// expanding an item in one column never affects row height in the other.
-const half = Math.ceil(items.length / 2);
-const columns = [items.slice(0, half), items.slice(half)];
-
 // Answers are static, author-written copy (not user input), so linking a
 // phrase in place via a raw HTML swap is safe here.
 function answerHtml(item: (typeof items)[number]): string {
@@ -17,42 +12,41 @@ function answerHtml(item: (typeof items)[number]): string {
 ---
 
 <section class="faq" aria-labelledby="faq-heading">
-  <p class="faq__eyebrow">FAQ</p>
-  <h2 class="faq__title" id="faq-heading">Common questions</h2>
+  <div class="faq__intro">
+    <h2 class="faq__title" id="faq-heading">Common questions</h2>
+    <p class="faq__lede">The short version: every tool is free, there's no account to create, and your files never leave your browser.</p>
+  </div>
 
   <div class="faq__list">
-    {columns.map((col, colIndex) => (
-      <div class="faq__col">
-        {col.map((item, i) => {
-          const id = colIndex * half + i;
-          return (
-            <div class="faq__item" data-faq-item>
-              <button
-                type="button"
-                class="faq__question"
-                id={`faq-question-${id}`}
-                aria-expanded="false"
-                aria-controls={`faq-answer-${id}`}
-              >
-                <span>{item.q}</span>
-                <svg class="faq__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-              <div
-                class="faq__answer-wrap"
-                id={`faq-answer-${id}`}
-                role="region"
-                aria-labelledby={`faq-question-${id}`}
-                inert
-              >
-                <p class="faq__answer" set:html={answerHtml(item)} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    ))}
+    {items.map((item, id) => {
+      return (
+        <div class="faq__item" data-faq-item>
+          <button
+            type="button"
+            class="faq__question"
+            id={`faq-question-${id}`}
+            aria-expanded="false"
+            aria-controls={`faq-answer-${id}`}
+          >
+            <span>{item.q}</span>
+            <span class="faq__icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+          <div
+            class="faq__answer-wrap"
+            id={`faq-answer-${id}`}
+            role="region"
+            aria-labelledby={`faq-question-${id}`}
+            inert
+          >
+            <p class="faq__answer" set:html={answerHtml(item)} />
+          </div>
+        </div>
+      );
+    })}
   </div>
 </section>
 

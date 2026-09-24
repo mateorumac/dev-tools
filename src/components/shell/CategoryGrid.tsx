@@ -73,6 +73,13 @@ function StandardCard({
 
   const inner = (
     <div className="bento-card__row">
+      {isLive && (
+        <span className="bento-card__arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M5 11 11 5M6 5h5v5" />
+          </svg>
+        </span>
+      )}
       <div className="bento-card__icon">
         <ToolIconSvg icon={tool.icon} size={20} />
       </div>
@@ -113,6 +120,9 @@ function FeaturedCard({ tool, categoryLabel }: { tool: Tool; categoryLabel: stri
       style={accentVars(tool)}
       aria-label={`${tool.title} — open tool`}
     >
+      <span className="bento-card__watermark" aria-hidden="true">
+        <ToolIconSvg icon={tool.icon} size={280} />
+      </span>
       <div className="bento-card__icon">
         <ToolIconSvg icon={tool.icon} size={28} />
       </div>
@@ -164,7 +174,12 @@ export default function CategoryGrid({ tools, categories }: Props) {
     [tools]
   );
   const rest = useMemo(() => tools.filter((t) => t.id !== featured.id), [tools, featured]);
-  const lastIsWide = rest.length >= 3 && (rest.length - 2) % 3 === 2;
+  // 3-column layout: the featured card (2×2) leaves one column for the first
+  // two cards, then rows of three. Stretch the last card so the final row is
+  // never left with a hole: a lone card spans the full row, a pair's second
+  // card spans two. (The 2-column breakpoint handles its own orphan in CSS.)
+  const lastRowRemainder = rest.length > 2 ? (rest.length - 2) % 3 : 0;
+  const lastSpan = lastRowRemainder === 1 ? 3 : lastRowRemainder === 2 ? 2 : 1;
 
   // Tools for the rendered (possibly lagging) category
   const filteredTools = useMemo(
@@ -180,6 +195,7 @@ export default function CategoryGrid({ tools, categories }: Props) {
   const displayCount = activeCategory === "all" ? tools.length : activeCategoryTools.length;
 
   const getCategoryLabel = (id: string) => categories.find((c) => c.id === id)?.label;
+  const heading = activeCategory === "all" ? "All tools" : (getCategoryLabel(activeCategory) ?? "Tools");
 
   const handleCategoryChange = useCallback(
     (next: string) => {
@@ -207,10 +223,16 @@ export default function CategoryGrid({ tools, categories }: Props) {
   );
 
   return (
-    <section aria-label="Tools">
-      <p className="bento-section-label">Categories</p>
-
+    <>
       <div className="bento-header">
+        <h2 className="bento-header__title" id="tools-heading">
+          {heading}
+          <span className="bento-header__count">
+            <span className="visually-hidden">, </span>
+            {displayCount}
+            <span className="visually-hidden"> tools</span>
+          </span>
+        </h2>
         <nav className="category-filter" aria-label="Filter by category">
           <button
             type="button"
@@ -232,9 +254,6 @@ export default function CategoryGrid({ tools, categories }: Props) {
             </button>
           ))}
         </nav>
-        <span className="bento-header__count" aria-label={`${displayCount} tools`}>
-          {displayCount} tools
-        </span>
       </div>
 
       {/*
@@ -250,16 +269,17 @@ export default function CategoryGrid({ tools, categories }: Props) {
         {renderedCategory === "all" ? (
           // Exact bento layout — identical to the original BentoGrid.astro output
           <div className="bento-grid" role="list">
-            <div role="listitem" style={{ gridColumn: "span 2", gridRow: "span 2" }}>
+            <div role="listitem" className="bento-grid__item--featured">
               <FeaturedCard tool={featured} categoryLabel={getCategoryLabel(featured.category)} />
             </div>
             {rest.map((tool, i) => {
-              const wide = i === rest.length - 1 && lastIsWide;
+              const span = i === rest.length - 1 ? lastSpan : 1;
+              const wide = span > 1;
               return (
                 <div
                   key={tool.id}
                   role="listitem"
-                  style={wide ? { gridColumn: "span 2" } : undefined}
+                  className={wide ? `bento-grid__item--span${span}` : undefined}
                 >
                   <StandardCard
                     tool={tool}
@@ -293,6 +313,6 @@ export default function CategoryGrid({ tools, categories }: Props) {
           </div>
         )}
       </div>
-    </section>
+    </>
   );
 }
