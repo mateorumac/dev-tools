@@ -181,9 +181,22 @@ import { GA_MEASUREMENT_ID, ANALYTICS_CONSENT_KEY } from "@/lib/analytics";
       };
     }
 
+    // Until 2026-12 the cookies were set for the whole domain, so the browser also sent them to the
+    // apps on its subdomains. This deletes those; the ones for this host alone, shared with the portfolio, stay.
+    function forgetWideCookies() {
+      document.cookie.split("; ").forEach(function (pair) {
+        var name = pair.split("=")[0];
+        if (!/^_ga(_|$)/.test(name)) return;
+        var expired = name + "=; path=/; max-age=0; domain=" + location.hostname;
+        document.cookie = expired + "; SameSite=None; Secure";
+        document.cookie = expired;
+      });
+    }
+
     function loadAnalytics() {
       if (window._devtoolsGALoaded) return;
       window._devtoolsGALoaded = true;
+      forgetWideCookies();
 
       var script = document.createElement("script");
       script.async = true;
@@ -191,7 +204,11 @@ import { GA_MEASUREMENT_ID, ANALYTICS_CONSENT_KEY } from "@/lib/analytics";
       document.head.appendChild(script);
 
       window.gtag("js", new Date());
-      window.gtag("config", GA_MEASUREMENT_ID);
+      // Same cookie settings as the portfolio (its src/scripts/consent.ts), so both count one visitor once.
+      window.gtag("config", GA_MEASUREMENT_ID, {
+        cookie_domain: "none",
+        cookie_flags: "SameSite=None;Secure",
+      });
     }
 
     function showBanner() {
