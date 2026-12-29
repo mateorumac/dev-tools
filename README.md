@@ -2,6 +2,8 @@
 
 A standalone Astro project hosting a growing collection of free, browser-based web development utilities.
 
+**Open it:** [mateorumac.com/tools](https://mateorumac.com/tools/)
+
 Built for personal workflow; polished enough for public use. All tools run **client-side** — files never leave your device.
 
 ---
